@@ -165,5 +165,5 @@ assert.equal(calls.flatMap(c=>c.pulses).length,198)
 const data=calls.flatMap((t,i)=>t.pulses.map(p=>[i,...p].join(','))).join('\n')+'\n'
 fs.writeFileSync('data/contours.csv',data)
 fs.writeFileSync('dist/calls.json',JSON.stringify(calls))
-fs.writeFileSync('dist/results.json',JSON.stringify(results))
+fs.writeFileSync('dist/results.json',JSON.stringify(results,(_,v)=>typeof v==="number"?Number(v.toFixed(12)):v))
 console.log(results)
