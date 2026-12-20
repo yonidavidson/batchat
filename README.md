@@ -4,9 +4,11 @@
 
 ![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)
 
-[Download the offline lab and film](https://github.com/yonidavidson/batchat/actions/runs/50598294455/artifacts/17354538015) · [Film and captions](https://github.com/yonidavidson/batchat/actions/runs/50597643956/artifacts/17354825247) · [Static website build](https://github.com/yonidavidson/batchat/actions/runs/50598294455/artifacts/17354747139)
+[Watch the film · MP4](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354593786) · [Interactive lab · HTML](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354608909) · [Film, captions and lab · ZIP](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354628652) · [Static website build](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17355271052)
 
-Extract the ZIP, open **BatChat.html** in your browser and choose **Hear the exchange**. The bundle includes the film and the entire audio engine. **BatChat.mp4** also plays independently. GitHub requires sign-in for artifact downloads and applies a retention period. See [Lab runs](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml) for newer builds.
+Download **BatChat.html**, open it in a browser and choose **Hear the exchange**. The entire lab runs offline, including its captioned film. For the two listening trials in **BatChat.mp4**, jump to 0:43 and 0:53. Compare the length of the replies after each whistle. Both examples play 20 times slower than the simulated exchange.
+
+GitHub requires sign-in to download these builds. The linked files expire on March 20, 2027. See [Lab runs](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml) for newer builds. To regenerate expired assets, run the [Film workflow](https://github.com/yonidavidson/batchat/actions/workflows/film.yml), then supply its run ID to Lab.
 
 ## The listening experiment
 
