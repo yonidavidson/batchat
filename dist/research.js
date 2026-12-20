@@ -73,10 +73,12 @@ function evidence(){
  $('benchmark').nextElementSibling.append(details)
 }
 function film(){
- const cues=[[0,'Forest flight','forest'],[19.6,'Adjust the timing','studio'],[29.5,'Compare real calls','compare'],[43.465,'Recreate nine syllables','studio',0],[53.293,'Recreate seventeen syllables','studio',1],[59.613,'Predict a trial','trials']]
+ const cues=[[0,'Forest flight','forest'],[scenes[4],'Adjust the timing','studio'],[scenes[6],'Compare real calls','compare'],[scenes[107],'Recreate nine syllables','studio',0],[scenes[108],'Recreate seventeen syllables','studio',1],[scenes[9],'Meet the pair','profiles'],[scenes[14],'Predict a trial','trials'],[scenes[15],'See the results','research'],[scenes[17],'Generate a reply','talk'],[scenes[19],'Listen for echoes','echo'],[scenes[22],'Visit the colony','egypt'],[scenes[23],'Hear both bats','turns'],[scenes[24],'Return to the forest','forest']]
+ const names=['Opening','Timing','Recordings','Short','Long','Pairs','Predict','Evidence','Whistle','Echoes','Israel','Duets','Forest']
+ $('chapters').replaceChildren(...cues.map(([time],i)=>{const b=document.createElement('button');b.dataset.time=time;b.textContent=I18N.t(names[i]);return b}))
  let guided=false,last=0,saved=0
  const cue=t=>cues.filter(x=>x[0]<=t+.002).at(-1)
- const label=()=>{const c=cue(movie.currentTime);set('jump',c[1]+' ↗');set('cueLabel',guided?'Guided mode · Pause at each chapter, then try the scene or press play.':'Explore the current scene or jump to a chapter.')}
+ const label=()=>{const c=cue(movie.currentTime);set('jump',I18N.t(c[1])+' ↗');set('cueLabel',guided?'Guided mode · Pause at each chapter, then try the scene or press play.':'Explore the current scene or jump to a chapter.')}
  $('interactive').onclick=()=>{guided=!guided;$('interactive').setAttribute('aria-pressed',String(guided));set('interactive',guided?'Auto-pause on ✓':'Pause for experiments');last=movie.currentTime;label()}
  movie.addEventListener('timeupdate',()=>{
   const t=movie.currentTime,c=cue(t)
@@ -92,6 +94,7 @@ function film(){
  $('jump').onclick=()=>{
   saved=movie.currentTime;const c=cue(saved);movie.pause();cinema.close();show('resume',true)
   if(c[2]==='studio'){$('reset').click();if(c[3]!=null)$('preset').children[c[3]].click()}
+  if(c[2]==='profiles'){$('profileBat').value='40';$('profileBat').onchange()}
   location.hash=c[2];$(c[2]).scrollIntoView({block:'start'})
  }
  $('resume').onclick=()=>{stop();show('resume',false);cinema.showModal();seek(saved)}
@@ -195,6 +198,13 @@ function ears(){
   scan(archive[idx],400000)
   set('fileStatus','Recording '+(idx+1)+' · Training archive · descriptive analysis only.')
   location.hash='analyze'
+ }
+ window.useClosest=async id=>{
+  stop();location.hash='compare';$('compare').scrollIntoView({block:'start'})
+  if(!archive)await open()
+  if(!archive)return
+  $('backRoom').click();track.value=String(id);compare()
+  $('twins').querySelector('button').click()
  }
  function next(){
   stop()

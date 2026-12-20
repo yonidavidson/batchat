@@ -41,13 +41,6 @@ jobs:
       - name: Check the live poll without submitting a score
         continue-on-error: true
         run: node tests/live-poll.mjs
-      - name: Reuse the published film and captions
-        if: ${{ !inputs.film_run }}
-        uses: actions/checkout@v5
-        with:
-          ref: 421ea6795e5356a2efb3f729e7c66e6f83dfab35
-          path: media
-          persist-credentials: false
       - uses: actions/download-artifact@v4
         if: ${{ inputs.film_run != '' }}
         with:
@@ -55,9 +48,15 @@ jobs:
           run-id: ${{ inputs.film_run }}
           name: film
           path: media
-      - run: |
-          cp media/batchat.mp4 media/film.vtt dist/
+      - name: Preview a separately rendered film
+        if: ${{ inputs.film_run != '' }}
+        run: |
+          cp media/batchat.mp4 media/film.vtt media/film-he.vtt media/scenes.json dist/
           cp media/assets/poster.jpg dist/assets/
+      - name: Verify generative model, time alignment and bilingual offline lab
+        run: |
+          for source in dist/*.js; do node --check "$source"; done
+          node tests/night.mjs
           node tools/bundle.mjs
           npm install --no-save --no-audit --no-fund jsdom@26
           node tests/offline.mjs

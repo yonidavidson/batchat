@@ -163,3 +163,129 @@ dialog video{background:#000;max-height:calc(95dvh - 238px)}
  #trail.ready #toTop{display:grid;place-items:center;min-width:44px;height:44px;line-height:1;padding:6px;font-size:1.24rem}
 }
 @media(max-width:345px){#trail.ready label{display:none}}
+
+.headLinks{display:flex;align-items:center;gap:22px}
+#language{border:1px solid #bfebda55;background:#0316207d;border-radius:40px;font-size:.95rem;padding:8px 16px;min-height:44px}
+#trail{gap:1px}#trail a{padding:11px 12px;font-size:.88rem}
+#talk{margin-top:42px}
+#talk .actions,#turns .actions{gap:12px}
+.duet{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;border-radius:27px;border:1px solid #9df3df42;background:#0b2230}
+.duet>div{padding:clamp(20px,3vw,42px);min-width:0}
+.console{background:linear-gradient(0deg,#021421fa 22%,#031c27c9 67%,#03172381),url(assets/forest.png) 47% 0/cover;display:flex;flex-direction:column;justify-content:center}
+#duetPlot,#turnWave,#vista{width:100%;height:clamp(130px,15vw,227px);display:block;direction:ltr}
+#duetPlot{margin-top:20px}
+.console .labels{margin:6px 0 28px;gap:16px;direction:ltr;font-size:.88rem}
+.console .labels span+span{text-align:right}
+#duetStatus,#turnState,.inset{font-size:.95rem;line-height:1.5;color:#bdd2da;margin:20px 0;min-height:42px}
+#turnState:empty{display:none}
+#listenMode,#inputMeta{letter-spacing:.06em;font-size:.77rem}
+.experiment{background:linear-gradient(149deg,#11333d,#09212e 56%)}
+.experiment label{color:var(--muted);font-size:.92rem}
+.experiment select{display:block;width:100%;margin:6px 0 22px}
+#amount{margin:13px 0 18px;accent-color:var(--mint);width:100%}
+#labStats{margin:12px 0}
+.duet table,#dashboard table{font:500 .9rem/1.55 system-ui;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.duet th,.duet td,#dashboard th,#dashboard td{padding:9px 4px;text-align:end;border-bottom:1px solid #81ceb529;font-weight:500}
+.duet th:first-child,#dashboard th:first-child,#dashboard td:first-child{text-align:start}
+.duet th,#dashboard th{color:#bad5dc}
+.duet td:nth-child(3),#dashboard td:last-child{color:var(--mint)}
+#matchNote{margin:1px 0}
+#closest{line-height:1.45;text-align:start}
+#talk details,#echo details{margin-block:14px}
+#dark,.turnGraph{position:relative;isolation:isolate}
+#vista{height:clamp(335px,49vw,525px)}
+.pingText{position:absolute;inset:auto 14px 19px;min-height:39px;text-align:center;font-weight:550;font-size:.97rem;color:#b3f9e4;text-shadow:0 1px 5px #000}
+#flightPad{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:21px 18px 0;background:#0c2533}
+#flightPad button{min-width:55px}
+#turnLeft,#turnRight{font-size:1.38rem;padding:5px}
+.settings{justify-content:center;gap:30px;background:#0c2533;padding:11px 0 17px;font-size:.93rem}
+.settings input{accent-color:var(--mint);width:18px;height:18px;vertical-align:middle}
+#profiles .row{flex-wrap:wrap;gap:10px}
+#profiles h3{margin:25px 0}
+#profiles .labels{gap:14px;justify-content:flex-start}
+#partners{margin-block:19px}
+.partner{display:flex;flex-wrap:wrap;gap:1px;align-items:center;padding:6px;border-block-end:1px solid #8dcaaa26}
+.partner b{min-width:48px;font:600 .95rem monospace}
+.partner button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.partner button:before{content:"";height:17px;width:17px;box-shadow:0 0 14px #72ffd83b;border-radius:50%;background:var(--mint)}
+.partner .silent:before{background:transparent;border:2px solid var(--gold);box-sizing:border-box}
+.partner [aria-pressed=true]{outline:1px solid #dffffe;background:#c0f4df1a}
+.inset{margin:0;border-radius:16px;background:#031720;padding:16px}
+#partnerCount{margin-top:8px}
+#turnFile,#profileBat{margin-inline-start:10px}
+.turnGraph{margin-block:22px 6px}
+#turnHead{position:absolute;inset-block:0;width:2px;background:white;box-shadow:0 0 10px white}
+#dashboard article{min-width:0}
+#dashboard .textButton{margin-block:9px}
+#dashboard .scores{margin-bottom:1.1rem}
+#chapters{gap:6px}
+#chapters button{padding:8px 12px}
+#cinema{overflow-y:auto;max-height:94dvh}
+#cinema video{max-height:56dvh}
+[dir=rtl] .kicker,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand,[dir=rtl] #listenMode,[dir=rtl] #inputMeta{letter-spacing:normal}
+[dir=rtl] .kicker{font-family:system-ui}
+[dir=rtl] .intro,[dir=rtl] header{direction:ltr}
+[dir=rtl] .intro h1,[dir=rtl] .intro p,[dir=rtl] .intro .kicker,[dir=rtl] .intro .actions{direction:rtl;text-align:right;max-width:535px}
+[dir=rtl] .intro h1{font-size:clamp(3.9rem,7.7vw,7.4rem);line-height:1.06}
+[dir=rtl] h1 em,[dir=rtl] h2 em{font-style:normal}
+[dir=rtl] header nav,[dir=rtl] .species{direction:rtl}
+[dir=rtl] #plot,[dir=rtl] .rail,[dir=rtl] #sky,[dir=rtl] #flightPad,[dir=rtl] #spectrum{direction:ltr}
+[dir=rtl] .rail i{float:left}
+[dir=rtl] .labels{line-height:1.5}
+[dir=rtl] .row,#dashboard .scores{flex-wrap:wrap}
+[dir=rtl] .intro p{max-width:475px}
+[dir=rtl] #trail a{font-size:.88rem;padding-inline:8px}
+[dir=rtl] .hud{font-family:system-ui}
+[dir=rtl] .hud span{letter-spacing:normal}
+@media(max-width:1120px){
+ #trail.ready{justify-content:space-between;gap:6px;overflow:visible;padding:5px 6px}
+ #trail.ready a{display:none}
+ #trail.ready label{display:block;font-weight:600;font-size:.83rem;color:#b9d2dc;margin-inline:10px}
+ #trail.ready #jumpMenu{display:block;background:#174044;color:var(--mint);border:0;flex:1 1 0;min-width:0;max-width:380px;padding:9px 10px;font-size:.94rem;font-weight:600;border-radius:30px;min-height:44px}
+ #trail.ready #toTop{display:grid;place-items:center;min-width:44px;height:44px;line-height:1;padding:6px;font-size:1.24rem}
+}
+@media(max-width:910px){
+ .duet{grid-template-columns:1fr}
+ header nav a:nth-child(2),header nav a:nth-child(4){display:none}
+ .headLinks{gap:12px}
+ #talk{margin-top:22px}
+ #talk .button{padding:10px 15px}
+}
+@media(max-width:800px){
+ [dir=rtl] .intro h1{font-size:clamp(3.18rem,12vw,5.4rem)}
+ [dir=rtl] .intro h1,[dir=rtl] .intro p,[dir=rtl] .intro .kicker{max-width:none}
+ [dir=rtl] .intro .actions{gap:19px}
+ #language{font-size:.88rem;padding:8px 12px}
+ .duet{border-radius:22px}
+ #talk .actions{gap:13px}
+ #talk .textButton{font-size:.9rem}
+ .console .labels{margin-bottom:22px;font-size:.82rem}
+ #dashboard td,#dashboard th,.duet th,.duet td{font-size:.83rem;padding:9px 3px}
+ #chapters button{font-size:.78rem;padding:7px 10px}
+ #cinema video{max-height:50dvh}
+}
+@media(max-width:520px){
+ header .code{display:none}
+ #flightPad{gap:9px;padding:14px 12px 0}
+ #flightPad .button{min-width:45px;padding-inline:11px}
+ #forward{width:100%}
+ .duet>div{padding:18px 14px}
+ #talk .actions{justify-content:space-between;gap:8px}
+ #talk .button{font-size:.84rem;padding-inline:12px}
+ #talk .textButton{font-size:.82rem}
+ #duetStatus{font-size:.91rem}
+ #turns .actions .primary{width:100%}
+ #profiles .labels{font-size:.8rem}
+ .console .labels{gap:6px;font-size:.75rem}
+ #research article{padding-inline:14px}
+ #reliability,#pairTable{overflow-x:auto}
+ #dashboard td,#dashboard th,.duet th,.duet td{font-size:.77rem;padding-inline:2px}
+ #labStats td,#labStats th{padding-inline:4px}
+}
+@media(max-width:355px){
+ #trail.ready label,header nav a:nth-child(3){display:none}
+ #talk .actions .button{width:100%}
+ #turns .actions{gap:8px}
+ #talk .textButton{font-size:.8rem}
+ .intro .actions{gap:16px}
+}

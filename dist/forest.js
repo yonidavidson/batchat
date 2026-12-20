@@ -265,7 +265,7 @@
    g.font='600 11px system-ui';g.textAlign='center';g.fillStyle=color
    const py=clamp(y+dy,64,h-54),px=clamp(x,52,w-52)
    if(x<-8||x>w+8)return
-   g.shadowColor='#000';g.shadowBlur=8;g.fillText(name,px,py);g.shadowBlur=0
+   g.shadowColor='#000';g.shadowBlur=8;g.fillText(I18N.t(name),px,py);g.shadowBlur=0
   }
   if($('view').selectedIndex!==1)mark(q,'IN FLIGHT','#ffda90',-max(44,project(q)[2]*.81))
   if(seeLeaf&&$('view').selectedIndex!==1)mark(leaf,'ROOST','#a1ffda',max(37,project(leaf)[2]*.28))
