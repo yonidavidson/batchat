@@ -1,0 +1,13 @@
+[package]
+name = "batchat"
+version = "0.1.0"
+edition = "2021"
+description = "Bat bioacoustics, slowed synthesis and exploratory benchmarks"
+
+[lib]
+crate-type = ["rlib","cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

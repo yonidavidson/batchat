@@ -1,0 +1,6 @@
+/target
+/.openai
+/raw
+__pycache__
+*.wav
+.DS_Store
