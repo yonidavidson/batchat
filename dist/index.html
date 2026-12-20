@@ -2,33 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · A voice in the leaves</title>
+<title>BatChat · The listening forest</title>
+<meta property="og:title" content="BatChat · Can we answer a bat?">
+<meta property="og:description" content="Follow a bat through a Costa Rican forest, hear a real call and build a reply. Explore 446 trials, including the quiet ones.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/flight.png">
+<meta property="og:type" content="website">
 <meta name="description" content="Listen to a simulated bat exchange, generate your own reply, and test what recordings can tell us. An interactive bioacoustics study.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#studio">Listen</a><a href="#analyze">Analyze</a><a href="#research">Evidence</a></nav>
+ <nav><a href="#studio">Listen</a><a href="#forest">Forest</a><a href="#research">Evidence</a></nav>
  <a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a>
 </header>
 <main>
  <section id="home">
  <div class="scene" aria-hidden="true"></div><div class="motes" aria-hidden="true"></div>
  <div class="wrap intro">
- <div class="kicker">BIOACOUSTICS &nbsp; / &nbsp; COSTA RICA</div>
+ <div class="kicker">BATCHAT 2.0 &nbsp; · &nbsp; COSTA RICA</div>
  <h1>Can we <br>answer <em>a bat?</em></h1>
- <p>In a rainforest at night, a flying bat whistles. A bat inside a curled leaf answers. Listen to a reconstruction, then shape a reply of your own.</p>
+ <p>In a rainforest at night, a flying bat whistles. A bat inside a curled leaf might answer. Sometimes the forest stays quiet. Listen to both outcomes and shape a reply of your own.</p>
  <div class="actions"><a class="button primary" href="#studio" id="begin"><i class="play"></i>Hear the exchange</a><button id="watch" class="textButton"><span class="filmIcon"><i class="play"></i></span>Watch the film</button></div>
  </div>
  <div class="species">Spix’s disc-winged bat<br><i>Thyroptera tricolor</i></div>
  </section>
  <div class="wrap">
+ <nav id="trail" aria-label="Explore the lab">
+<label for="jumpMenu">Explore</label><select id="jumpMenu" aria-label="Go to a lab section"></select><a href="#home" id="toTop" aria-label="Return to the top">↑</a>
+<a href="#studio">Synthesize</a><a href="#forest">Fly in 3D</a><a href="#trials">Predict</a><a href="#compare">Real or synthetic?</a><a href="#analyze">Analyze</a><a href="#egypt">Fruit bats</a><a href="#research">Evidence</a>
+</nav>
  <section id="studio" class="panel">
  <div class="row"><div class="kicker">LISTENING LAB</div><span class="meta" id="engine">Loading audio…</span></div>
  <div class="row head"><h2>Call &amp; response</h2>
  <div class="switch" id="preset"><button aria-pressed="true">Short</button><button aria-pressed="false">Long</button><button aria-pressed="false">Variable</button></div></div>
- <p class="muted">Follow the falling whistle in gold. The green pulses are a generated reply. Both sounds are synthetic.</p>
+ <p class="muted">Follow the falling whistle in gold. The green pulses are a generated reply. Both sounds are synthetic. Listen on headphones at low volume, away from wildlife.</p>
  <div id="plot">
  <div class="labels"><span class="gold">Inquiry</span><span class="mint" id="count">Reply</span></div>
  <div class="graph"><canvas id="spectrum" aria-label="Spectrogram of the synthetic inquiry and reply, with original frequency and time axes"></canvas><div id="cursor" hidden></div></div>
@@ -37,7 +45,7 @@
  <div class="row transport">
  <button class="button primary" id="play" disabled><i class="play"></i>Play exchange</button>
  <div class="switch" id="speed" aria-label="Time expansion"><button aria-pressed="false">10×</button><button aria-pressed="true">20×</button><button aria-pressed="false">30×</button></div><span class="meta speedLabel">slower</span>
- <button class="textButton" id="save" aria-label="Download slowed WAV file" title="Save audio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>WAV</span></button>
+ <button class="textButton" id="save" aria-label="Download slowed WAV file" title="Save at 20× slower"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>20× WAV</span></button>
  </div>
  <div id="listenStatus" role="status">Choose a reply or adjust the two controls below.</div>
  <div class="knobs">
@@ -46,7 +54,82 @@
  </div>
  <div class="row explain"><span id="details"></span><button id="reset">Reset</button></div>
  </section>
- <section class="story">
+ <section class="chapter" id="forest">
+ <div class="kicker">01 &nbsp; / &nbsp; THE FLIGHT</div>
+ <h2>Listen from <em>inside the forest.</em></h2>
+ <p class="muted">Follow the flying bat in gold. Green rings mark calls from the leaf. Move the view with a finger or use the controls below.</p>
+ <div class="theatre">
+  <div id="viewport">
+   <canvas id="sky" aria-label="Perspective flight through a simulated forest, with sound spreading from the flying bat and leaf"></canvas>
+   <div class="hud"><span id="flightStage">At the forest edge</span><span id="clock">00 ms</span></div>
+   <div class="footHUD"><span id="flightKey">Illustrated flight · 20× audio</span><button id="wide" aria-pressed="false">Expand</button></div>
+  </div>
+  <div class="flightControls">
+   <button class="button primary" id="fly" disabled>Start flight</button>
+   <label>Listen to <select id="scenario"><option value="reply">A reply</option><option value="quiet">Silence</option><option value="random">Draw a trial</option></select></label>
+   <label>Camera <select id="view"><option>Clearing</option><option>Follow</option><option>From leaf</option></select></label>
+   <button id="panL" aria-label="Rotate left">←</button><button id="panR" aria-label="Rotate right">→</button>
+  </div>
+ </div>
+ <p id="flightNote" class="note" role="status">The scene uses the <a href="#studio">reply you create</a>. “Draw a trial” samples one of 446 experiments to decide whether the leaf answers. Each flight compresses an entire trial into a single illustration.</p>
+ <details><summary>How the sound travels</summary><p>The audio is a 20× time expansion of the studio waveform, with stereo positioning relative to the camera. The flying bat moves in three dimensions. Gold and green wavefronts propagate at an illustrative 343 m/s on the slowed clock. The scenery, bat size and flight path are artistic. There is no measured trajectory, propagation delay in the audio or evidence this reply would attract a bat.</p></details>
+</section>
+<section class="chapter" id="trials">
+ <div class="kicker">02 &nbsp; / &nbsp; 446 FIELD TRIALS</div>
+ <h2>Will the leaf <em>answer?</em></h2>
+ <p class="muted">Twice, the same flying bat called 25 times in five minutes to the same roosting bat. Three days apart, the researchers counted <strong>0</strong> and <strong>474</strong> response calls. Try predicting another trial.</p>
+ <div class="panel trial">
+  <div class="row"><div class="kicker" id="trialNo">FIELD CARD</div><button id="shuffle" class="textButton mint">Another trial ↻</button></div>
+  <div class="two">
+   <div>
+    <h3 id="trialTitle">The flying bat</h3><p id="trialInfo"></p><label>Roosting bat <select id="identity"></select></label>
+    <div class="dots" id="pastDots" aria-hidden="true"></div><p id="pastSummary" class="note"></p>
+   </div>
+   <div class="chance"><div class="kicker">MODEL ESTIMATE</div><output id="probability"></output><p id="odds"></p><div class="rail"><i id="oddsBar"></i></div><span class="note" id="uncertainty"></span></div>
+  </div>
+  <div class="choice" id="guess"><b>Your prediction</b><button class="button primary" data-answer="yes">At least one call</button><button class="button outline" data-answer="no">Silence</button></div>
+  <div id="reveal" hidden role="status"></div>
+  <div id="afterTrial" class="actions" hidden><button id="replayTrial" class="textButton mint">Hear an illustration in 3D →</button><button class="textButton" id="nextTrial">Next trial ↻</button></div>
+ </div>
+ <details><summary>How we model individual differences</summary><p>Each card uses the most recent trial for the selected bat unless you draw a random one. Dots show earlier trials as a roosting bat, with green for a response. The model uses only earlier dates and adds three trials at the earlier population rate to stabilize small samples. The interval describes the unadjusted historical fraction. Repeated observations are correlated. Bat numbers are local to this study, and differences can reflect circumstances as well as individuals.</p>
+ <p>The study counts calls across entire trials lasting up to six minutes. A silent trial means no recorded response calls. These counts cannot tell us which whistle prompted which response, or what any bat meant. <a href="#research">See model scores</a>.</p></details>
+</section>
+<section id="compare" class="chapter">
+ <div class="kicker">03 &nbsp; / &nbsp; THE LISTENING ROOM</div>
+ <h2>Which sound came <em>from a bat?</em></h2>
+ <p class="muted">Compare 19 recorded replies from eight juvenile Spix’s disc-winged bats with a reconstruction of each one. Then try five blind rounds. Headphones recommended.</p>
+ <div class="panel">
+  <div id="openArchive">
+   <h3>Bring in the recordings</h3>
+   <p class="muted">Load the 3.8 MB teaching archive from Marcelo Araya-Salas’s GitHub. Your browser unpacks the original sounds locally. No microphone or account needed.</p>
+   <div class="actions"><button id="loadRec" class="button primary">Load recordings</button><label class="button outline upload">Open local RDS<input type="file" accept=".rds,.RDS" id="archive"></label></div>
+   <p class="note"><a href="https://marce10.github.io/PR_BIR_2024/measure_acoustic_structure.html" target="_blank" rel="noopener">Source and credits</a> · <a id="rdsLink" href="https://raw.githubusercontent.com/maRce10/PR_BIR_2024/7cb5961bf73c48ce509aa8725334d33131131389/examples/response_calls.RDS">Original RDS file</a></p>
+  </div>
+  <div id="recStatus" role="status"></div>
+  <div id="room" hidden>
+   <div class="row head"><label>Choose a call <select id="track"></select></label><button id="quiz" class="button primary">Start blind test</button></div>
+   <div class="two" id="twins"></div>
+   <p class="note" id="recDescription"></p>
+   <button id="scanReal" class="textButton mint">Analyze this recording →</button>
+  </div>
+  <div id="testRoom" hidden>
+   <div class="row"><div class="kicker" id="round"></div><button id="quit" class="textButton">End test</button></div>
+   <h3>Which is the field recording?</h3><p class="muted">One original and one reconstruction of the same call, both level matched and slowed 20×. Listen to both before choosing.</p>
+   <div class="two" id="blindPair"></div>
+   <p id="verdict" role="status"></p><button class="button primary" hidden id="advance">Next round →</button>
+  </div>
+  <div id="summaryQuiz" hidden>
+   <h3 id="grade"></h3><p id="gradeNote"></p>
+   <p class="note">You may hear recording noise or differences in synthesis. This measures human perception and says nothing about recognition by bats. Replays and repeat visitors are possible.</p>
+   <div id="consentBox"><label><input type="checkbox" id="consent"> I agree to contribute only my score out of five to BatChat’s anonymous totals.</label>
+   <p class="note">Optional. The app stores only counts for each score. No audio, name, ID or per-round answers are sent. The hosting service may keep standard request logs. Contributions cannot be individually removed once added to the totals.</p>
+   <button disabled id="contribute" class="button outline">Contribute score</button></div>
+   <div id="shared" role="status"></div>
+   <div class="actions"><button class="textButton mint" id="csv">Save answers as CSV</button><button class="textButton" id="backRoom">Back to recordings</button></div>
+  </div>
+ </div>
+</section>
+<section class="story">
  <figure><img loading="lazy" src="assets/leaf.png" alt="Illustration of a tiny bat facing up inside a green rolled leaf"><figcaption>Illustration of a leaf roost</figcaption></figure>
  <div><div class="kicker">THE FIELD OBSERVATION</div><h2>Home lasts as long as the leaf stays <em>curled.</em></h2>
  <p>As leaves open, these bats have to find another shelter. A whistle from a bat in flight can prompt a burst of calls from inside a new roost.</p>
@@ -63,30 +146,46 @@
  <div id="result" hidden><canvas id="strip" aria-label="Windows classified as syllable-like, in green, or other, in gray"></canvas><div id="scanText"></div><div class="actions"><button id="hear" class="textButton mint"><i class="play"></i>Hear slowed clip</button></div></div>
  <div id="fileStatus" role="status"></div>
  </section>
- <section id="research">
+ <section id="egypt" class="chapter">
+ <div class="cave" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"><div class="kicker">04 &nbsp; / &nbsp; ISRAEL</div><h2>Life in <em>the colony.</em></h2><small>Egyptian fruit bat · <i>Rousettus aegyptiacus</i></small></div>
+ <div class="panel">
+  <h3>What will the listener do?</h3>
+  <p class="muted">Switch species and study. Explore how context and a listener’s actions before a call relate to what it does next. This model uses behavioral labels from a captive colony in Israel. It never hears a waveform.</p>
+  <div class="two"><label>Interaction <select id="situation"></select></label><label>Before the call <select id="before"><option value="-1">All arrivals</option><option value="2">Already present</option><option value="1">Flew in</option><option value="3">Crawled in</option></select></label></div>
+  <div id="behaviors" aria-live="polite"></div>
+  <p class="note" id="caution"></p><details><summary>How to read this forecast</summary><p>Green bars show predictions fitted to the full eligible dataset. The white ticks show observed shares in the same subset. We use 20 prior observations at the colony distribution for each context, then 20 at the context distribution for each arrival type. Very small cells mostly reflect these assumptions. This is an association, not evidence that a call caused a departure.</p></details>
+ </div>
+</section>
+<section id="research">
  <div class="kicker">MODEL CHECKS</div><h2>What did the model <em>learn?</em></h2>
- <p class="muted">We tested two different questions using recordings from separate species. You can inspect the results below.</p>
+ <p class="muted">Each test below separates training and evaluation. For prediction errors and Brier scores, smaller values are better. The two species use separate datasets.</p>
+ <div id="benchmark"></div>
  <article><h3>Can we spot a reply syllable?</h3><div class="meta">Spix’s disc-winged bat · 19 calls, 8 juveniles</div>
- <div class="rails"><div><b>Marked syllables detected</b><span>168 / 173</span></div><div class="rail"><i style="width:97.11%"></i></div>
- <div><b>Gaps falsely flagged</b><span>46 / 173</span></div><div class="rail warn"><i style="width:26.59%"></i></div></div>
- <p>Each test left out one bat’s recordings. The detector often confused gaps with calls. Use it to find places worth inspecting. It cannot identify a species or tell you what a bat meant.</p>
- <details><summary>How the test works</summary><p>For each eligible syllable we measured a central 1 ms window and the center of the following gap. The classifier compares total and peak power in the 38–85 kHz bins against two class averages. Seven bats had eligible pairs. One bat contributed almost half the test windows. The test excludes background field noise and uses balanced labels.</p>
- <p>We also predicted the next interval within a reply. Across 161 intervals, repeating the previous gap missed by 1.01 ms on average. A median gap learned from other bats missed by 1.18 ms. This test assumes a next syllable exists.</p></details></article>
- <article><h3>What happens after a call?</h3><div class="meta">Egyptian fruit bat · 91,080 annotations</div>
- <p>A second study recorded what the listener did after an interaction. Choose a context to compare a prediction with observations kept aside for testing.</p>
+ <div class="rails"><div><b>Marked syllables detected</b><span>170 / 173</span></div><div class="rail"><i style="width:98.27%"></i></div>
+ <div><b>Gaps falsely flagged</b><span>9 / 173</span></div><div class="rail warn"><i style="width:5.20%"></i></div></div>
+ <p>Each test left out one bat’s recordings. All nine false alarms came from one bat. This diagnostic checks small, preselected windows. Use it to find places worth inspecting. It cannot identify a species or tell you what a bat meant.</p>
+ <details><summary>How the test works</summary><p>For each eligible syllable we measured a central 1 ms window and the center of the following gap. A logistic classifier uses fractional energy and peak power in the 38–85 kHz band plus log RMS relative to clip peak. The former nearest-centroid detector found 168 syllables and falsely flagged 46 gaps. Seven bats had eligible pairs. One bat contributed almost half the test windows. The test excludes long stretches of background noise and uses balanced labels.</p>
+ <p>We also predicted the next interval within a reply. The running median reached 0.71 ms mean absolute error. Across 161 intervals, repeating the previous gap missed by 1.01 ms on average. A median gap learned from other bats missed by 1.18 ms. This test assumes a next syllable exists.</p></details></article>
+ <article><h3>Earlier test by file</h3><div class="meta">Egyptian fruit bat · 91,080 annotations</div>
+ <p>This earlier Egyptian fruit bat comparison includes unidentified listeners and tests the simpler context model on separate files. Choose a context to compare a prediction with observations kept aside for testing.</p>
  <div class="switch" id="context"><button aria-pressed="true">Feeding</button><button aria-pressed="false">Sleep cluster</button><button aria-pressed="false">Fighting</button></div>
  <div id="forecast" aria-live="polite"></div>
  <p id="fcNote"></p>
  <details><summary>Data split and prediction errors</summary><p>We filtered out unknown contexts and listener outcomes, then held out every fifth file ID. The model estimates the chance of flying or crawling away, adding 20 observations at the training average to stabilize each context. On 16,688 held-out annotations the Brier score was 0.0554, versus 0.0581 for a constant prediction. Lower is better. The same bat may appear in both sets.</p>
  <p>Only 373 adjacent, non-overlapping pairs with unambiguous current participants and a known next caller met our turn-taking criteria. In 35 cases, the listener called next. Only four such events fell in the test set. These data cannot establish that one call answered another.</p></details></article>
  <article><h3>Data &amp; credits</h3>
- <ul><li><a href="https://doi.org/10.1098/rsbl.2009.0964">Chaverri, Gillam &amp; Vonhof (2010)</a> · Inquiry and response timing</li>
+ <ul><li><a href="https://doi.org/10.1098/rstb.2023.0195">Chaverri et al. (2024)</a> · <a href="https://github.com/morceglo/Vocal-interactions-Thyroptera-tricolor">446 paired trials</a></li><li><a href="https://doi.org/10.1098/rsbl.2009.0964">Chaverri, Gillam &amp; Vonhof (2010)</a> · Inquiry and response timing</li>
  <li><a href="https://marce10.github.io/PR_BIR_2024/measure_acoustic_structure.html">Araya-Salas (2024)</a> · 198 annotated reply syllables</li>
  <li><a href="https://doi.org/10.1038/sdata.2017.143">Prat et al. (2017)</a> · Egyptian fruit bat behavior</li></ul>
  <p>Original AI illustrations and synthetic narration. The film uses an original score and simulated vocalizations. Listen with headphones at low volume. Keep playback away from wildlife.</p></article>
  </section>
+ <button id="resume" hidden class="button primary">↩ Return to film</button>
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
-<dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt" kind="captions" label="English" srclang="en"></video><div id="videoError" hidden>The film is included in the <a href="https://github.com/yonidavidson/batchat/actions/runs/50597643956">film download</a>.</div></dialog>
-<script src="lab.js" defer></script></body></html>
+<dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt" kind="captions" label="English" srclang="en"></video><div id="videoError" hidden><a href="batchat.mp4">Open the MP4 directly</a></div>
+<div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
+<div id="cueLabel" role="status"></div><div id="chapters"><button data-time="0">Opening</button><button data-time="19.6">Timing</button><button data-time="29.5">Recordings</button><button data-time="43.465">Short</button><button data-time="53.293">Long</button><button data-time="60">Evidence</button></div></dialog>
+<script src="lab.js" defer></script>
+<script src="research.js" defer></script>
+<script src="forest.js" defer></script></body></html>

@@ -45,13 +45,18 @@ function features(x,sr){
  return [band,peak,freq]
 }
 
-function analyze(x,sr,centers){
+function analyze(x,sr,fit){
+ const {mu,sd,b}=fit
+ const max=x.reduce((a,f)=>Math.max(a,Math.abs(f)),0)||1
  const classes=[],n=Math.round(sr/1000)
  let best=0,peak=0
  for(let i=0;i+n<=x.length;i+=n){
   const [band,p,f]=features(x.subarray(i,i+n),sr)
-  const d=centers.map(([s,t])=>(band-s)**2+(p-t)**2)
-  const k=Number(d[1]<d[0]);classes.push(k)
+  let energy=0
+  for(let j=i;j<i+n;j++)energy+=x[j]*x[j]
+  const level=Math.log(Math.max(.00001,Math.sqrt(energy/n)/max))
+  const k=Number([band,p,level].reduce((z,f,l)=>z+b[l+1]*(f-mu[l])/sd[l],b[0])>=0)
+  classes.push(k)
   if(k&&p>best){best=p;peak=f}
  }
  return {classes,peak}
@@ -89,10 +94,11 @@ function wav(x){
 'use strict'
 const $=id=>document.getElementById(id)
 const pairs=[[16,9,.4],[17,18,.48],[13,14,.58]]
-let calls,results,m,ac,source,raf,selected=0,expansion=20,signal,clip,clipRate,model,paintId
+let calls,results,experiments,m,ac,source,raf,selected=0,expansion=20,signal,clip,clipRate,model,paintId
 const set=(id,s)=>{$(id).textContent=s}
 function select(id,index){[...$(id).children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))}
 function stop(){
+ window.extraStop?.()
  if(source){source.onended=null;source.stop();source.disconnect();source=null}
  cancelAnimationFrame(raf);$('cursor').hidden=true
  $('play').innerHTML='<i class="play"></i>Play exchange'
@@ -191,7 +197,7 @@ function draw(){
 }
 function scan(x,sr){
  stop()
- const {classes,peak}=analyze(x,sr,results.detector.centers)
+ const {classes,peak}=analyze(x,sr,experiments.detection)
  $('result').hidden=false
  const {ctx,w,h}=surface($('strip'))
  classes.forEach((v,i)=>{ctx.fillStyle=v?'#79e6c2':'#385360';ctx.fillRect(i*w/classes.length,v?3:h*.42,Math.max(1,w/classes.length-1),v?h-6:h*.16)})
@@ -239,7 +245,7 @@ function wire(){
  predict(0);refresh()
 }
 const movie=$('film'),cinema=$('cinema')
-$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(!movie.getAttribute('src'))movie.src='batchat.mp4';movie.play().catch(()=>{})}
+$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(!movie.getAttribute('src'))movie.src='batchat.mp4';$('resume').hidden=true;movie.play().catch(()=>{})}
 movie.onerror=()=>{$('videoError').hidden=false}
 $('close').onclick=()=>cinema.close();cinema.onclose=()=>movie.pause()
 for(let j=1;j<28;j++){
@@ -249,12 +255,13 @@ for(let j=1;j<28;j++){
 async function init(){
  const pack=window.BAT_PACK
  const data=async name=>{const r=await fetch(name+'.json');if(!r.ok)throw Error(name);return r.json()}
- ;[calls,results]=pack?[pack.calls,pack.results]:await Promise.all([data('calls'),data('results')])
+ ;[calls,results,experiments]=pack?[pack.calls,pack.results,pack.experiments]:await Promise.all([data('calls'),data('results'),data('experiments')])
  try{
   const bytes=pack?Uint8Array.from(atob(pack.wasm),s=>s.charCodeAt(0)):await (await fetch('batchat.wasm')).arrayBuffer()
   m=(await WebAssembly.instantiate(bytes)).instance.exports
  }catch{m=null}
  set('engine',m?'Rust · WebAssembly':'JavaScript audio')
  wire()
+ window.readyLab=true;window.dispatchEvent(new Event('labready'))
 }
 init().catch(()=>set('engine','Audio data unavailable. Open the bundled index.html or start a local server.'))

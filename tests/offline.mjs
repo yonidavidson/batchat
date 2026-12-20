@@ -8,7 +8,10 @@ const v=new VirtualConsole()
 v.on('jsdomError',err=>errors.push(err.message))
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:v,beforeParse(w){
  w.WebAssembly=WebAssembly
- w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{}})
+ const ctx=new Proxy({},{get:()=>()=>ctx})
+ w.HTMLCanvasElement.prototype.getContext=()=>ctx
+ w.HTMLElement.prototype.scrollIntoView=()=>{}
+ w.HTMLMediaElement.prototype.pause=()=>{}
 }})
 const d=dom.window.document,el=id=>d.getElementById(id)
 for(let i=0;i<100&&el('play').disabled;i++)await new Promise(resolve=>setTimeout(resolve,30))
@@ -28,5 +31,13 @@ assert.ok(el('forecast').textContent.includes('0.9%'))
 el('reset').click()
 assert.equal(el('delayVal').textContent,'178 ms')
 assert.ok(el('film').getAttribute('src').startsWith('data:video/mp4'))
+assert.equal(el('identity').options.length,74)
+assert.equal(el('fly').disabled,false)
+assert.equal(el('behaviors').children.length,4)
+assert.match(el('benchmark').textContent,/0\.2270/)
+el('guess').querySelector('button').click()
+assert.equal(el('reveal').hidden,false)
+assert.equal(el('afterTrial').hidden,false)
+assert.equal(el('jumpMenu').options.length,7)
 assert.deepEqual(errors,[])
 dom.window.close()

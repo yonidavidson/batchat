@@ -26,15 +26,32 @@ jobs:
       - name: Recompute measurements and compare with committed results
         run: |
           node tools/reproduce.mjs
-          git diff --exit-code -- data/contours.csv dist/calls.json dist/results.json
+          git diff --exit-code -- data/contours.csv dist/calls.json dist/results.json dist/experiments.json
       - run: cargo test --release
       - run: cargo build --release --lib --target wasm32-unknown-unknown
       - run: cp target/wasm32-unknown-unknown/release/batchat.wasm dist/batchat.wasm
       - run: node tests/check.mjs && node --check dist/lab.js && node tests/parity.mjs
+      - name: Test the recordings, forecasts and listening poll
+        run: |
+          node --check dist/forest.js
+          node --check dist/research.js
+          node tests/field.mjs
+          node tests/poll.mjs
+      - name: Check the live poll without submitting a score
+        continue-on-error: true
+        run: node tests/live-poll.mjs
+      - name: Reuse the published film and captions
+        if: ${{ !inputs.film_run }}
+        uses: actions/checkout@v5
+        with:
+          ref: 421ea6795e5356a2efb3f729e7c66e6f83dfab35
+          path: media
+          persist-credentials: false
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.film_run != '' }}
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.film_run || '50597643956' }}
+          run-id: ${{ inputs.film_run }}
           name: film
           path: media
       - run: |

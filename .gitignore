@@ -4,3 +4,5 @@
 __pycache__
 *.wav
 .DS_Store
+/release
+/node_modules

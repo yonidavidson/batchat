@@ -1,19 +1,26 @@
 // Data preparation uses Node 22 built-ins only. Reject any source revision
 // different from the one inspected for this release.
 import fs from 'node:fs'
+import {extensions} from './analytics.mjs'
 import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 async function get(url,hash){
+ if(process.env.LOCAL_INPUTS){
+  const b=fs.readFileSync('raw/'+(url.endsWith('.RDS')?'resp.rds':url.endsWith('Original.csv')?'egy.csv':'bats.csv'))
+  assert.equal(createHash('sha256').update(b).digest('hex'),hash)
+  return b
+ }
  const r=await fetch(url)
  if(!r.ok)throw Error('Source request failed '+r.status)
  const bytes=Buffer.from(await r.arrayBuffer())
  assert.equal(createHash('sha256').update(bytes).digest('hex'),hash)
  return bytes
 }
-const [rds,csv]=await Promise.all([
- get('https://raw.githubusercontent.com/maRce10/PR_BIR_2024/master/examples/response_calls.RDS','49c92fd7aa74f9b87100f0073f6089b05df73c91768899e2675852804a5e37c5'),
- get('https://raw.githubusercontent.com/mahika-c/bat-llm/HEAD/starter_code/Annotations_Original.csv','e53558a459c1ed5484ce57b24fb94c2b78fb3988aace6971aa6ade10dc7f3b24')
+const [rds,csv,trials]=await Promise.all([
+ get('https://raw.githubusercontent.com/maRce10/PR_BIR_2024/7cb5961bf73c48ce509aa8725334d33131131389/examples/response_calls.RDS','49c92fd7aa74f9b87100f0073f6089b05df73c91768899e2675852804a5e37c5'),
+ get('https://raw.githubusercontent.com/mahika-c/bat-llm/68969a87a8effdf0e24bc5098946f3228958ac69/starter_code/Annotations_Original.csv','e53558a459c1ed5484ce57b24fb94c2b78fb3988aace6971aa6ade10dc7f3b24'),
+ get('https://raw.githubusercontent.com/morceglo/Vocal-interactions-Thyroptera-tricolor/b80ee362cabb9f561d44742697e5686c016e1403/data/processed/calling-association-kinship-data.csv','414078827632f32ef48833a7db3915fec95bc2990285f4774422c5b46a1a947b')
 ])
 function extract(raw){
  const d=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
@@ -166,4 +173,6 @@ const data=calls.flatMap((t,i)=>t.pulses.map(p=>[i,...p].join(','))).join('\n')+
 fs.writeFileSync('data/contours.csv',data)
 fs.writeFileSync('dist/calls.json',JSON.stringify(calls))
 fs.writeFileSync('dist/results.json',JSON.stringify(results,(_,v)=>typeof v==="number"?Number(v.toFixed(12)):v))
-console.log(results)
+const extra=extensions(trials.toString(),csv.toString(),calls,waves,features)
+fs.writeFileSync('dist/experiments.json',JSON.stringify(extra,(_,v)=>typeof v==='number'?Number(v.toFixed(9)):v))
+console.log({roost:extra.roost.metrics,egypt:extra.egypt.brier,detector:extra.detection.matrix,timing:extra.timing})
