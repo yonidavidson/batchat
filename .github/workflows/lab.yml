@@ -3,20 +3,47 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      film_run:
+        description: ID of a successful Film run
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo test --release
       - run: cargo build --release --lib --target wasm32-unknown-unknown
       - run: cp target/wasm32-unknown-unknown/release/batchat.wasm dist/batchat.wasm
-      - run: node tests/check.mjs
+      - run: node tests/check.mjs && node --check dist/lab.js && node tests/parity.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.film_run || '50597643956' }}
+          name: film
+          path: media
+      - run: |
+          cp media/batchat.mp4 media/film.vtt dist/
+          cp media/assets/poster.jpg dist/assets/
+          node tools/bundle.mjs
+          npm install --no-save --no-audit --no-fund jsdom@26
+          node tests/offline.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: BatChat
+          path: release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Website
           path: dist

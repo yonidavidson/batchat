@@ -1,0 +1,32 @@
+// Test offline integration with a DOM fixture. No external network requests.
+import {JSDOM, VirtualConsole} from 'jsdom'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const html=fs.readFileSync('release/BatChat.html','utf8')
+const errors=[]
+const v=new VirtualConsole()
+v.on('jsdomError',err=>errors.push(err.message))
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:v,beforeParse(w){
+ w.WebAssembly=WebAssembly
+ w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{}})
+}})
+const d=dom.window.document,el=id=>d.getElementById(id)
+for(let i=0;i<100&&el('play').disabled;i++)await new Promise(resolve=>setTimeout(resolve,30))
+assert.deepEqual(errors,[])
+assert.equal(el('engine').textContent,'Rust · WebAssembly')
+assert.equal(el('count').textContent,'Reply · 9 syllables')
+el('preset').children[1].click()
+assert.equal(el('count').textContent,'Reply · 17 syllables')
+el('delay').value=201
+el('delay').dispatchEvent(new dom.window.Event('input'))
+assert.equal(el('delayVal').textContent,'201 ms')
+el('sample').click()
+assert.equal(el('result').hidden,false)
+assert.ok(el('scanText').textContent.includes('150 windows'))
+el('context').children[1].click()
+assert.ok(el('forecast').textContent.includes('0.9%'))
+el('reset').click()
+assert.equal(el('delayVal').textContent,'178 ms')
+assert.ok(el('film').getAttribute('src').startsWith('data:video/mp4'))
+assert.deepEqual(errors,[])
+dom.window.close()
