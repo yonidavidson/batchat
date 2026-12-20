@@ -17,16 +17,14 @@ def inspect(item):
     files=data['files']
     print('Files',len(files),[(x['id'],x['name'],x['size']) for x in files[:6]])
     return data
-for suffix in ['75','98']:
-    matched=[item for item in articles if re.search(r'files\s+0?'+suffix+r'\b',item['title'],re.I)]
-    if not matched: continue
-    meta=inspect(matched[0])
-    if len(meta['files'])!=1: continue
-    f=meta['files'][0]
-    if not (f['name'].lower().endswith('.7z') and f['size']<700000000):continue
-    with fetch(f['downloadUrl']) as src,open('source.7z','wb') as dst:shutil.copyfileobj(src,dst)
-    assert hashlib.md5(pathlib.Path('source.7z').read_bytes()).hexdigest()==f['computed_md5']
-    files=subprocess.check_output(['7z','l','-ba','source.7z'],text=True).splitlines()
-    print('Contents',len(files),files[:2],files[-2:])
-    print([x for x in files if re.search(r'74616|97802|82037',x)][:6])
-if not any('75' in a['title'] for a in articles):print([a['title'] for a in articles[:15]])
+targets={74616,82037,97802,122173,130463,131561,132543,165609,190173,201001,201694,246108,246109,246208,246866,248086,250347,255113}
+for item in articles:
+    print(item['id'],item['title'])
+for item in articles:
+    if 'FileInfo' in item['title']:
+        f=inspect(item)['files'][0]
+        with fetch(f['downloadUrl']) as src:
+            for i,b in enumerate(src):
+                if i<3 or b.split(b',')[0] in {str(t).encode() for t in targets}:print(b[:180])
+for item in [a for a in articles if 'vocalizations files ' in a['title'] and 'FileInfo' not in a['title']][:4]:
+    inspect(item)
