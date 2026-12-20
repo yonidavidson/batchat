@@ -1,0 +1,17 @@
+name: Colony recordings
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/pair-source.py', '.github/workflows/pairs.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -u tools/pair-source.py
