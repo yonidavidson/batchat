@@ -1,8 +1,0 @@
-node_modules/
-*.wav
-*.onnx
-*.f32
-*.bin
-timing.json
-narration.json
-package*.json
