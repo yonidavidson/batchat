@@ -1,14 +1,18 @@
 # BatChat
 
+**[Open the listening lab](https://yonidavidson.github.io/batchat/)** · [Watch the 72-second film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
+
 **Can a computer compose a call that a bat would recognize?** Explore how a bat finds a leaf roost, hear a simulated exchange and change the reply yourself.
 
-![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)
+[![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)](https://yonidavidson.github.io/batchat/)
 
-[Watch the film · MP4](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354593786) · [Interactive lab · HTML](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354608909) · [Film, captions and lab · ZIP](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354628652) · [Static website build](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17355271052)
+Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Watch the film** for the captioned short or **Hear the exchange** to start listening. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
 
-Download **BatChat.html**, open it in a browser and choose **Hear the exchange**. The entire lab runs offline, including its captioned film. For the two listening trials in **BatChat.mp4**, jump to 0:43 and 0:53. Compare the length of the replies after each whistle. Both examples play 20 times slower than the simulated exchange.
+### Take the lab offline
 
-GitHub requires sign-in to download these builds. The linked files expire on March 20, 2027. See [Lab runs](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml) for newer builds. To regenerate expired assets, run the [Film workflow](https://github.com/yonidavidson/batchat/actions/workflows/film.yml), then supply its run ID to Lab.
+[Portable HTML](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354608909) · [Film, captions and lab ZIP](https://github.com/yonidavidson/batchat/actions/runs/50598927671/artifacts/17354628652)
+
+Download **BatChat.html** and open it in a browser. This file includes the audio engine, data and captioned film. GitHub requires sign-in for these two offline builds, which expire on March 20, 2027. The public lab and MP4 above are served separately by GitHub Pages. For new downloads, see [Lab runs](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml) or run [Film](https://github.com/yonidavidson/batchat/actions/workflows/film.yml) and supply its run ID to Lab.
 
 ## The listening experiment
 
