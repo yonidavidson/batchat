@@ -53,7 +53,7 @@ jobs:
           import json
           s=json.load(open("film-info.json"))["streams"]
           assert {q["codec_name"] for q in s}=={"h264","aac"}
-          assert all(50<float(q["duration"])<110 for q in s)
+          assert all(120<float(q["duration"])<310 for q in s)
           assert abs(float(s[0]["duration"])-float(s[1]["duration"]))<.2
           PY
       - uses: actions/upload-artifact@v4
@@ -62,6 +62,8 @@ jobs:
           path: |
             dist/batchat.mp4
             dist/film.vtt
+            dist/film-he.vtt
+            dist/scenes.json
             dist/film-info.json
             dist/assets/poster.jpg
             dist/batchat.wasm
