@@ -1,28 +1,36 @@
-# BatChat 2.0 · The listening forest
+# BatChat 3.0 · The listening forest
 
-**[Open the listening lab](https://yonidavidson.github.io/batchat/)** · [Watch the 72-second film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
+**[Open the listening lab](https://yonidavidson.github.io/batchat/)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he) · [Watch the 3:11 film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [כתוביות בעברית](https://yonidavidson.github.io/batchat/film-he.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
 
 **Can a computer compose a call that a bat would recognize?** Explore how a bat finds a leaf roost, hear a simulated exchange and change the reply yourself.
 
 [![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)](https://yonidavidson.github.io/batchat/)
 
-Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Watch the film** for the captioned short or **Hear the exchange** to start listening. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
+Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
+
+### Try the new experiments
+
+* [Whistle studio](https://yonidavidson.github.io/batchat/#talk) — whistle a descending note or play the example. Change pitch, spacing or level and compare A with B. Save the slowed WAV or export the experiment as JSON.
+* [Echo trail](https://yonidavidson.github.io/batchat/#echo) — send a pulse and steer through the dark toward a clearing. The first tree is 5 m ahead. Its echo takes about 29.2 ms to return. The model uses a round trip at 343 m/s and plays it 20× slower. It selects up to four trunks within 12 m and a 68° cone. Stereo position and attenuation are illustrative. The 24 m trail is an acoustic simulation.
+* [Bat profiles](https://yonidavidson.github.io/batchat/#profiles) — browse all 74 roosting individuals. Select a dot to inspect the date, the flying partner and the trial counts. Start with R40 and F17.
+* [Two recorded bats](https://yonidavidson.github.io/batchat/#turns) — listen to both intervals together or separately in six original Egyptian fruit bat recordings. The moving marker follows the sound at 8× time expansion.
+* [Evidence](https://yonidavidson.github.io/batchat/#research) — inspect forecast calibration, compare prediction errors and check the optional human listening totals.
 
 ### Explore the field lab
 
 [Fly through the forest](https://yonidavidson.github.io/batchat/#forest) · [Predict a field trial](https://yonidavidson.github.io/batchat/#trials) · [Take the listening test](https://yonidavidson.github.io/batchat/#compare) · [Visit the Israeli colony](https://yonidavidson.github.io/batchat/#egypt) · [Inspect the tests](https://yonidavidson.github.io/batchat/#research)
 
-**Try this first.** Choose **Load recordings**, play the original and the reconstruction, then take five blind rounds. The browser retrieves a 3.8 MB teaching archive directly from the researcher’s GitHub and checks its SHA-256 digest. It can also read an identical local RDS file. No raw recordings are copied into this repository. The comparison trims both versions to the same duration, fades the ends, matches RMS levels and slows playback by 20×. A reconstruction uses the measured contours of that same call. These are reconstructions of known examples. Recording noise alone could give away the answer.
+**To compare a recording with its reconstruction**, choose **Load recordings**, play the original and the reconstruction, then take five blind rounds. The browser retrieves a 3.8 MB teaching archive directly from the researcher’s GitHub and checks its SHA-256 digest. It can also read an identical local RDS file. This teaching archive stays outside the repository. The six CC0 colony recordings are included separately. The comparison trims both versions to the same duration, fades the ends, matches RMS levels and slows playback by 20×. A reconstruction uses the measured contours of that same call. These are reconstructions of known examples. Recording noise alone could give away the answer.
 
 **In the film** choose **Pause for experiments** to stop at chapter boundaries. Jump from the short or long example to the corresponding synthesizer settings and return to the same point in the film. The forest uses an articulated 3D model, simulated sound rings and a stereo pan that follows the camera against an illustrated background. A sampled field trial only determines whether the leaf answers. The path, scale, ambience and timing of that single illustration are invented.
 
 ### Take the lab offline
 
-Download **BatChat.html** or the **BatChat** ZIP from a successful [Lab build](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml). GitHub requires sign-in for these temporary downloads. The HTML contains the synthesizer, data, scenes and captioned film. For offline comparisons, save the [original RDS](https://raw.githubusercontent.com/maRce10/PR_BIR_2024/7cb5961bf73c48ce509aa8725334d33131131389/examples/response_calls.RDS) separately and use **Open local RDS** in a recent browser with Web Crypto and gzip support. Public web playback needs no sign-in.
+Download **BatChat.html** or the **BatChat** ZIP from a successful [Lab build](https://github.com/yonidavidson/batchat/actions/workflows/lab.yml). GitHub requires sign-in for these temporary downloads. The HTML contains the synthesizer, data, six colony recordings, scenes and captioned film. Microphone access depends on browser permissions and a secure context. The example whistle also works without permission. For offline comparisons, save the [original RDS](https://raw.githubusercontent.com/maRce10/PR_BIR_2024/7cb5961bf73c48ce509aa8725334d33131131389/examples/response_calls.RDS) separately and use **Open local RDS** in a recent browser with Web Crypto and gzip support. Public web playback needs no sign-in.
 
 ## The listening experiment
 
-1. Start with the short exchange. Listen for a downward whistle followed by a much higher burst of notes.
+1. In **Studio**, start with the short exchange. Listen for a downward whistle followed by a much higher burst of notes.
 2. Switch to Long. The inquiry stays fixed. The longer reply blends two different exemplars.
 3. Move the blend and start-time sliders. Each adjustment synthesizes new PCM and recomputes the time-frequency plot. 178 ms is the mean onset-to-onset delay reported in one field study. Other delays are illustrative.
 4. Open **Analyze** to try a synthetic example or an isolated ultrasonic recording. The browser reads up to 350 ms from channel one of a 16-bit PCM WAV sampled at 180–600 kHz. Your file stays local.
@@ -36,20 +44,32 @@ Use headphones at a comfortable level. Audio export is slowed by 20× and intend
 | --- | ---: | --- |
 | Syllable centers and gaps | 170/173 detected, 9/173 gaps falsely flagged | Preselected windows, one eligible juvenile held out at a time |
 | Next syllable interval | 0.71 ms mean absolute error | Copying the last interval gave 1.01 ms and the other-bat median gave 1.18 ms |
+| Next syllable pitch | 1.70 kHz mean absolute error | Copying the previous pitch did slightly better at 1.67 kHz |
 | Any response during a trial | 191/446 trials had no recorded response | Inquiry rate alone scored slightly worse than a constant prediction for unseen individuals |
 | Earlier history of the same roosting bat | 0.2270 Brier vs 0.2626 | On 334 repeat trials, using only prior dates |
 | Fruit bat departure | 0.0539 Brier vs 0.0663 | Context and arrival vs the training average, holding out identified listeners |
-| Listener becomes next caller | 35/373 eligible pairs | Too sparse to establish conversational meaning |
+| Listener becomes next caller | 35/373 eligible pairs | The second listener may be unknown |
+| Both identified participants exchange roles | 22 transitions in 18 files | Selected using known contexts and reversed IDs in both intervals |
 
 Lower Brier scores mean smaller squared errors between a probability and a binary outcome. These are exploratory comparisons. Model choices were developed with these datasets. There is no independent validation cohort.
 
-**No animals participated in this software demonstration.** The inquiry is a reconstruction using published duration and endpoint frequencies. Its intermediate pitch and amplitude are illustrative. The replies are synthetic interpolations of measured juvenile call patterns. No paired dataset establishes that either reply belongs with this inquiry. No playback experiment has validated the generated calls.
+**No animals participated in this software demonstration.** The inquiry is a reconstruction using published duration and endpoint frequencies. Its intermediate pitch and amplitude are illustrative. The classic studio interpolates measured juvenile call patterns. The whistle studio generates sequences from transitions between syllables. No paired dataset establishes that either reply belongs with this inquiry. No playback experiment has validated the generated calls.
 
 ### Disc-winged bats · signal and timing
 
 [Chaverri, Gillam & Vonhof (2010)](https://doi.org/10.1098/rsbl.2009.0964) report how Spix’s disc-winged bats use complementary contact calls to locate roosts. The timing reference and inquiry endpoints come from that paper. Group preferences are described in [Chaverri, Gillam & Kunz (2013)](https://academic.oup.com/beheco/article-abstract/24/2/481/250463).
 
-The [Araya-Salas teaching collection](https://marce10.github.io/PR_BIR_2024/measure_acoustic_structure.html) contains 19 replies from eight juveniles, with 198 annotated syllables. We sample 16 points per syllable using a 400 kHz waveform and an 81-sample Hann window. Frequency estimates are power-squared weighted means on a 0.5 kHz grid inside annotation bounds. We normalize each amplitude envelope, align calls by fractional syllable position, interpolate delay and pitch, then integrate frequency to obtain phase. The two examples in the film use archive positions 17 and 10 at 40% and positions 18 and 19 at 48%, counting from one. Raw waveforms are excluded.
+The [Araya-Salas teaching collection](https://marce10.github.io/PR_BIR_2024/measure_acoustic_structure.html) contains 19 replies from eight juveniles, with 198 annotated syllables. We sample 16 points per syllable using a 400 kHz waveform and an 81-sample Hann window. Frequency estimates are power-squared weighted means on a 0.5 kHz grid inside annotation bounds. We normalize each amplitude envelope, align calls by fractional syllable position, interpolate delay and pitch, then integrate frequency to obtain phase. The two examples in the film use archive positions 17 and 10 at 40% and positions 18 and 19 at 48%, counting from one. The measurements in the repository exclude raw audio from this collection.
+
+#### How the whistle studio generates sound
+
+[acoustics.js](dist/acoustics.js) fits a first-order nearest-neighbor model to 179 consecutive syllable transitions. For each new syllable, the generator chooses two successors from nine neighbors and blends their contours, envelopes and start intervals. It ranks neighbors by squared distance in mean frequency, duration and within-syllable pitch change, scaled by 5 kHz, 1.5 ms and 8 kHz. Opening syllables come from the beginnings of calls. Sequences are limited to 142 ms before editing. JavaScript integrates the frequency curves into audio and plays it at 20× time expansion. The classic studio uses Rust compiled to WebAssembly, with a JavaScript fallback.
+
+The microphone runs locally for at most three seconds. Normalized autocorrelation estimates a periodic tone around 350–3300 Hz. We map duration to 5–18 syllables and median whistle pitch to a shift of up to 4 kHz in either direction. We chose these controls for exploration. The source data contain no human whistles or paired inquiry and response waveforms. The lab stops the microphone before playback and sends no audio to a server.
+
+A is the generated sequence. B changes one of pitch, onset spacing or gain. At zero they sound identical. The closest archive call minimizes summed squared differences in syllable count, total length, mean pitch and mean syllable length scaled by 5, 45 ms, 6 kHz and 1.5 ms. This similarity measure excludes gain. The export contains the seed, derived settings and both contour sets. The microphone waveform is excluded.
+
+For evaluation, hold out all calls of one juvenile at a time. Given the current measured syllable, average the mean pitches of the nine neighbors’ successors and compare against the actual next syllable. Across 179 transitions, this achieved 1.704 kHz mean absolute error. Copying the current pitch achieved 1.666 kHz. The model did not improve on that simple baseline. The test evaluates one-step prediction only.
 
 The detector uses 1 ms windows at labeled syllable centers and centers of immediately following unmarked gaps. Eligible syllables last at least 1 ms, with a gap of at least 2 ms. A regularized logistic regression uses total and peak fractional spectral power in the 38–85 kHz bins and log RMS relative to the recording peak. The training fold supplies the normalization. The older nearest-centroid classifier detected 168 centers and flagged 46 gaps in the same test. All nine false alarms in the updated test were from one bat. The interactive scanner refits on all eligible examples and slides over non-overlapping 1 ms windows. Each of seven eligible individuals was excluded in turn. The eighth had a single syllable. The largest contributor supplied 86 of 173 pairs. Gaps can contain other sounds. This is an exploratory balanced-window test. It cannot estimate performance on continuous field recordings or perform species identification.
 
@@ -62,6 +82,8 @@ Next-onset evaluation uses 161 known within-reply intervals after the first inte
 * **Unseen individual.** Exclude every appearance of the test roosting bat in either role. Compare the training fraction with rates in four inquiry bins (<5, 5–<10, 10–<20, ≥20 per minute), smoothed with 10 trials at that training fraction. Brier scores were 0.2481 and 0.2491 respectively. Counts cover the entire trial, so this is retrospective.
 * **Returning individual.** Use only dates strictly earlier than the trial and add three observations at the earlier population rate to the individual's history as a roosting bat. The cards also display a nominal Wilson interval for the raw earlier fraction. It ignores dependence between trials. No history means the earlier population estimate, or 50% if there are no earlier dates. The repeat-trial comparison excludes first appearances.
 
+Of 117 directed pairs observed on multiple dates, 50 had both a silent trial and a trial with a response. Among the 334 trials with earlier history for the roosting individual, 154 involved a previously unseen directed pair. For these, the Brier score improved from 0.2681 for the earlier population rate to 0.2428 using individual history. In the 180 previously seen pair trials, it improved from 0.2580 to 0.2135. The calibration table compares the mean forecast and the observed share in each 20-point probability band. Repeated measurements of the same animals are dependent.
+
 ### Egyptian fruit bats · behavior
 
 [Prat et al. (2017)](https://doi.org/10.1038/sdata.2017.143) supply a distinct colony study. [Annotation mirror](https://github.com/mahika-c/bat-llm/blob/HEAD/starter_code/Annotations_Original.csv). We filter 91,080 rows down to 83,042 with known context and nonzero listener outcome. The new colony panel keeps four outcomes separate. It uses 31,971 interactions with 26 positive listener IDs. The colony distribution smooths context frequencies with 20 pseudo-observations, then context frequencies smooth the arrival groups in the same way. The interactive bars show a fit to the full eligible sample. For the held-out test we refit after excluding each target listener, files with its test examples and its known appearances as emitter. The benchmark combines flying and crawling away as departure. Colony, context, and context plus arrival scored 0.0663, 0.0599 and 0.0539 respectively.
@@ -70,9 +92,15 @@ In the earlier comparison, departure means flying or crawling away. File IDs div
 
 The next-caller check sorts annotations within a file by starting sample. Require nonoverlap, distinct positive current speaker and listener IDs, positive next speaker ID and known current context. Only four of 82 test pairs had the listener speak next. Adjacency alone does not demonstrate an answer.
 
+### Egyptian fruit bats · recordings with reversed roles
+
+The [Prat collection](https://doi.org/10.6084/m9.figshare.c.3666502) supports a stricter question. In adjacent, non-overlapping annotations in one file, did two distinct, positively identified bats exchange caller and listener roles with the context known in both intervals? [The index](dist/pairs.json) lists the 22 matching transitions across 18 files. The six recordings in [files220.zip](https://doi.org/10.6084/m9.figshare.4556095) are available in the lab. These are examples selected from one volume. The selection is unsuitable for estimating a population rate. Annotation boundaries mark interactions and cannot be used to estimate precise acoustic response latency or prove intent.
+
+[The extraction script](tools/pair-source.py) checks the CC0 license metadata for the annotations, file index and audio. It concatenates the original 250 kHz mono 16-bit PCM in **dist/turns.bin**. The index records the sample offset and length, SHA-256 of each source WAV and a digest for the entire bundle. The browser checks the bundle before playback. It normalizes the two intervals together, fades clip edges and plays at 31,250 samples/s. These bats are a separate species from the ones used for the generator.
+
 ## Listening test and privacy
 
-Each session samples five distinct juveniles, one recording per juvenile and a randomly assigned A/B order per round. A visitor can export answers to a local CSV. Scores stay on the device by default. On the public lab only, a separate checkbox and button send consent and one integer score to the [optional counter](community/worker.mjs). Its [database](community/0000_trials.sql) stores only the count for each score. Aggregate accuracy is shown to contributors after ten sessions. Hosting providers may log requests. No identifying information, uploaded audio, or individual decisions are part of the score payload. Repeats and fabricated scores are possible. The results describe a voluntary demonstration of human listening, with no evidence of bat recognition.
+Each session samples five distinct juveniles, one recording per juvenile and a randomly assigned A/B order per round. A visitor can export answers to a local CSV. Scores stay on the device by default. On the public lab only, a separate checkbox and button send consent and one integer score to the [optional counter](community/worker.mjs). Its [database](community/0000_trials.sql) stores only the count for each score. Anyone can check aggregate accuracy after ten contributed sessions. Checking the totals never submits a score. Hosting providers may log requests. No identifying information, uploaded audio, or individual decisions are part of the score payload. Repeats and fabricated scores are possible. The results describe a voluntary demonstration of human listening, with no evidence of bat recognition.
 
 ## Reproduce
 
@@ -87,15 +115,21 @@ node tests/check.mjs
 node tests/parity.mjs
 node tests/field.mjs
 node tests/poll.mjs
+node tests/night.mjs
+node tools/bundle.mjs
+npm install --no-save jsdom@26
+node tests/offline.mjs
 ```
 
 Run `node tools/reproduce.mjs` from the root to fetch the three pinned inputs and regenerate the derived measurements. The specialized reader checks the input hashes and handles only the referenced RDS layout. The JavaScript fallback matches the Rust PCM within the tolerance in the parity test.
 
-To include the movie locally, copy the movie, captions and poster from the gh-pages branch or extract the Film artifact, put **batchat.mp4** and **film.vtt** in **dist/** and **poster.jpg** in **dist/assets/**. Run `node tools/bundle.mjs` to create **release/BatChat.html**. To serve the website locally, run `python3 -m http.server 8000 --directory dist`. A static host can serve the contents of the Website artifact directly.
+Run `python3 tools/pair-source.py` to rebuild the six colony examples and index from Figshare. The script requests only the required ZIP ranges where supported. A fallback download can take several gigabytes. The [Colony recordings workflow](.github/workflows/pairs.yml) also produces these files.
+
+The movie, poster, chapter times and both caption files are included in **dist/**. Run `node tools/bundle.mjs` to create **release/BatChat.html**. To serve the website locally, run `python3 -m http.server 8000 --directory dist`. A static host can serve the contents of the Website artifact directly.
 
 ## Film production
 
-*A voice in the leaves* is a narrated 4:5 science short. Original AI wildlife illustrations set the scene. The rendered listening sequences use Fourier spectra of the actual synthetic waveforms. A procedural stereo score drops out for the two calls. The narrator is a synthesized British English voice from Kokoro. The script, score, timing, captions and graphics are in **film/**. The [Film workflow](.github/workflows/film.yml) renders and decodes the MP4, then checks both stream durations. It has read-only repository permissions.
+*A voice in the leaves* is a 3-minute, 11-second 4:5 documentary with 13 interactive chapters. It follows the roost search, compares two synthetic replies, visualizes field trials, demonstrates a stereo echo and visits the Israeli colony. Original AI wildlife illustrations set the scene. The rendered listening sequences use Fourier spectra of the actual synthetic waveforms. A procedural stereo score drops out for the two calls. The narrator is a synthesized British English voice from Kokoro. The script, score, timing, captions and graphics are in **film/**. The [Film workflow](.github/workflows/film.yml) renders and decodes the MP4, then checks both stream durations. It has read-only repository permissions.
 
 For a new cut, run **Film** first. In **Lab**, enter that film run ID when starting a manual build. Neither workflow pushes to a branch. Data and third-party components retain their original terms.
 

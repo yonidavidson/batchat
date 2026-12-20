@@ -58,7 +58,7 @@ assert.equal(d.querySelectorAll('track').length,2)
 const w=dom.window,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const until=async fn=>{
  for(let i=0;i<160&&!fn();i++)await delay(25)
- assert.ok(fn(),el('duetStatus').textContent)
+ assert.ok(fn(),el('duetStatus')?.textContent||'Timed out waiting for '+fn)
 }
 let frames=0,stopped=0,played=0
 const track={stop(){stopped++}}
@@ -69,7 +69,7 @@ w.AudioContext=class{
  async resume(){}
  createMediaStreamSource(){return {connect(){},disconnect(){}}}
  createAnalyser(){return {getFloatTimeDomainData(a){
-  const amp=frames++<8?.2:0
+  const amp=frames++ < 8 ? .2 : 0
   for(let i=0;i<a.length;i++)a[i]=amp*Math.sin(2*Math.PI*i*1200/48000)
  }}}
  createBuffer(_,n,sr){return {duration:n/sr,copyToChannel(){}}}
@@ -79,8 +79,9 @@ el('whistle').click()
 await until(()=>el('listenMode').textContent==='LOCAL WHISTLE'&&played===1)
 assert.equal(stopped,1)
 assert.match(el('inputMeta').textContent,/1200 Hz/)
+const firstCaptureFrames=frames
 el('whistle').click()
-await until(()=>frames>8)
+await until(()=>frames>firstCaptureFrames)
 el('whistle').click()
 assert.equal(stopped,2)
 assert.match(el('duetStatus').textContent,/cancelled/)
