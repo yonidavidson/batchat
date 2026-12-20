@@ -36,7 +36,10 @@ async function sound(x,sr,id,report,done){
    frameId=requestAnimationFrame(tick)
   }
   tick()
- }catch{out(id,'Audio unavailable. Tap again to retry.','השמע אינו זמין. לחצו שוב כדי לנסות.')}
+ }catch{if(token!==epoch)return
+  if(player){player.onended=null;player.disconnect();player=null}
+  onFinish=null;done?.(true)
+  out(id,'Audio unavailable. Tap again to retry.','השמע אינו זמין. לחצו שוב כדי לנסות.')}
 }
 function download(data,name,type){
  const a=document.createElement('a')
@@ -123,12 +126,11 @@ function studio(){
   out('whistle','Cancel','ביטול')
   out('duetStatus','Allow the microphone, then whistle a steady note.','אשרו גישה למיקרופון ושרקו צליל רצוף.')
   try{
-   const audio=context()
-   audio.catch(()=>{})
+   await context()
+   if(token!==epoch)return
    const capture=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false},video:false})
    if(token!==epoch){capture.getTracks().forEach(t=>t.stop());return}
-   stream=capture;await audio
-   if(token!==epoch)return
+   stream=capture
    contextNode=ac.createMediaStreamSource(capture)
    const analyzer=ac.createAnalyser();analyzer.fftSize=2048;contextNode.connect(analyzer)
    const buf=new Float32Array(analyzer.fftSize),hz=[]
@@ -163,7 +165,7 @@ function studio(){
  $('replayVoice').onclick=()=>reply()
  $('ab').onclick=()=>reply(true)
  $('saveVoice').onclick=()=>download(wav(synthReply(change)),'BatChat-reply-20x.wav','audio/wav')
- $('exportLab').onclick=()=>download(JSON.stringify({version:3,synthetic:true,seed,count,steer,parameter:kind.value,delta:+amount.value,levelChangeDB:level,closestArchiveCall:near+1,units:'onset and length in ms, 16 kHz samples, 16 relative amplitudes',A:base,B:change},null,2),'BatChat-experiment.json','application/json')
+ $('exportLab').onclick=()=>download(JSON.stringify({version:3,synthetic:true,seed,count,steer,parameter:kind.value,delta:+amount.value,levelChangeDB:level,closestArchiveCall:near+1,units:'onset and length in ms, 16 frequency values in kHz, 16 relative amplitudes',A:base,B:change},null,2),'BatChat-experiment.json','application/json')
  $('closest').onclick=()=>window.useClosest(near)
  newCall();window.addEventListener('resize',()=>drawNotes())
 }
@@ -264,7 +266,7 @@ function recordings(){
   else{draw();out('turnState','First play loads all six recordings (7.6 MB).','בהשמעה הראשונה ייטענו שש ההקלטות (7.6 מ״ב).')}
  }
  async function hear(which){
-  if(onFinish&&head.hidden===false){stop();return}
+  if(which===0&&onFinish&&!head.hidden){stop();return}
   stop();const token=epoch
   try{
    const activation=context();activation.catch(()=>{})

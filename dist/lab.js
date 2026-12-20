@@ -245,7 +245,7 @@ function wire(){
  predict(0);refresh()
 }
 const movie=$('film'),cinema=$('cinema')
-$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(I18N.he&&movie.textTracks[1])movie.textTracks[1].mode='showing';if(!movie.getAttribute('src'))movie.src='batchat.mp4';$('resume').hidden=true;movie.play().catch(()=>{})}
+$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(I18N.he&&movie.textTracks[1])movie.textTracks[1].mode='showing';if(!movie.getAttribute('src'))movie.src='batchat.mp4?v=3000000000';$('resume').hidden=true;movie.play().catch(()=>{})}
 movie.onerror=()=>{$('videoError').hidden=false}
 $('close').onclick=()=>cinema.close();cinema.onclose=()=>movie.pause()
 for(let j=1;j<28;j++){

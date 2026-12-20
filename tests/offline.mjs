@@ -54,5 +54,69 @@ assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
 assert.equal(d.querySelectorAll('track').length,2)
+// Exercise the full permission, capture, synthesis and teardown paths without a real microphone.
+const w=dom.window,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const until=async fn=>{
+ for(let i=0;i<160&&!fn();i++)await delay(25)
+ assert.ok(fn(),el('duetStatus').textContent)
+}
+let frames=0,stopped=0,played=0
+const track={stop(){stopped++}}
+const mic={async getUserMedia(){return {getTracks:()=>[track]}}}
+Object.defineProperty(w.navigator,'mediaDevices',{value:mic})
+w.AudioContext=class{
+ constructor(){this.sampleRate=48000;this.currentTime=0}
+ async resume(){}
+ createMediaStreamSource(){return {connect(){},disconnect(){}}}
+ createAnalyser(){return {getFloatTimeDomainData(a){
+  const amp=frames++<8?.2:0
+  for(let i=0;i<a.length;i++)a[i]=amp*Math.sin(2*Math.PI*i*1200/48000)
+ }}}
+ createBuffer(_,n,sr){return {duration:n/sr,copyToChannel(){}}}
+ createBufferSource(){return {connect(){},disconnect(){},start(){played++},stop(){}}}
+}
+el('whistle').click()
+await until(()=>el('listenMode').textContent==='LOCAL WHISTLE'&&played===1)
+assert.equal(stopped,1)
+assert.match(el('inputMeta').textContent,/1200 Hz/)
+el('whistle').click()
+await until(()=>frames>8)
+el('whistle').click()
+assert.equal(stopped,2)
+assert.match(el('duetStatus').textContent,/cancelled/)
+let allow
+mic.getUserMedia=()=>new Promise(resolve=>{allow=resolve})
+el('whistle').click()
+await until(()=>!!allow)
+el('whistle').click()
+allow({getTracks:()=>[track]})
+await until(()=>stopped===3)
+mic.getUserMedia=async()=>{throw Error('declined')}
+el('whistle').click()
+await until(()=>el('duetStatus').textContent.includes('Microphone unavailable'))
+el('exampleTone').click()
+await until(()=>played===2)
+assert.equal(el('listenMode').textContent,'EXAMPLE')
 assert.deepEqual(errors,[])
 dom.window.close()
+
+// Check the actual RTL markup and dynamic labels in a fresh, offline Hebrew session.
+const iw=new JSDOM(html,{url:'https://example.org/?lang=he',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:v,beforeParse(win){
+ win.WebAssembly=WebAssembly
+ const c=new Proxy({},{get:()=>()=>c})
+ win.HTMLCanvasElement.prototype.getContext=()=>c
+ win.HTMLElement.prototype.scrollIntoView=()=>{}
+ win.HTMLMediaElement.prototype.pause=()=>{}
+}})
+const doc=iw.window.document,heb=id=>doc.getElementById(id)
+await until(()=>heb('turnFile').options.length===6)
+assert.equal(doc.documentElement.dir,'rtl')
+assert.equal(doc.documentElement.lang,'he')
+assert.equal(heb('language').textContent,'English')
+assert.match(heb('watch').textContent,/צפו בסרט/)
+assert.match(heb('generatorTest').textContent,/מעברים/)
+heb('turnRight').click()
+assert.match(heb('range').textContent,/שלחו/)
+assert.deepEqual(errors,[])
+iw.window.close()
+console.log('Mock microphone, permission cancellation, fallback and Hebrew layout passed.')

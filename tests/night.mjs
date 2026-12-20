@@ -44,10 +44,15 @@ for(const [id,[off,n]] of Object.entries(data.index)){
   assert.ok(peak>100)
  }
 }
+let timing
 for(const lang of ['film.vtt','film-he.vtt']){
  const v=read(lang).toString()
  assert.equal(v.match(/-->/g).length,31)
- assert.ok(v.includes('00:03:01'))
+ const times=v.split(/\r?\n/).filter(x=>x.includes('-->'))
+ if(timing)assert.deepEqual(times,timing)
+ timing=times
+ const start=times.at(-1).split(' ')[0].split(':').map(Number)
+ assert.ok(Math.abs(3600*start[0]+60*start[1]+start[2]-json('scenes')['25'])<.01)
 }
 assert.ok(json('scenes')['24']>170)
 console.log('179 transitions, 140 seeds, synthetic whistle detection, role switches, PCM, 31 cues per language verified.')

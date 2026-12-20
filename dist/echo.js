@@ -91,6 +91,7 @@ function cancel(){
  cancelAnimationFrame(anim);clearTimeout(timer)
  for(const a of nodes){a.stop();a.disconnect()}
  nodes=[];stamp=null
+ if($('range').textContent===label('Listening…','מאזינים…'))update()
 }
 window.endEcho=cancel
 function move(turn){
@@ -133,6 +134,7 @@ async function ping(){
   }
   ready=true
  }catch{}
+ if(ticket!==tag)return
  stamp=performance.now()
  set('range',label('Listening…','מאזינים…'))
  timer=setTimeout(()=>set('range',message+(ready?'':label(' · Visual only',' · תצוגה בלבד'))),a?Math.round(a.d*40000/343):1400)

@@ -210,7 +210,7 @@
  <div class="panel"><label>Recording <select id="turnFile"></select></label><div class="turnGraph" dir="ltr"><canvas id="turnWave" aria-label="Waveform and boundary between the two annotated intervals"></canvas><i id="turnHead" hidden></i></div>
  <div class="labels" id="turnLegend" dir="ltr"></div><p class="note" id="boundary"></p>
  <div class="actions"><button class="button primary" id="turnPlay">Play both</button><button class="textButton gold" id="turnFirst">First interval</button><button class="textButton mint" id="turnSecond">Second interval</button></div>
- <div role="status" id="turnState"></div><details><summary>What the labels mean</summary><p>Prat and colleagues recorded Egyptian fruit bats at 250 kHz. We kept adjacent, non-overlapping intervals with known contexts and positive, reversed participant IDs. These boundaries label interactions. They do not measure acoustic response times. A switch in roles does not establish that the calls were directed answers.</p><p>Original monophonic samples, slowed 8× with a common gain for both intervals. These examples are separate from the Costa Rican sound model.</p><a class="mint" href="https://doi.org/10.1038/sdata.2017.143">Paper</a> · <a class="mint" href="https://figshare.com/articles/dataset/4556095">CC0 audio</a> · <a class="mint" href="https://github.com/yonidavidson/batchat/blob/main/dist/pairs.json">All 22 transitions</a></details></div>
+ <div role="status" id="turnState"></div><details><summary>What the labels mean</summary><p>Prat and colleagues recorded Egyptian fruit bats at 250 kHz. We kept adjacent, non-overlapping intervals with known contexts and positive, reversed participant IDs. These boundaries label interactions. They do not measure acoustic response times. A switch in roles does not establish that the calls were directed answers.</p><p>Original monophonic samples, slowed 8× with a common gain for both intervals. These examples are separate from the Costa Rican sound model.</p><a class="mint" href="https://doi.org/10.1038/sdata.2017.143">Paper</a> · <a class="mint" href="https://doi.org/10.6084/m9.figshare.4556095">CC0 audio</a> · <a class="mint" href="https://github.com/yonidavidson/batchat/blob/main/dist/pairs.json">All 22 transitions</a></details></div>
 </section>
 <section id="research">
  <div class="kicker">MODEL CHECKS</div><h2>What did the model <em>learn?</em></h2>
@@ -218,7 +218,7 @@
  <div id="dashboard">
  <article><h3>How often did a pair change?</h3><div id="pairMetrics" class="scores"></div><p>Across days the same pair could have both silence and a response. Below, each row compares earlier population rates with the roosting bat’s history. Smaller errors are better.</p><div id="pairTable"></div>
  <details><summary>Do the predicted probabilities match?</summary><div id="reliability"></div><p>Each row groups earlier-history forecasts by probability. Repeated animals make these points dependent. A bin with one trial tells us very little.</p></details></article>
- <article><h3>Can we predict the next pitch?</h3><div id="generatorTest" class="scores"></div><p>The nine-neighbor model predicts the mean pitch of the next syllable. The simple alternative repeats the last pitch. Each test excludes all calls from one bat. On this sample copying was slightly better. This checks the predictor, not recognition of generated sounds.</p></article>
+ <article><h3>Can we predict the next pitch?</h3><div id="generatorTest" class="scores"></div><p>The scores show mean absolute error in kHz. The model averages the next pitch across nine similar syllables. Copying the previous pitch did slightly better. Each test leaves out one bat’s calls. We still don’t know how a bat would react to these sounds.</p></article>
  <article><h3>Human listening results</h3><p id="totalStatus" role="status">Only voluntary contributions count. A random guess averages 50%. Results are hidden until ten contributed sessions. People can participate more than once.</p><button id="readTotals" class="button outline">Check group results</button> <a href="#compare" class="textButton mint">Take the test →</a></article>
 </div>
  <div id="benchmark"></div>
@@ -245,14 +245,14 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
-<dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt" kind="captions" label="English" srclang="en"><track src="film-he.vtt" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4">Open the MP4 directly</a></div>
+<dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=91de9271d3" defer></script>
+<script src="language.js?v=eb8892b3c7" defer></script>
 <script src="acoustics.js?v=5a7e59aac4" defer></script>
-<script src="lab.js?v=8d7de9e135" defer></script>
+<script src="lab.js?v=55f62e0f91" defer></script>
 <script src="research.js?v=f79b3d5542" defer></script>
 <script src="forest.js?v=2d8e0d6e61" defer></script>
-<script src="night.js?v=c1033837eb" defer></script>
-<script src="echo.js?v=4142ee5433" defer></script>
+<script src="night.js?v=1ccdfc36b4" defer></script>
+<script src="echo.js?v=2dde59b9ac" defer></script>
 </body></html>
