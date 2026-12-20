@@ -2,6 +2,7 @@ name: Lab
 on:
   push:
     branches: [main]
+    paths-ignore: ['tools/pair-source.py', '.github/workflows/pairs.yml', 'film/**', '.github/workflows/film.yml']
   workflow_dispatch:
     inputs:
       film_run:

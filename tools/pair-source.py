@@ -18,13 +18,12 @@ def inspect(item):
     print('Files',len(files),[(x['id'],x['name'],x['size']) for x in files[:6]])
     return data
 targets={74616,82037,97802,122173,130463,131561,132543,165609,190173,201001,201694,246108,246109,246208,246866,248086,250347,255113}
-for item in articles:
-    print(item['id'],item['title'])
+
 for item in articles:
     if 'FileInfo' in item['title']:
         f=inspect(item)['files'][0]
-        with fetch(f['downloadUrl']) as src:
+        with fetch(f['download_url']) as src:
             for i,b in enumerate(src):
                 if i<3 or b.split(b',')[0] in {str(t).encode() for t in targets}:print(b[:180])
-for item in [a for a in articles if 'vocalizations files ' in a['title'] and 'FileInfo' not in a['title']][:4]:
+for item in [a for a in articles if a['title'].endswith((' 101',' 201',' 208',' 221',' 207'))]:
     inspect(item)
