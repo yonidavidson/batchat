@@ -12,7 +12,7 @@ function buildReply(calls,a,b,w,delay){
  return {pulses,delay}
 }
 function synth({pulses,delay}){
- const x=new Float32Array((delay+150)*960),tau=2*Math.PI
+ const x=new Float32Array((delay+Math.max(150,Math.ceil(pulses.at(-1)[0]+pulses.at(-1)[1]+2)))*960),tau=2*Math.PI
  const curve=(a,u)=>{let k=u*(a.length-1),i=Math.floor(k);return a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(k-i)}
  function emit(start,ms,hz,amp,level){
   let j=Math.round(start*960),n=Math.round(ms*960),phase=0
@@ -94,11 +94,11 @@ function wav(x){
 'use strict'
 const $=id=>document.getElementById(id)
 const pairs=[[16,9,.4],[17,18,.48],[13,14,.58]]
-let calls,results,experiments,m,ac,source,raf,selected=0,expansion=20,signal,clip,clipRate,model,paintId
-const set=(id,s)=>{$(id).textContent=s}
+let calls,results,experiments,scenes,colony,m,ac,source,raf,selected=0,expansion=20,signal,clip,clipRate,model,paintId
+const set=(id,s)=>{$(id).textContent=I18N.t(s)}
 function select(id,index){[...$(id).children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))}
 function stop(){
- window.extraStop?.()
+ window.stopNight?.();window.extraStop?.()
  if(source){source.onended=null;source.stop();source.disconnect();source=null}
  cancelAnimationFrame(raf);$('cursor').hidden=true
  $('play').innerHTML='<i class="play"></i>Play exchange'
@@ -218,7 +218,7 @@ function wire(){
   ;[...$(id).children].forEach((el,i)=>el.onclick=()=>fn(i))
  }
  $('play').disabled=false
- $('begin').onclick=playMain
+ 
  $('play').onclick=()=>{if(source){stop();set('listenStatus','Playback stopped.')}else playMain()}
  $('blend').oninput=$('delay').oninput=refresh
  $('reset').onclick=()=>{$('delay').value=178;select('speed',1);expansion=20;pick(0)}
@@ -245,7 +245,7 @@ function wire(){
  predict(0);refresh()
 }
 const movie=$('film'),cinema=$('cinema')
-$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(!movie.getAttribute('src'))movie.src='batchat.mp4';$('resume').hidden=true;movie.play().catch(()=>{})}
+$('watch').onclick=$('rewatch').onclick=()=>{stop();cinema.showModal();if(I18N.he&&movie.textTracks[1])movie.textTracks[1].mode='showing';if(!movie.getAttribute('src'))movie.src='batchat.mp4?v=3000000000';$('resume').hidden=true;movie.play().catch(()=>{})}
 movie.onerror=()=>{$('videoError').hidden=false}
 $('close').onclick=()=>cinema.close();cinema.onclose=()=>movie.pause()
 for(let j=1;j<28;j++){
@@ -255,7 +255,7 @@ for(let j=1;j<28;j++){
 async function init(){
  const pack=window.BAT_PACK
  const data=async name=>{const r=await fetch(name+'.json');if(!r.ok)throw Error(name);return r.json()}
- ;[calls,results,experiments]=pack?[pack.calls,pack.results,pack.experiments]:await Promise.all([data('calls'),data('results'),data('experiments')])
+ ;[calls,results,experiments,scenes,colony]=pack?[pack.calls,pack.results,pack.experiments,pack.scenes,pack.pairs]:await Promise.all(['calls','results','experiments','scenes','pairs'].map(data))
  try{
   const bytes=pack?Uint8Array.from(atob(pack.wasm),s=>s.charCodeAt(0)):await (await fetch('batchat.wasm')).arrayBuffer()
   m=(await WebAssembly.instantiate(bytes)).instance.exports
