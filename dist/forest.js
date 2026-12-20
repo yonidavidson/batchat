@@ -22,8 +22,10 @@
  function camera(q,t){
   const view=$('view').selectedIndex
   const middle=view===1?q:view===2?[.1,.3,.1]:[0,.12,0]
-  const r=view===1?2.35:view===2?4.85:6.8
-  const angle=Y+(view===1?-.85:view===2?1.17:.18)+.27*(t-.5)
+  const r=view===1?2.94:view===2?4.85:6.8
+  const direction=sub(path(t+.001),path(t-.001))
+  const turn=Math.atan2(direction[0],direction[2])
+  const angle=Y+(view===1?turn-.68:(view===2?1.17:.18)+.27*(t-.5))
   eye=sum(middle,[r*sin(angle),r*(X+.12),r*cos(angle)])
   forward=unit(sub(middle,eye));right=unit(cross(forward,[0,1,0]));up=cross(right,forward)
   focal=min(1.07*w,1.65*h)
@@ -43,6 +45,19 @@
  function dot3(q,r,c){
   const [x,y,k]=project(q);if(k<0)return
   g.beginPath();g.fillStyle=c;g.arc(x,y,max(.6,k*r),0,2*pi);g.fill()
+ }
+ // Radial shading for the projected fur and eyes. The light falls from above.
+ function round(q,r,colors){
+  const [x,y,k]=project(q);if(k<=0||k*r<.1)return
+  const d=k*r,paint=g.createRadialGradient(x-.32*d,y-.5*d,.03*d,x,y,d)
+  colors.forEach((c,i)=>paint.addColorStop(i/(colors.length-1),c))
+  dot3(q,r,paint)
+ }
+ function wash(points,colors){
+  const a=project(points[0]),b=project(points[1])
+  const grad=g.createLinearGradient(a[0],a[1],b[0],b[1])
+  colors.forEach((c,i)=>grad.addColorStop(i/(colors.length-1),c))
+  return grad
  }
  function orbit(q,r,c){
   if(r<.01||r>4.9)return
@@ -79,10 +94,15 @@
   const at=(a,l)=>sum(leaf,[(.16+l*.033)*cos(a)+.105*l,l+.55*sin(a)*max(0,l+.12),(.15+l*.032)*sin(a)])
   for(const [dir,base] of [[1,-.96],[-1,-1.36],[1,-2]]){
    const p=at(dir===1?0:pi,base)
+   p[0]-=dir*.044
    const blade=(t,edge)=>sum(p,[dir*t*(1.4+base*.1),(.97*t-.67*t*t)+edge*.2*sin(t*pi),.31*t+edge*.16*sin(t*pi)])
    const vein=Array.from({length:19},(_,i)=>blade(i/18,0))
-   for(const k of [1,-1])shape([...vein,...vein.map((_,i)=>blade((18-i)/18,k))],k>0?'#357242':'#144d34','#70ab6955',.65)
-   shape(vein,null,'#a0ce7477',1)
+   for(const k of [1,-1]){
+    const face=[...vein,...vein.map((_,i)=>blade((18-i)/18,k))]
+    shape(face,wash([vein[0],vein.at(-1)],k>0?['#335922','#426f2f','#205839','#71a342']:['#15391e','#18472a','#173931']),'#70ab6955',.65)
+    for(let i=1;i<16;i++)shape([vein[i],blade((i+2)/18,k)],null,'#b0df7044',.5)
+   }
+   shape(vein,null,'#caf179a8',.9)
   }
   const roof=[]
   for(let i=0;i<20;i++){
@@ -95,7 +115,30 @@
   shape(rim,'#041511','#b9eb80',1.5)
   shape([at(3,0),sum(leaf,[-.115,.22,-.05]),at(4.5,0)],'#649637','#a5d682')
   shape([at(1,0),at(.15,0),at(.15,-1.05)],'#6eab4266','#a1cf7744')
-  dot3(leaf,.061,'#68452b');dot3(sum(leaf,[.025,.02,.04]),.012,'#ffebd0')
+  for(let j=0;j<9;j++){
+   const a=j*pi/5
+   shape(Array.from({length:10},(_,i)=>at(a+.03*i,-i*.27)),null,'#98b9524d',.7)
+  }
+  const face=sum(leaf,mul(up,.02))
+  for(const s of [-1,1]){
+   const ear=sum(face,mul(right,s*.036))
+   const high=sum(ear,mul(up,.06))
+   const shell=Array.from({length:25},(_,i)=>{
+    const a=i*pi/12
+    return sum(high,sum(mul(right,.022*cos(a)+s*.012*sin(a)),mul(up,.038*sin(a))))
+   })
+   shape(shell,wash([shell[6],shell[18]],['#d5965b','#875035','#271514']),'#d19960',1)
+   shape(shell.map(p=>sum(mul(p,.69),mul(high,.31))),'#49241c')
+  }
+  round(face,.067,['#cd9450','#603721','#2a1713'])
+  for(const s of [-1,1]){
+   const a=sum(sum(face,mul(right,s*.031)),mul(up,.008))
+   dot3(a,.011,'#040608');dot3(sum(a,mul(up,.004)),.004,'#ffeecc')
+  }
+  const snout=sum(face,mul(up,-.018))
+  round(snout,.026,['#b37953','#532d1e','#2c1d19'])
+  round(sum(snout,mul(up,.005)),.014,['#7d4c3e','#30201c'])
+  for(const s of [-1,1])dot3(sum(sum(snout,mul(up,.007)),mul(right,s*.006)),.0034,'#160e0d')
  }
  const path=t=>[-1.82+3.03*t,.12+.47*(1-cos(2*pi*t))*.5+.09*sin(t*pi)**2,.52+1.46*sin(t*pi*1.4)]
  function bat(t){
@@ -105,13 +148,13 @@
   const at=(x,y,z)=>sum(q,mul(sum(mul(lateral,x),sum(mul(v,y),mul(dir,z))),1.19))
   const beat=t*2*pi*4.3+.54,fold=(1-cos(beat))*.5
   const wing=s=>{
-   const theta=.86*sin(beat)+.10,pitch=.94*sin(beat-.68)-.10
+   const theta=.74*sin(beat)+.10,pitch=1.03*sin(beat-.68)-.10
    const elbow=[.19*cos(theta),.19*sin(theta),-.06]
    const wrist=[elbow[0]+.18*cos(theta+.23),elbow[1]+.18*sin(theta+.23),.095]
    const finger=(len,offset,back)=>at(s*(wrist[0]+len*cos(pitch+offset)*(1-.24*fold)),wrist[1]+len*sin(pitch+offset),wrist[2]-back)
    const e=at(s*elbow[0],elbow[1],elbow[2]),hand=at(s*wrist[0],wrist[1],wrist[2])
    const root=at(s*.043,0,.073),foot=at(s*.054,-.056,-.17)
-   const digit=[finger(.35,0,.105),finger(.255,-.16,.224),finger(.135,-.3,.30),finger(-.055,-.28,.352),foot]
+   const digit=[finger(.37,0,.10),finger(.29,-.14,.263),finger(.14,-.26,.346),finger(-.044,-.34,.36),foot]
    shape([root,e,hand],'#392322','#e6ba85',1)
    shape([root,foot,e],'#210f14')
    for(let j=0;j<4;j++){
@@ -120,26 +163,79 @@
      const d=i/8
      return sum(mul(sum(mul(a,1-d),mul(b,d)),1-.13*sin(pi*d)),mul(hand,.13*sin(pi*d)))
     })
-    shape([hand,...membrane],j%2?'#814431ec':'#60302bf2','#e8bb8c99',.8)
-    shape([hand,a],null,'#1c1821',1.15)
+    const sheen=.5+.4*sin(beat+s*.47+j*.2)
+    const light='rgba('+Math.round(138+55*sheen)+','+Math.round(62+44*sheen)+',45,.89)'
+    const silk=wash([hand,a],['#291c1c','#512f25',light,'#602e20ee'])
+    shape([hand,...membrane],silk,'#e8bb8c88',.72)
+    if(project(hand)[2]>170){
+     for(let k=0;k<7;k++){
+      const edge=membrane[k+1]
+      const start=sum(mul(hand,.75),mul(edge,.25))
+      const joint=sum(mul(start,.35),mul(edge,.65))
+      shape([start,joint,edge],null,k%2?'#ffc38157':'#1a0d145c',.55)
+      shape([joint,membrane[k]],null,'#ffe1a632',.45)
+     }
+    }
+    shape([hand,a],null,'#241116',max(.9,project(a)[2]*.006))
+    shape([hand,a],null,'#d7986599',.62)
    }
    shape([e,foot,hand],'#321d21','#b6765566')
-   shape([root,e,hand,digit[0]],null,'#fac184',1.08)
+   shape([root,e,hand,digit[0]],null,'#402326',max(2,project(e)[2]*.017))
+   shape([root,e,hand,digit[0]],null,'#ffc785',max(1,project(e)[2]*.006))
+   round(hand,.012,['#d1a472','#331917'])
   }
   const side=dot(lateral,sub(eye,q))>0?1:-1
   wing(-side)
-  for(let j=-7;j<=6;j++)dot3(at(0,-.016, .019*j),.057+.021*cos(j*.26),'#3a251f')
-  wing(side)
-  dot3(at(0,.004,.143),.08,'#d08e54')
-  dot3(at(0,-.007,.16),.074,'#794228')
-  dot3(at(0,-.029,.18),.058,'#a46034')
-  for(const s of [-1,1]){
-   shape([at(s*.075,.025,.11),at(s*.072,.13,.108),at(s*.012,.06,.18)],'#60341f','#f2b47a')
-   dot3(at(s*.044,.026,.207),.016,'#010510')
-   dot3(at(s*.045,.031,.215),.005,'#fff')
+  const looking=dot(unit(sub(eye,q)),dir)
+  function head(){
+   for(const s of [-side,side]){
+    const start=at(s*.059,.033,.119)
+    const ear=Array.from({length:23},(_,i)=>{
+     const u=i*pi/11
+     return at(s*(.051+.036*cos(u)+.014*sin(u)),.078+.063*sin(u),.125+.018*cos(u)-.016*sin(u))
+    })
+    shape(ear,wash([ear[16],ear[5]],['#32181a','#77382b','#d39157']),'#f8b777',.95)
+    shape(ear.map(x=>sum(mul(x,.75),mul(start,.25))),'#48211ed9','#c48556',.55)
+   }
+   const center=at(0,.009,.141)
+   round(center,.09,['#e5af73','#845334','#41251c','#28181b'])
+   fur(center,.084,116)
+   for(const s of [-1,1]){
+    if(dot(unit(sub(eye,q)),sum(mul(lateral,s*.8),mul(dir,.73)))<-.02)continue
+    const a=at(s*.046,.023,.195)
+    round(a,.023,['#a7714a','#27140e','#23130f'])
+    round(a,.0158,['#814b2d','#0b090b','#040509'])
+    dot3(sum(sum(a,mul(right,-.004)),mul(up,.006)),.0045,'#fff9e0')
+   }
+   if(looking>-.28){
+    round(at(0,-.019,.203),.043,['#c99463','#7a4734','#321d1d'])
+    const nose=at(0,-.009,.236)
+    round(nose,.022,['#995f53','#43241f','#251516'])
+    for(const s of [-1,1])dot3(at(s*.009,-.009,.249),.005,'#171014')
+   }
   }
-  dot3(at(0,-.021,.214),.032,'#523025')
-  dot3(at(0,-.015,.24),.012,'#221812')
+  function fur(q,r,count){
+   const [x,y,k]=project(q)
+   if(k*r<5)return
+   for(let i=0;i<count;i++){
+    const a=i*2.39996,b=r*k*Math.sqrt((i+.5)/count),dx=b*cos(a),dy=b*sin(a)
+    g.beginPath();g.moveTo(x+dx*.85,y+dy*.85)
+    g.lineTo(x+dx*1.065,y+dy*1.065+.5)
+    g.strokeStyle=i%3?'#e7a76254':'#2b150e91';g.lineWidth=.72;g.stroke()
+   }
+  }
+  if(looking<0)head()
+  const spine=Array.from({length:23},(_,i)=>at(0,-.006,(i-11)*.012))
+  const cover=[...spine.map((p,i)=>sum(p,mul(up,(.064+.038*cos((i-11)*.145))))),...spine.map((p,i)=>sum(p,mul(up,-(.064+.038*cos((i-11)*.145))))).reverse()]
+  const chest=wash([cover[11],cover[34]],['#b58353','#694128','#4e2f22','#281918'])
+  shape(cover,chest)
+  for(let i=0;i<spine.length;i++){
+   const j=looking>0?i:22-i,center=spine[j],r=.064+.038*cos((j-11)*.145)
+   dot3(center,r,chest)
+  }
+  for(let i=0;i<spine.length;i+=2)fur(spine[i],.064+.038*cos((i-11)*.145),64)
+  wing(side)
+  if(looking>=0)head()
  }
  function draw(){
   if(!w||!h)return
@@ -151,12 +247,15 @@
   g.fillStyle=fade;g.fillRect(0,0,w,h)
   for(const [x,y,z,r] of stars){
    const a=.45+.36*sin(t*11+r)
-   dot3([x+.08*sin(t*4+r),y+.12*cos(t*3+r),z],.012,'rgba(255,222,125,'+a+')')
+   const pos=[x+.08*sin(t*4+r),y+.12*cos(t*3+r),z],scale=project(pos)[2]
+   if(scale>0)dot3(pos,min(.012,2.6/scale),'rgba(255,222,125,'+a+')')
   }
-  fronds(t);roll()
+  fronds(t)
+  const seeLeaf=dot(sub(leaf,eye),forward)>1.12
+  if(seeLeaf)roll()
   if(run){
    for(let j=0;j<7;j++)orbit(path(j*.017),.343*(ms-j*5.75),'#ffbc5c')
-   if(yes)for(const p of model.pulses)orbit(leaf,.343*(ms-delay-p[0]),'#7ffbd5')
+   if(yes&&seeLeaf)for(const p of model.pulses)orbit(leaf,.343*(ms-delay-p[0]),'#7ffbd5')
   }
   const trail=Array.from({length:38},(_,j)=>path(t-j*.003)).reverse()
   shape(trail,null,'#ffdc8b70',1.4);bat(t)
@@ -168,8 +267,8 @@
    if(x<-8||x>w+8)return
    g.shadowColor='#000';g.shadowBlur=8;g.fillText(name,px,py);g.shadowBlur=0
   }
-  mark(q,'IN FLIGHT','#ffda90',-max(32,min(65,w*.08)))
-  mark(leaf,'ROOST','#a1ffda',37)
+  if($('view').selectedIndex!==1)mark(q,'IN FLIGHT','#ffda90',-max(44,project(q)[2]*.81))
+  if(seeLeaf&&$('view').selectedIndex!==1)mark(leaf,'ROOST','#a1ffda',max(37,project(leaf)[2]*.28))
   set('clock',Math.round(ms)+' ms')
   if(run){
    const playing=ms>=delay
@@ -211,6 +310,10 @@
  let ticket=0
  async function fly(row){
   stop();const tag=++ticket
+  if(!box.classList.contains('wide')){
+   const bounds=box.getBoundingClientRect()
+   if(bounds.top<64||bounds.bottom>window.innerHeight-60)box.parentElement.scrollIntoView({block:'center',behavior:'instant'})
+  }
   const mode=$('scenario').value,rows=experiments.roost.rows
   if(!row&&mode==='random')row=rows[Math.floor(Math.random()*rows.length)]
   yes=row?row[5]>0:mode!=='quiet'
@@ -234,7 +337,12 @@
   size();draw()
   window.runFlight=fly;$('fly').disabled=false
   $('fly').onclick=()=>run?finish():fly()
-  $('scenario').onchange=()=>{finish();ms=0;draw();set('flightStage','Ready to fly');set('fly','Start flight')}
+  const defaultNote=$('flightNote').innerHTML
+  $('scenario').onchange=()=>{
+   finish();ms=0;draw();set('flightStage','Ready to fly');set('fly','Start flight')
+   if($('scenario').value==='quiet')set('flightNote','The flying bat calls and the leaf stays silent. Flight and ambience are simulated. Sound is slowed 20×.')
+   else $('flightNote').innerHTML=defaultNote
+  }
   function orient(delta=0){Y=clamp(Y+delta,-1.25,1.25);draw()}
   $('view').onchange=()=>{Y=X=0;draw()}
   $('panL').onclick=()=>orient(-.22);$('panR').onclick=()=>orient(.22)
