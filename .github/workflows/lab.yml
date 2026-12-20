@@ -1,0 +1,22 @@
+name: Lab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo test --release
+      - run: cargo build --release --lib --target wasm32-unknown-unknown
+      - run: cp target/wasm32-unknown-unknown/release/batchat.wasm dist/batchat.wasm
+      - run: node tests/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BatChat
+          path: dist
