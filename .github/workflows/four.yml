@@ -1,42 +1,61 @@
-name: Four-context benchmark
+name: Verify published benchmark
 on:
-  workflow_dispatch:
   push:
     branches: [four-verify]
-    paths: ['tools/four/**', '.github/workflows/four.yml']
-permissions:
-  contents: read
-env:
-  BAT_WORKERS: '3'
-  OPENBLAS_NUM_THREADS: '1'
-  OMP_NUM_THREADS: '1'
+    paths: ['.github/workflows/four.yml']
+permissions: {}
 jobs:
-  report:
+  chromium:
+    timeout-minutes: 5
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v5
         with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 51853737503
-          pattern: eval-*
-          path: data/four/
-          merge-multiple: true
+          node-version: '22'
       - run: |
-          pip install numpy==2.2.6
-          python tools/four/verify.py data/four
-      - if: github.ref == 'refs/heads/four-verify'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/four
-          if ! git diff --cached --quiet; then
-            git commit -m "Record four-class paired predictions and fold audit"
-            git push origin HEAD:four-verify
-          fi
+          npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
+          google-chrome --version
+          node <<'NODE'
+          const {chromium} = require("playwright-core")
+          const assert = require("node:assert/strict")
+          ;(async()=>{
+            const browser=await chromium.launch({channel:'chrome'})
+            try{
+              for(const [w,he] of [[390,false],[390,true],[1280,false],[1280,true]]){
+                const page=await browser.newPage({viewport:{width:w,height:w<500?844:860},isMobile:w<500})
+                const errors=[]
+                page.on('pageerror',err=>errors.push(err.message))
+                const url="https://yonidavidson.github.io/batchat/?"+(he?'lang=he&':'')+"v=32#four-way"
+                for(let i=0;i<6;i++){
+                  const res=await page.goto(i?url.replace('v=32','v=32&attempt='+i):url,{waitUntil:'domcontentloaded',timeout:30000})
+                  if(res.ok() && await page.locator('#fourScores').count())break
+                  await page.waitForTimeout(9000)
+                }
+                await page.waitForSelector('#four-way[open] #fourScores')
+                await page.waitForFunction(()=>document.getElementById('clSamples').children.length===8,undefined,{timeout:25000})
+                await page.waitForTimeout(1000)
+                const report=await page.evaluate(()=>{
+                  const el=document.getElementById('four-way')
+                  const table=document.querySelector('#fourScores')
+                  return {width:innerWidth,rtl:document.documentElement.dir==='rtl',top:el.getBoundingClientRect().top,rows:table.rows.length,matched:table.rows[4].cells[1].innerText,combined:table.rows[3].cells[2].innerText,baseline:table.rows[0].cells[0].innerText,overflow:el.scrollWidth-el.clientWidth,live:document.getElementById('clTitle').innerText}
+                })
+                console.log('Published benchmark',JSON.stringify(report))
+                assert.equal(report.width,w)
+                assert.ok(report.overflow<=1)
+                assert.equal(report.rtl,he)
+                assert.equal(report.baseline,he?'שיטת המאמר':'Reconstructed baseline')
+                assert.equal(report.rows,5)
+                assert.equal(report.matched,'67.2%')
+                assert.equal(report.combined,'52.3%')
+                assert.equal(report.live,he?'אכילה':'Feeding')
+                await page.locator('#four-way details summary').click()
+                assert.equal(await page.locator('#four-way details tbody tr').count(),4)
+                await page.locator('#four-way details tbody').waitFor({state:'visible'})
+                await page.locator('#clReveal').click()
+                await page.locator('#clObservation').filter({hasText:he?/מה ראו/:/Observed setting/i}).waitFor({state:'visible',timeout:5000})
+                assert.deepEqual(errors,[])
+                await page.close()
+              }
+            }finally{await browser.close()}
+          })().catch(err=>{console.error(err);process.exitCode=1})
+          NODE
