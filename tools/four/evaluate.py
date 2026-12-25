@@ -5,6 +5,8 @@ import csv
 import json
 from pathlib import Path
 import time
+import os
+from joblib import Parallel,delayed
 import numpy as np
 from sklearn.metrics import confusion_matrix
 from inventory import LABELS
@@ -78,6 +80,14 @@ def score(y,p,caller):
     return out
 
 
+def probes(train,test,features,y,unseen):
+    pairs=[(train,test)] if unseen else ((train[train!=i],np.array([i])) for i in test)
+    out=[]
+    for a,b in pairs:
+        out.append(np.column_stack([probe(x,y,a,b,c) for x,c in features]))
+    return np.vstack(out)
+
+
 def main(mode):
     rows,bg,other,read,image=load()
     caller=np.array([r['caller'] for r in rows])
@@ -95,6 +105,7 @@ def main(mode):
     output=Path('evaluation')
     output.mkdir(exist_ok=True)
     reports={}
+    jobs=int(os.environ.get("BAT_WORKERS","1"))
     # Only the universal background data can contribute to feature learning.
     def make_background(held):
         examples=[r for r in bg if held not in (-r['caller'],-r['other'])]
@@ -108,7 +119,7 @@ def main(mode):
         preds=np.full((len(rows),len(METHODS)),-1,dtype=int)
         folds=[]
         heldouts=np.unique(caller[subset]) if unseen else [None]
-        for held in heldouts:
+        def predict(held):
             t=time.monotonic()
             if unseen:
                 train=subset[(caller[subset]!=held)&(listener[subset]!=held)]
@@ -119,14 +130,24 @@ def main(mode):
                 train=test=subset
                 mix,matched,k=shared
             assert set(y[train])==set(range(4))
-            preds[test,0]=mix.classify(y,train,test,loo=not unseen)
-            folds.append(dict(held=int(held) if unseen else None,training=len(train)-int(not unseen),
-                              test=len(test),syllables=mix.count,missing_channels=mix.fallback,triplets=k))
-            pairs=[(train,test)] if unseen else ((train[train!=i],np.array([i])) for i in test)
-            for a,b in pairs:
-                for j,(x,penalty) in enumerate([(raw,.1),(latent,1.),(combined,.001),(matched,.001)],1):
-                    preds[b,j]=probe(x,y,a,b,penalty)
-            print('FOLD',title,folds[-1],round(time.monotonic()-t,2))
+            baseline=mix.classify(y,train,test,loo=not unseen)
+            fold=dict(held=int(held) if unseen else None,training=len(train)-int(not unseen),
+                      test=len(test),syllables=mix.count,missing_channels=mix.fallback,triplets=k)
+            features=[(raw,.1),(latent,1.),(combined,.001),(matched,.001)]
+            if unseen:
+                rest=probes(train,test,features,y,True)
+            else:
+                chunks=np.array_split(test,min(len(test),jobs*6))
+                rest=np.vstack(Parallel(n_jobs=jobs)(
+                    delayed(probes)(train,chunk,features,y,False) for chunk in chunks))
+            print('FOLD',title,fold,round(time.monotonic()-t,2),flush=True)
+            return test,np.column_stack((baseline,rest)),fold
+        results=(Parallel(n_jobs=jobs)(delayed(predict)(held) for held in heldouts)
+                 if unseen else [predict(None)])
+        for test,pred,fold in results:
+            assert np.all(preds[test]==-1)
+            preds[test]=pred
+            folds.append(fold)
         assert np.all(preds[subset]>=0) and sum(f['test'] for f in folds)==len(subset)
         metrics=score(y[subset],preds[subset],caller[subset])
         reports[title]=dict(n=len(subset),folds=folds,metrics=metrics)
