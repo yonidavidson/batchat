@@ -42,6 +42,8 @@ assert.equal(el('jumpMenu').options.length,12)
 assert.equal(el('profileBat').options.length,74)
 assert.equal(el('clSamples').children.length,8)
 assert.equal(el('clRows').children.length,3)
+assert.equal(el('fourScores').children.length,5)
+assert.equal(el('fourScores').children[3].cells[2].textContent,'52.3%')
 assert.equal(el('clFeed').textContent,'Feeding 97%')
 el('clNext').click()
 el('clNext').click()
@@ -146,7 +148,7 @@ assert.deepEqual(errors,[])
 dom.window.close()
 
 // Check the actual RTL markup and dynamic labels in a fresh, offline Hebrew session.
-const iw=new JSDOM(html,{url:'https://example.org/?lang=he',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:v,beforeParse(win){
+const iw=new JSDOM(html,{url:'https://example.org/?lang=he#four-way',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:v,beforeParse(win){
  win.WebAssembly=WebAssembly
  const c=new Proxy({},{get:()=>()=>c})
  win.HTMLCanvasElement.prototype.getContext=()=>c
@@ -157,6 +159,10 @@ const doc=iw.window.document,heb=id=>doc.getElementById(id)
 await until(()=>heb('turnFile').options.length===6)
 assert.equal(doc.documentElement.dir,'rtl')
 assert.equal(heb('clTitle').textContent,'אכילה')
+assert.equal(heb('four-way').open,true)
+assert.match(heb('four-way').textContent,/ארבעה מצבים/)
+assert.match(heb('fourScores').textContent,/שיטת המאמר/)
+assert.doesNotMatch(heb('four-way').textContent,/[a-z]{9}/i)
 assert.match(heb('clReveal').textContent,/מה ראו/)
 heb('clSamples').children[3].click()
 heb('clReveal').click()

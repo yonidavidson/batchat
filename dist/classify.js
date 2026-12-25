@@ -235,14 +235,18 @@
  }
  // On a direct visit the browser jumps before the earlier field charts
  // have their data. Re-anchor once, unless the visitor has moved on.
- if(location.hash==='#classify'){
+ const landing=location.hash
+ const openBenchmark=()=>{if(location.hash==='#four-way')$('four-way').open=true}
+ window.addEventListener('hashchange',openBenchmark)
+ openBenchmark()
+ if(landing==='#classify'||landing==='#four-way'){
    const controller=new AbortController()
    const cancel=()=>controller.abort()
    for(const event of ['wheel','touchstart','pointerdown','keydown','hashchange','pagehide'])
      window.addEventListener(event,cancel,{once:true,passive:true,signal:controller.signal})
    const anchor=()=>requestAnimationFrame(()=>{
-     if(!controller.signal.aborted&&location.hash==='#classify')
-       $('classify').scrollIntoView({behavior:'instant',block:'start'})
+     if(!controller.signal.aborted&&location.hash===landing)
+       $(landing.slice(1)).scrollIntoView({behavior:'instant',block:'start'})
      cancel()
    })
    if(window.readyLab)anchor()

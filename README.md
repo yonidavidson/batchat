@@ -8,6 +8,12 @@
 
 Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
 
+## Four-way benchmark
+
+[English](https://yonidavidson.github.io/batchat/?v=32#four-way) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=32#four-way) · [Methods, predictions and uncertainty](data/four/README.md)
+
+We compared five models on the same 2,130 calls from nine adult female Egyptian fruit bats. Each test covers feeding, mating protests, perch displays and sleep-cluster interactions. BatChat had the highest score for new callers. The predictive model using the paper’s sound features scored highest for new calls from familiar bats. With only nine bats, both leads are uncertain. The study used a different set of calls, so our results support a direct comparison only within this experiment.
+
 ## Classify a real call
 
 [English](https://yonidavidson.github.io/batchat/#classify) · [עברית](https://yonidavidson.github.io/batchat/?lang=he#classify)

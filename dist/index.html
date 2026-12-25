@@ -243,6 +243,24 @@
   <div class="note">For full-speed Egyptian fruit bat calls only. Use a 16-bit PCM WAV or a 6-second microphone check. Audio stays on this device.</div>
  </div>
  <div id="clStatus" role="status"></div>
+ <details id="four-way">
+  <summary>Four contexts · How well does BatChat recognize calls from unfamiliar bats?</summary>
+  <p><strong>BatChat had the highest score for new callers. The predictive model using the paper’s sound features scored highest for new calls from familiar bats. With only nine bats, both leads are uncertain.</strong></p>
+  <p>We tested 2,130 calls from 9 adult females. Balanced accuracy gives each of the four settings equal weight. Random guessing averages 25%. The live tool above still compares two settings.</p>
+  <div class="clResults"><table><thead><tr><th>Model</th><th>New call</th><th>New caller</th></tr></thead><tbody id="fourScores"><tr><td>Reconstructed baseline</td><td dir="ltr">63.2%</td><td dir="ltr">46.4%</td></tr>
+<tr><td>Frequency bands</td><td dir="ltr">64.0%</td><td dir="ltr">50.5%</td></tr>
+<tr><td>Predictive encoder</td><td dir="ltr">63.3%</td><td dir="ltr">48.7%</td></tr>
+<tr class="clChosen"><td>BatChat combined</td><td dir="ltr">62.7%</td><td dir="ltr">52.3%</td></tr>
+<tr><td>Matched features</td><td dir="ltr">67.2%</td><td dir="ltr">50.1%</td></tr></tbody></table></div>
+  <p>New call leaves one recording out at a time. New caller removes every recording where that bat was an identified participant from training. We score the same calls in both columns.</p>
+  <p>The original study reported 61% on its own recordings. We reconstructed the method on a different sample. The matched model learns from the same background syllables and sound features as the reconstructed baseline.</p>
+  <details><summary>Correct setting by context</summary><p>Each percentage below shows how often the combined BatChat model identified that setting correctly for an unfamiliar caller.</p>
+  <div class="clResults"><table><thead><tr><th>Setting</th><th>Identified</th><th>Recall</th></tr></thead><tbody><tr><td>Feeding</td><td dir="ltr">132 / 256</td><td dir="ltr">51.6%</td></tr>
+<tr><td>Mating protest</td><td dir="ltr">132 / 247</td><td dir="ltr">53.4%</td></tr>
+<tr><td>Perch display</td><td dir="ltr">147 / 303</td><td dir="ltr">48.5%</td></tr>
+<tr><td>Sleep cluster</td><td dir="ltr">738 / 1324</td><td dir="ltr">55.7%</td></tr></tbody></table></div></details>
+  <p><a href="https://github.com/yonidavidson/batchat/blob/main/data/four/README.md">Methods and predictions</a> · <a href="https://doi.org/10.1038/srep39419">Original study</a></p>
+ </details>
  <details id="clDetails">
   <summary>How well did the models do?</summary>
   <p id="clSplit"></p>
@@ -297,7 +315,7 @@
 <dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=6004f30ba4" defer></script>
+<script src="language.js?v=3200000001" defer></script>
 <script src="acoustics.js?v=39f5bc6edf" defer></script>
 <script src="lab.js?v=914984c713" defer></script>
 <script src="research.js?v=2fcc6dadae" defer></script>
@@ -306,5 +324,5 @@
 <script src="echo.js?v=3dc8d43ce5" defer></script>
 <script src="features.js?v=688bee7261" defer></script>
 <script src="call-audio.js?v=d28d0a6ec8" defer></script>
-<script src="classify.js?v=62123f7502" defer></script>
+<script src="classify.js?v=3200000001" defer></script>
 </body></html>
