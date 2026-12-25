@@ -2,7 +2,7 @@ name: Four-context benchmark
 on:
   workflow_dispatch:
   push:
-    branches: [four-contexts]
+    branches: [four-verify]
     paths: ['tools/four/**', '.github/workflows/four.yml']
 permissions:
   contents: read
@@ -11,105 +11,32 @@ env:
   OPENBLAS_NUM_THREADS: '1'
   OMP_NUM_THREADS: '1'
 jobs:
-  bench:
+  report:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        mode: [call,caller]
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
-          pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
-      - run: python -u tools/four/verify.py
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files201
-          key: four-bat-201-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files202
-          key: four-bat-202-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files203
-          key: four-bat-203-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files204
-          key: four-bat-204-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files205
-          key: four-bat-205-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files208
-          key: four-bat-208-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files209
-          key: four-bat-209-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files210
-          key: four-bat-210-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files219
-          key: four-bat-219-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files206
-          key: four-bat-206-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - uses: actions/cache/restore@v4
-        with:
-          fail-on-cache-miss: true
-          path: raw/files207
-          key: four-bat-207-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
-      - run: python -u tools/four/evaluate.py ${{ matrix.mode }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: eval-${{ matrix.mode }}
-          path: evaluation/
-  report:
-    runs-on: ubuntu-latest
-    needs: bench
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: 51853737503
           pattern: eval-*
           path: data/four/
           merge-multiple: true
       - run: |
           pip install numpy==2.2.6
           python tools/four/verify.py data/four
-      - if: github.ref == 'refs/heads/four-contexts'
+      - if: github.ref == 'refs/heads/four-verify'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/four
           if ! git diff --cached --quiet; then
             git commit -m "Record four-class paired predictions and fold audit"
-            git push origin HEAD:four-contexts
+            git push origin HEAD:four-verify
           fi
