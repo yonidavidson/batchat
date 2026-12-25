@@ -6,12 +6,32 @@ on:
     paths: ['tools/four/**', '.github/workflows/four.yml']
 permissions:
   contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
 jobs:
-  inventory:
+  extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        volume: [203,204,208,209,210,219]
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 -u tools/four/inventory.py
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/four/prepare.py ${{ matrix.volume }}
