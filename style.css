@@ -293,7 +293,6 @@ dialog video{background:#000;max-height:calc(95dvh - 238px)}
 /* The fruit bat context experiment */
 #clEntry{display:inline-flex;align-items:center;gap:10px;color:#ddf9f0;font-size:.94rem;margin-top:20px;text-decoration:none;font-weight:550;min-height:40px}
 #clEntry:hover{text-decoration:underline}#clEntry span{padding:2px 9px;text-transform:uppercase;letter-spacing:.08em;color:var(--mint);font:600 .75rem/1.6 ui-monospace,monospace;border:1px solid #79e6c269;border-radius:30px}
-#classify{scroll-margin-top:70px}
 .clBox{margin-top:28px;display:grid;grid-template-columns:1.4fr 1fr;border-radius:26px;overflow:hidden;background:linear-gradient(110deg,#0b2333,#0c2932);border:1px solid #82d9d945}
 .clListen,.clRead{min-width:0;padding:clamp(21px,3vw,38px)}
 .clListen{background:#061b29}.clListen .row{flex-wrap:wrap;gap:4px}
