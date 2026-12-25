@@ -98,7 +98,7 @@ let calls,results,experiments,scenes,colony,m,ac,source,raf,selected=0,expansion
 const set=(id,s)=>{$(id).textContent=I18N.t(s)}
 function select(id,index){[...$(id).children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))}
 function stop(){
- window.stopNight?.();window.extraStop?.()
+ window.stopClassifier?.();window.stopNight?.();window.extraStop?.()
  if(source){source.onended=null;source.stop();source.disconnect();source=null}
  cancelAnimationFrame(raf);$('cursor').hidden=true
  $('play').innerHTML='<i class="play"></i>Play exchange'

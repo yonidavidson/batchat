@@ -166,7 +166,7 @@ dialog video{background:#000;max-height:calc(95dvh - 238px)}
 
 .headLinks{display:flex;align-items:center;gap:22px}
 #language{border:1px solid #bfebda55;background:#0316207d;border-radius:40px;font-size:.95rem;padding:8px 16px;min-height:44px}
-#trail{gap:1px}#trail a{padding:11px 12px;font-size:.88rem}
+#trail{gap:1px}#trail a{padding:11px 9px;font-size:.87rem}
 #talk{margin-top:42px}
 #talk .actions,#turns .actions{gap:12px}
 .duet{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;border-radius:27px;border:1px solid #9df3df42;background:#0b2230}
@@ -288,4 +288,49 @@ dialog video{background:#000;max-height:calc(95dvh - 238px)}
  #turns .actions{gap:8px}
  #talk .textButton{font-size:.8rem}
  .intro .actions{gap:16px}
+}
+
+/* The fruit bat context experiment */
+#clEntry{display:inline-flex;align-items:center;gap:10px;color:#ddf9f0;font-size:.94rem;margin-top:20px;text-decoration:none;font-weight:550;min-height:40px}
+#clEntry:hover{text-decoration:underline}#clEntry span{padding:2px 9px;text-transform:uppercase;letter-spacing:.08em;color:var(--mint);font:600 .75rem/1.6 ui-monospace,monospace;border:1px solid #79e6c269;border-radius:30px}
+#classify{scroll-margin-top:70px}
+.clBox{margin-top:28px;display:grid;grid-template-columns:1.4fr 1fr;border-radius:26px;overflow:hidden;background:linear-gradient(110deg,#0b2333,#0c2932);border:1px solid #82d9d945}
+.clListen,.clRead{min-width:0;padding:clamp(21px,3vw,38px)}
+.clListen{background:#061b29}.clListen .row{flex-wrap:wrap;gap:4px}
+.clScope{position:relative;overflow:hidden;border-radius:12px;margin:20px 0;background:#03101d;box-shadow:0 0 0 1px #94d1d82b}
+#clChart{height:clamp(158px,16vw,220px);image-rendering:auto}
+.clAxis{position:absolute;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:space-between;padding:6px 10px;pointer-events:none;color:#e4fff7;font:500 .73rem ui-monospace,monospace;text-shadow:0 0 4px #03101d;background:linear-gradient(90deg,#03101dba,transparent)}
+#clCursor{position:absolute;inset:0 auto 0 0;width:2px;background:#fff8d9;box-shadow:0 0 6px #fff}
+#clSamples{display:flex;gap:6px;margin-top:20px}
+#clSamples button{border-radius:10px;font-size:.88rem;min-height:42px;flex:1;color:#c5dce4;background:#102d3d;font-variant-numeric:tabular-nums}
+#clSamples [aria-pressed=true]{background:#174448;color:var(--mint);box-shadow:inset 0 0 0 1px #79e6c2}
+#clSamples button:hover{color:white;box-shadow:inset 0 0 0 1px #9bccd4}
+.clRead{align-self:center}.clRead h3{margin-block:12px 22px}.clRead .note{min-height:3em;margin-block:16px 12px}
+.clMeter{height:10px;background:var(--mint);border-radius:12px;overflow:hidden}
+#clFill{display:block;height:100%;background:var(--gold)}
+.clKey{font-weight:550;font-size:.94rem;margin-top:8px;gap:8px;flex-wrap:wrap}
+#clObservation{padding:13px 0;color:#fff;font-weight:600;border-block:1px solid var(--line)}
+#clCompare{margin-top:12px;text-align:start}
+.clControls{display:flex;gap:26px;align-items:center;padding:23px 0 12px}
+.clControls .actions{flex-shrink:0;gap:12px}.clControls .note{max-width:610px}
+#clStatus{font-size:.95rem;color:var(--gold)}#clMic[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#clDetails{margin-top:12px;max-width:890px;border-top:1px solid var(--line);padding-top:8px}
+.clResults table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.clResults :is(th,td){text-align:end;padding:10px 5px;border-bottom:1px solid var(--line)}
+.clResults :is(th,td):first-child{text-align:start}
+.clResults th{color:var(--muted);font-weight:500}
+.clChosen{color:var(--mint);background:#123536}
+@media(max-width:880px){
+ .clBox{grid-template-columns:1fr}.clControls{flex-direction:column;align-items:flex-start;gap:12px}
+ .clRead .note{min-height:auto}.clRead h3{font-size:2rem}
+ #clChart{height:138px}.clListen .actions{gap:16px}
+ .clListen,.clRead{padding:20px 16px}.clScope{margin-block:15px}
+ #clSamples{margin-top:12px;gap:4px}.clListen .kicker{letter-spacing:.08em}
+ .clListen .meta{font-size:.8rem}.clControls .button,.clListen .button{padding-inline:12px}
+ .clKey{font-size:.88rem}.clResults table{font-size:.87rem}
+}
+@media(max-width:450px){
+ #clEntry{margin-top:9px;font-size:.87rem}.clListen .actions,.clControls .actions{gap:9px}
+ .clListen .actions>*{font-size:.84rem}
+ #clSamples button{min-height:38px}
 }
