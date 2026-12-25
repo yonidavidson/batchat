@@ -38,8 +38,18 @@ assert.match(el('benchmark').textContent,/0\.2270/)
 el('guess').querySelector('button').click()
 assert.equal(el('reveal').hidden,false)
 assert.equal(el('afterTrial').hidden,false)
-assert.equal(el('jumpMenu').options.length,11)
+assert.equal(el('jumpMenu').options.length,12)
 assert.equal(el('profileBat').options.length,74)
+assert.equal(el('clSamples').children.length,8)
+assert.equal(el('clRows').children.length,3)
+assert.equal(el('clFeed').textContent,'Feeding 97%')
+el('clNext').click()
+el('clNext').click()
+assert.equal(el('clTitle').textContent,'Sleep cluster')
+el('clReveal').click()
+assert.equal(el('clObservation').textContent,'Observed setting · Feeding')
+el('clSamples').firstChild.click()
+assert.equal(el('clObservation').hidden,true)
 assert.equal(el('turnFile').options.length,6)
 assert.equal(el('chapters').children.length,13)
 assert.ok(el('pairMetrics').textContent.includes('117'))
@@ -98,6 +108,40 @@ await until(()=>el('duetStatus').textContent.includes('Microphone unavailable'))
 el('exampleTone').click()
 await until(()=>played===2)
 assert.equal(el('listenMode').textContent,'EXAMPLE')
+// The local context classifier must stop a late stream after cancellation,
+// reject a denied permission, process live PCM and release tracks on exit.
+let clTrackStops=0,openCapture,worklet
+const grant={getTracks:()=>[{stop(){clTrackStops++}}]}
+w.URL.createObjectURL=()=>'blob:audio-module'
+w.URL.revokeObjectURL=()=>{}
+w.AudioContext.prototype.audioWorklet={addModule:async()=>{}}
+w.AudioWorkletNode=class {
+ constructor(){worklet=this;this.port={}}
+ disconnect(){}
+}
+mic.getUserMedia=()=>new Promise(resolve=>{openCapture=resolve})
+el('clMic').click()
+await until(()=>!!openCapture)
+el('clMic').click()
+openCapture(grant)
+await until(()=>clTrackStops===1)
+mic.getUserMedia=async()=>grant
+el('clMic').click()
+await until(()=>worklet?.port.onmessage)
+for(let i=0;i<7;i++)worklet.port.onmessage({data:new Float32Array(4096)})
+assert.equal(el('clTitle').textContent,'Too quiet')
+el('clMic').click()
+assert.equal(clTrackStops,2)
+assert.equal(el('clMic').getAttribute('aria-pressed'),'false')
+assert.equal(worklet.port.onmessage,null)
+mic.getUserMedia=async()=>{throw Error('denied')}
+el('clMic').click()
+await until(()=>el('clStatus').textContent.includes('Microphone unavailable'))
+el('clSamples').children[1].click()
+el('clPlay').click()
+await until(()=>played===3)
+el('clPlay').click()
+assert.equal(el('clCursor').hidden,true)
 assert.deepEqual(errors,[])
 dom.window.close()
 
@@ -112,6 +156,11 @@ const iw=new JSDOM(html,{url:'https://example.org/?lang=he',runScripts:'dangerou
 const doc=iw.window.document,heb=id=>doc.getElementById(id)
 await until(()=>heb('turnFile').options.length===6)
 assert.equal(doc.documentElement.dir,'rtl')
+assert.equal(heb('clTitle').textContent,'אכילה')
+assert.match(heb('clReveal').textContent,/מה ראו/)
+heb('clSamples').children[3].click()
+heb('clReveal').click()
+assert.match(heb('clObservation').textContent,/מנוחה בקבוצה/)
 assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)

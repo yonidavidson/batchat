@@ -1,11 +1,11 @@
 import fs from 'node:fs'
 const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const b64=name=>fs.readFileSync('dist/'+name).toString('base64')
-const data={scenes:JSON.parse(read('scenes.json')),pairs:JSON.parse(read('pairs.json')),turns:b64('turns.bin'),calls:JSON.parse(read('calls.json')),results:JSON.parse(read('results.json')),experiments:JSON.parse(read('experiments.json')),wasm:b64('batchat.wasm')}
+const data={classifier:JSON.parse(read('colony.json')),colonyPCM:b64('colony.pcm'),scenes:JSON.parse(read('scenes.json')),pairs:JSON.parse(read('pairs.json')),turns:b64('turns.bin'),calls:JSON.parse(read('calls.json')),results:JSON.parse(read('results.json')),experiments:JSON.parse(read('experiments.json')),wasm:b64('batchat.wasm')}
 let page=read('index.html').replace(/\?v=[0-9a-f]{10}(?=")/g,'').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
 for(const pic of ['flight','leaf','forest','egypt'])page=page.replaceAll('assets/'+pic+'.png','data:image/png;base64,'+b64('assets/'+pic+'.png'))
 page=page.replace(/<meta property="og:image".*?>/,'')
-for(const js of ['language','acoustics','lab','research','forest','night','echo']){
+for(const js of ['language','acoustics','lab','research','forest','night','echo','features','call-audio','classify']){
  const prefix=js==='lab'?'window.BAT_PACK='+JSON.stringify(data)+';\n':''
  page=page.replace('<script src="'+js+'.js" defer></script>',()=>'<script>'+prefix+read(js+'.js')+'</script>')
 }

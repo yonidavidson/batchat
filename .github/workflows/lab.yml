@@ -1,7 +1,7 @@
 name: Lab
 on:
   push:
-    branches: [main]
+    branches: [main, context-study]
     paths-ignore: ['tools/pair-source.py', '.github/workflows/pairs.yml', 'film/**', '.github/workflows/film.yml']
   workflow_dispatch:
     inputs:
@@ -57,6 +57,8 @@ jobs:
         run: |
           for source in dist/*.js; do node --check "$source"; done
           node tests/night.mjs
+          node tests/context.mjs
+          node tests/call-audio.mjs
           node tools/bundle.mjs
           npm install --no-save --no-audit --no-fund jsdom@26
           node tests/offline.mjs

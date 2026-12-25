@@ -1,4 +1,4 @@
-# BatChat 3.0 · The listening forest
+# BatChat 3.1 · The listening forest
 
 **[Open the listening lab](https://yonidavidson.github.io/batchat/)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he) · [Watch the 3:11 film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [כתוביות בעברית](https://yonidavidson.github.io/batchat/film-he.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
 
@@ -7,6 +7,40 @@
 [![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)](https://yonidavidson.github.io/batchat/)
 
 Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
+
+## Classify a real call
+
+[English](https://yonidavidson.github.io/batchat/#classify) · [עברית](https://yonidavidson.github.io/batchat/?lang=he#classify)
+
+Listen to one of eight previously unseen Egyptian fruit bat calls at half speed. The browser analyzes full-speed sound. Reveal the setting recorded by the research team, then compare with the nearest of eight training examples. Try example 3 to hear a mistake. All audio processing stays in the browser. Opening the panel downloads the model and the listening examples. The standalone HTML has both built in.
+
+Use **Open WAV** for 16-bit PCM at 32–384 kHz, 0.2–12 seconds, up to 20 MB. We use channel one. **Listen live** requests access for six seconds and updates about twice a second from a rolling 1.5 s buffer. Cancel or switch tabs to stop. Use only full-speed Egyptian fruit bat calls, keep away from roosts and listen on headphones. Other species, environments, phone audio and microphone input are unvalidated. Neither the score nor the distance filter establishes that a bat is present.
+
+### How we selected the model
+
+We used the [CC0 archive, volume 220](https://doi.org/10.6084/m9.figshare.4556095) and the [Prat et al. annotations](https://doi.org/10.1038/sdata.2017.143). We kept one annotated interaction per file, excluded multi-interaction files and required at least 200 ms. Code 3 describes interactions involving food. Code 12 records an interaction in a sleep cluster. Neither label assigns a sentence or an intention. The recordings span 22 April through 5 May 2013. Each day contributes equal numbers of both settings.
+
+| Input | Selection accuracy | Test accuracy | Test Brier score |
+| --- | ---: | ---: | ---: |
+| Frequency bands | 79.0% | 77.8% | 0.153 |
+| Predictive encoder | 81.3% | 77.2% | 0.158 |
+| Combined, selected on validation days | 81.8% | 77.8% | 0.169 |
+
+We fit on 590 clips from seven days, chose the model and temperature on 214 clips from four subsequent days, then tested on 158 clips from three later days. The combined model got 62/79 feeding and 61/79 sleep-cluster examples right. The direct frequency model tied it on accuracy and had a lower probability error. There is no demonstrated advantage from predictive pretraining here. [Clip-by-clip test predictions](data/context-test.csv) include every test clip before UI abstention. Random guessing averages 50%. This two-class task differs from the four-way context study. Bats can recur across days. Caller, recording conditions, time of day or other background cues may contribute. Validation on a different colony would be needed to generalize.
+
+The model uses full-speed sound resampled to 32 kHz. A 512-sample Hann window advances 160 samples at a time. We summarize active frames in 28 frequency bands from 0.5 to 14.5 kHz. A small [JEPA-inspired](https://arxiv.org/abs/2507.02915) experiment uses two flanking frames to predict the latent representation of the hidden center under an exponential-moving-average target encoder. It uses training audio only and no pretrained weights. Logistic heads use mean, standard deviation and mean absolute change of active frames. Scores compare two alternatives on balanced data. Displayed scores are rounded to 1–99%. The interface withholds estimates for quiet clips and large distances from the eight training exemplars, using the 99th percentile of nearest-exemplar distance on validation clips. This is a heuristic. The closest exemplar can disagree with the classification.
+
+### Reproduce this experiment
+
+Run the **Fruit bat audio experiment** workflow manually to build the model artifact without publishing. To run locally, use Python 3.12 with NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.6.1 and PyTorch 2.8.0 CPU. The initial ZIP download is 2.9 GB. Only the derived model and 16 short, resampled CC0 clips ship with the website.
+
+```sh
+python tools/context/prepare.py
+node tools/context/extract.cjs
+python tools/context/fit.py
+node tests/context.mjs
+node tests/call-audio.mjs
+```
 
 ### Try the new experiments
 

@@ -8,29 +8,30 @@
 <meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/flight.png">
 <meta property="og:type" content="website">
 <meta name="description" content="Listen to a simulated bat exchange, generate your own reply, and test what recordings can tell us. An interactive bioacoustics study.">
-<link rel="stylesheet" href="style.css?v=d806b9e13b">
+<link rel="stylesheet" href="style.css?v=b48961c184">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#talk">Whistle</a><a href="#echo">Echoes</a><a href="#turns">Israel</a><a href="#research">Evidence</a></nav>
+ <nav><a href="#talk">Whistle</a><a href="#echo">Echoes</a><a href="#classify">Classify</a><a href="#research">Evidence</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
  <section id="home">
  <div class="scene" aria-hidden="true"></div><div class="motes" aria-hidden="true"></div>
  <div class="wrap intro">
- <div class="kicker">BATCHAT 3.0 &nbsp; · &nbsp; COSTA RICA</div>
+ <div class="kicker">BATCHAT 3.1 &nbsp; · &nbsp; COSTA RICA</div>
  <h1>Can we <br>answer <em>a bat?</em></h1>
  <p>A bat whistles in the dark. Another may answer from inside a curled leaf. Hear their calls, whistle your own and explore what counts as a reply.</p>
  <div class="actions"><a class="button primary" href="#talk" id="begin"><i class="play"></i>Try a whistle</a><button id="watch" class="textButton"><span class="filmIcon"><i class="play"></i></span>Watch the film</button></div>
+ <a id="clEntry" href="#classify"><span>New</span>Classify a real bat call</a>
  </div>
  <div class="species">Spix’s disc-winged bat<br><i>Thyroptera tricolor</i></div>
  </section>
  <div class="wrap">
  <nav id="trail" aria-label="Explore the lab">
 <label for="jumpMenu">Explore</label><select id="jumpMenu" aria-label="Go to a lab section"></select><a href="#home" id="toTop" aria-label="Return to the top">↑</a>
-<a href="#talk">Whistle</a><a href="#studio">Studio</a><a href="#forest">Fly in 3D</a><a href="#echo">Echoes</a><a href="#trials">Predict</a><a href="#profiles">Profiles</a><a href="#compare">Blind test</a><a href="#analyze">Analyze</a><a href="#egypt">Fruit bats</a><a href="#turns">Duets</a><a href="#research">Evidence</a>
+<a href="#talk">Whistle</a><a href="#classify">Classify</a><a href="#studio">Studio</a><a href="#forest">Fly in 3D</a><a href="#echo">Echoes</a><a href="#trials">Predict</a><a href="#profiles">Profiles</a><a href="#compare">Blind test</a><a href="#analyze">Analyze</a><a href="#egypt">Fruit bats</a><a href="#turns">Duets</a><a href="#research">Evidence</a>
 </nav>
 <section id="talk" class="chapter">
  <div class="kicker">THE WHISTLE STUDIO</div>
@@ -204,6 +205,54 @@
   <p class="note" id="caution"></p><details><summary>How to read this forecast</summary><p>Green bars show predictions fitted to the full eligible dataset. The white ticks show observed shares in the same subset. We use 20 prior observations at the colony distribution for each context, then 20 at the context distribution for each arrival type. Very small cells mostly reflect these assumptions. This is an association, not evidence that a call caused a departure.</p></details>
  </div>
 </section>
+<section class="chapter" id="classify">
+ <div class="kicker">ISRAEL · EGYPTIAN FRUIT BATS</div>
+ <h2>Food or <em>sleep?</em></h2>
+ <p class="muted">Can you hear which setting a call came from? Compare the computer’s guess with what researchers saw while the bats fed or rested together.</p>
+ <div class="clBox">
+  <div class="clListen">
+   <div class="row"><span class="kicker" id="clSource">TEST RECORDING</span><span class="meta" id="clMeta" dir="ltr"></span></div>
+   <div class="clScope" dir="ltr">
+    <canvas id="clChart" width="700" height="228" role="img" aria-label="Spectrogram of the selected call. Brighter areas show stronger frequencies."></canvas>
+    <div class="clAxis"><span>14 kHz</span><span>7 kHz</span><span>0.5 kHz</span></div><i id="clCursor" hidden></i>
+   </div>
+   <div class="actions">
+    <button class="button primary" id="clPlay" disabled>Play at ½ speed</button>
+    <button class="textButton mint" id="clNext" disabled>Next example</button>
+   </div>
+   <div id="clSamples" role="group" aria-label="Choose a test recording" dir="ltr"></div>
+  </div>
+  <div class="clRead">
+   <div class="kicker">MODEL ESTIMATE</div>
+   <h3 id="clTitle" aria-live="polite">Loading audio…</h3>
+   <div id="clBars" hidden>
+    <div class="clMeter" dir="ltr"><i id="clFill"></i></div>
+    <div class="row clKey" dir="ltr"><span class="gold" id="clFeed"></span><span class="mint" id="clSleep"></span></div>
+   </div>
+   <p class="note" id="clHint"></p>
+   <button id="clReveal" class="button outline" disabled>Reveal observed setting</button>
+   <div id="clObservation" role="status" hidden></div>
+   <button id="clCompare" class="textButton mint" hidden></button>
+  </div>
+ </div>
+ <div class="clControls">
+  <div class="actions">
+   <label class="button upload"><input id="clUpload" type="file" accept=".wav,audio/wav">Open WAV</label>
+   <button class="button outline" id="clMic" disabled>Listen live</button>
+  </div>
+  <div class="note">For full-speed Egyptian fruit bat calls only. Use a 16-bit PCM WAV or a 6-second microphone check. Audio stays on this device.</div>
+ </div>
+ <div id="clStatus" role="status"></div>
+ <details id="clDetails">
+  <summary>How well did the models do?</summary>
+  <p id="clSplit"></p>
+  <div class="clResults"><table><thead><tr><th>Model</th><th>Validation</th><th>Final test</th></tr></thead><tbody id="clRows"></tbody></table></div>
+  <p id="clMatrix"></p>
+  <p>The predictive encoder learned by guessing the sound pattern in a hidden moment from nearby moments. We also tried the frequency bands directly and a combination of both. We chose the best model on validation days. Random guessing averages 50% here.</p>
+  <p>These recordings come from one captive colony. The same bats can appear on different days. Background sounds may help the model. It cannot identify a species, establish intent or translate a call. Microphones and other colonies are untested. Use headphones away from animals.</p>
+  <p><a href="https://doi.org/10.1038/sdata.2017.143">Prat et al. (2017)</a> · <a href="https://doi.org/10.6084/m9.figshare.4556095">CC0 recordings</a> · <a href="https://github.com/yonidavidson/batchat/blob/main/data/context-test.csv">Test predictions</a></p>
+ </details>
+</section>
 <section class="chapter" id="turns">
  <div class="kicker">ISRAEL · SYNCHRONIZED AUDIO</div><h2>When the listener <em>calls next.</em></h2>
  <p class="muted">Two bats, one recording. In 22 adjacent annotation pairs across 18 files, the identified caller and listener switch roles. Listen to six recordings from the same archive volume.</p>
@@ -248,11 +297,14 @@
 <dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=eb8892b3c7" defer></script>
-<script src="acoustics.js?v=5a7e59aac4" defer></script>
-<script src="lab.js?v=55f62e0f91" defer></script>
-<script src="research.js?v=f79b3d5542" defer></script>
-<script src="forest.js?v=2d8e0d6e61" defer></script>
-<script src="night.js?v=1ccdfc36b4" defer></script>
-<script src="echo.js?v=2dde59b9ac" defer></script>
+<script src="language.js?v=6004f30ba4" defer></script>
+<script src="acoustics.js?v=39f5bc6edf" defer></script>
+<script src="lab.js?v=914984c713" defer></script>
+<script src="research.js?v=2fcc6dadae" defer></script>
+<script src="forest.js?v=d19b758c87" defer></script>
+<script src="night.js?v=8db1e68f6e" defer></script>
+<script src="echo.js?v=3dc8d43ce5" defer></script>
+<script src="features.js?v=688bee7261" defer></script>
+<script src="call-audio.js?v=d28d0a6ec8" defer></script>
+<script src="classify.js?v=e8e2da8de5" defer></script>
 </body></html>
