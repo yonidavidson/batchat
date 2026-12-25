@@ -233,6 +233,21 @@
      throw e
    })
  }
+ // On a direct visit the browser jumps before the earlier field charts
+ // have their data. Re-anchor once, unless the visitor has moved on.
+ if(location.hash==='#classify'){
+   const controller=new AbortController()
+   const cancel=()=>controller.abort()
+   for(const event of ['wheel','touchstart','pointerdown','keydown','hashchange','pagehide'])
+     window.addEventListener(event,cancel,{once:true,passive:true,signal:controller.signal})
+   const anchor=()=>requestAnimationFrame(()=>{
+     if(!controller.signal.aborted&&location.hash==='#classify')
+       $('classify').scrollIntoView({behavior:'instant',block:'start'})
+     cancel()
+   })
+   if(window.readyLab)anchor()
+   else window.addEventListener('labready',anchor,{once:true,signal:controller.signal})
+ }
  const start=()=>load().catch(()=>{})
  if(!('IntersectionObserver' in window)||location.hash==='#classify'||window.BAT_PACK)start()
  else{
