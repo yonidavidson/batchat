@@ -8,6 +8,12 @@
 
 Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
 
+## How well does the model transfer to a different colony?
+
+[English](https://yonidavidson.github.io/batchat/?v=33#colonies) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=33#colonies) · [All eight comparisons and per-call predictions](data/colonies/README.md)
+
+We tested 12,096 calls across two separate groups of five young bats. We trained on one group, tested on the other, then reversed the groups. The predictive encoder scored highest in both directions. More labels raised its average balanced accuracy from 34.8% to 37.3%. In group 16 it recognized only 10% of sleep calls. The live audio tool still distinguishes feeding from sleep.
+
 ## Four-way benchmark
 
 [English](https://yonidavidson.github.io/batchat/?v=32#four-way) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=32#four-way) · [Methods, predictions and uncertainty](data/four/README.md)

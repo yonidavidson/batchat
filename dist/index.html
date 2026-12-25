@@ -243,6 +243,30 @@
   <div class="note">For full-speed Egyptian fruit bat calls only. Use a 16-bit PCM WAV or a 6-second microphone check. Audio stays on this device.</div>
  </div>
  <div id="clStatus" role="status"></div>
+ <details id="colonies">
+  <summary>New colony · Can BatChat recognize the same four situations in another group?</summary>
+  <p><strong>The predictive encoder scored highest in both directions. More labels raised its average balanced accuracy from 34.8% to 37.3%. In group 16 it recognized only 10% of sleep calls.</strong></p>
+  <p>Two groups of five young bats lived in separate chambers in the same lab. We trained on 7,369 calls from group 17 and tested on 4,727 calls from group 16. Then we reversed the groups and trained from scratch.</p>
+  <p>Each setting has equal weight. Guessing at random gives 25% on average. Each test group stayed out of all training, including the step where the model learns from unlabeled sound.</p>
+  <div class="clResults"><table><thead><tr><th>Model</th><th>Test group 16</th><th>Test group 17</th></tr></thead><tbody id="colonyScores"><tr><td>Reconstructed baseline</td><td dir="ltr">34.9%</td><td dir="ltr">30.2%</td></tr>
+<tr><td>Frequency bands</td><td dir="ltr">31.4%</td><td dir="ltr">34.8%</td></tr>
+<tr class="clChosen"><td>Predictive encoder</td><td dir="ltr">38.1%</td><td dir="ltr">36.5%</td></tr>
+<tr><td>BatChat combined</td><td dir="ltr">34.4%</td><td dir="ltr">36.2%</td></tr>
+<tr><td>Sound features alone</td><td dir="ltr">30.1%</td><td dir="ltr">30.8%</td></tr>
+<tr><td>Matched features</td><td dir="ltr">32.4%</td><td dir="ltr">30.9%</td></tr></tbody></table></div>
+  <p>BatChat combines frequency bands with a predictive encoder. The matched model combines the study’s sound features with a predictive encoder. Both use only the training group’s audio.</p>
+  <details><summary>Did more labeled calls help?</summary><p>We kept the test calls and unlabeled training audio fixed. For each direction we compared the average of five samples of 2,130 labeled calls with training on all available labels.</p><div class="clResults"><table><thead><tr><th>Model and test group</th><th>2,130 labels</th><th>All labels</th></tr></thead><tbody id="colonyScale"><tr><td>Encoder · 16</td><td dir="ltr">36.0%</td><td dir="ltr">38.1%</td></tr>
+<tr><td>Encoder · 17</td><td dir="ltr">33.7%</td><td dir="ltr">36.5%</td></tr>
+<tr><td>BatChat · 16</td><td dir="ltr">36.3%</td><td dir="ltr">34.4%</td></tr>
+<tr><td>BatChat · 17</td><td dir="ltr">35.8%</td><td dir="ltr">36.2%</td></tr>
+<tr><td>Matched · 16</td><td dir="ltr">32.7%</td><td dir="ltr">32.4%</td></tr>
+<tr><td>Matched · 17</td><td dir="ltr">29.5%</td><td dir="ltr">30.9%</td></tr></tbody></table></div></details>
+  <details><summary>How often did the encoder identify each setting?</summary><p>The count in each cell is correct calls out of all calls in that setting. A few mistakes can move the score considerably when a setting is rare. The live classifier above still distinguishes feeding from sleep.</p><div class="clResults"><table><thead><tr><th>Setting</th><th>Test group 16</th><th>Test group 17</th></tr></thead><tbody id="colonyContexts"><tr><td>Feeding</td><td dir="ltr">228 / 311</td><td dir="ltr">127 / 291</td></tr>
+<tr><td>Mating protest</td><td dir="ltr">54 / 132</td><td dir="ltr">150 / 525</td></tr>
+<tr><td>Perch display</td><td dir="ltr">7 / 25</td><td dir="ltr">12 / 50</td></tr>
+<tr><td>Sleep cluster</td><td dir="ltr">427 / 4,259</td><td dir="ltr">3,227 / 6,503</td></tr></tbody></table></div></details>
+  <p><a href="https://github.com/yonidavidson/batchat/blob/main/data/colonies/README.md">All eight comparisons and predictions</a></p>
+ </details>
  <details id="four-way">
   <summary>Four contexts · How well does BatChat recognize calls from unfamiliar bats?</summary>
   <p><strong>BatChat had the highest score for new callers. The predictive model using the paper’s sound features scored highest for new calls from familiar bats. With only nine bats, both leads are uncertain.</strong></p>
@@ -315,7 +339,7 @@
 <dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=3200000001" defer></script>
+<script src="language.js?v=3300000001" defer></script>
 <script src="acoustics.js?v=39f5bc6edf" defer></script>
 <script src="lab.js?v=914984c713" defer></script>
 <script src="research.js?v=2fcc6dadae" defer></script>
@@ -324,5 +348,5 @@
 <script src="echo.js?v=3dc8d43ce5" defer></script>
 <script src="features.js?v=688bee7261" defer></script>
 <script src="call-audio.js?v=d28d0a6ec8" defer></script>
-<script src="classify.js?v=3200000001" defer></script>
+<script src="classify.js?v=3300000001" defer></script>
 </body></html>

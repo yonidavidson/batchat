@@ -236,10 +236,10 @@
  // On a direct visit the browser jumps before the earlier field charts
  // have their data. Re-anchor once, unless the visitor has moved on.
  const landing=location.hash
- const openBenchmark=()=>{if(location.hash==='#four-way')$('four-way').open=true}
+ const openBenchmark=()=>{if(['#four-way','#colonies'].includes(location.hash))$(location.hash.slice(1)).open=true}
  window.addEventListener('hashchange',openBenchmark)
  openBenchmark()
- if(landing==='#classify'||landing==='#four-way'){
+ if(['#classify','#four-way','#colonies'].includes(landing)){
    const controller=new AbortController()
    const cancel=()=>controller.abort()
    for(const event of ['wheel','touchstart','pointerdown','keydown','hashchange','pagehide'])
