@@ -1,4 +1,4 @@
-name: Verify published benchmark
+name: Verify published colony benchmark
 on:
   push:
     branches: [four-verify]
@@ -25,32 +25,38 @@ jobs:
                 const page=await browser.newPage({viewport:{width:w,height:w<500?844:860},isMobile:w<500})
                 const errors=[]
                 page.on('pageerror',err=>errors.push(err.message))
-                const url="https://yonidavidson.github.io/batchat/?"+(he?'lang=he&':'')+"v=32#four-way"
+                const url="https://yonidavidson.github.io/batchat/?"+(he?'lang=he&':'')+"v=33#colonies"
                 for(let i=0;i<6;i++){
-                  const res=await page.goto(i?url.replace('v=32','v=32&attempt='+i):url,{waitUntil:'domcontentloaded',timeout:30000})
-                  if(res.ok() && await page.locator('#fourScores').count())break
+                  const res=await page.goto(i?url.replace('v=33','v=33&attempt='+i):url,{waitUntil:'domcontentloaded',timeout:30000})
+                  if(res.ok() && await page.locator('#colonyScores').count())break
                   await page.waitForTimeout(9000)
                 }
-                await page.waitForSelector('#four-way[open] #fourScores')
+                await page.waitForSelector('#colonies[open] #colonyScores')
                 await page.waitForFunction(()=>document.getElementById('clSamples').children.length===8,undefined,{timeout:25000})
                 await page.waitForTimeout(1000)
                 const report=await page.evaluate(()=>{
-                  const el=document.getElementById('four-way')
-                  const table=document.querySelector('#fourScores')
-                  return {width:innerWidth,rtl:document.documentElement.dir==='rtl',top:el.getBoundingClientRect().top,rows:table.rows.length,matched:table.rows[4].cells[1].innerText,combined:table.rows[3].cells[2].innerText,baseline:table.rows[0].cells[0].innerText,overflow:el.scrollWidth-el.clientWidth,live:document.getElementById('clTitle').innerText}
+                  const el=document.getElementById('colonies')
+                  const table=document.querySelector('#colonyScores')
+                  return {width:innerWidth,rtl:document.documentElement.dir==='rtl',top:el.getBoundingClientRect().top,rows:table.rows.length,matched:table.rows[2].cells[1].innerText,combined:table.rows[2].cells[2].innerText,baseline:table.rows[0].cells[0].innerText,overflow:el.scrollWidth-el.clientWidth,live:document.getElementById('clTitle').innerText}
                 })
                 console.log('Published benchmark',JSON.stringify(report))
                 assert.equal(report.width,w)
                 assert.ok(report.overflow<=1)
                 assert.equal(report.rtl,he)
                 assert.equal(report.baseline,he?'שיטת המאמר':'Reconstructed baseline')
-                assert.equal(report.rows,5)
-                assert.equal(report.matched,'67.2%')
-                assert.equal(report.combined,'52.3%')
+                assert.equal(report.rows,6)
+                assert.ok(report.top >= -10 && report.top < 200)
+                assert.equal(report.matched,'38.1%')
+                assert.equal(report.combined,'36.5%')
                 assert.equal(report.live,he?'אכילה':'Feeding')
-                await page.locator('#four-way details summary').click()
-                assert.equal(await page.locator('#four-way details tbody tr').count(),4)
-                await page.locator('#four-way details tbody').waitFor({state:'visible'})
+                await page.locator('#colonies details:first-of-type summary').click()
+                assert.equal(await page.locator('#colonyScale tr').count(),6)
+                await page.locator('#colonyScale').waitFor({state:'visible'})
+                await page.locator('#colonies details:last-of-type summary').click()
+                await page.locator('#colonyContexts').waitFor({state:'visible'})
+                assert.equal(await page.locator('#colonyContexts tr').count(),4)
+                assert.ok(await page.locator('#colonies').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+                assert.equal(await page.locator('#fourScores tr').count(),5)
                 await page.locator('#clReveal').click()
                 await page.locator('#clObservation').filter({hasText:he?/מה ראו/:/Observed setting/i}).waitFor({state:'visible',timeout:5000})
                 assert.deepEqual(errors,[])
