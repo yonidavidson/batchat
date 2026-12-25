@@ -14,4 +14,14 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 -u tools/context/colony.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
+      - uses: actions/cache@v4
+        id: colony
+        with:
+          path: raw/colony
+          key: colony-220-${{ hashFiles('tools/context/colony.py', 'tools/context/prepare.py') }}
+      - if: steps.colony.outputs.cache-hit != 'true'
+        run: python -u tools/context/prepare.py
