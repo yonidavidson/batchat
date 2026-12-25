@@ -1,0 +1,17 @@
+name: Four-context benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [four-contexts]
+    paths: ['tools/four/**', '.github/workflows/four.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -u tools/four/inventory.py
