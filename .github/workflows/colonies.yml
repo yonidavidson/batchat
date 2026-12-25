@@ -1,0 +1,47 @@
+name: Cross-colony benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [four-contexts]
+    paths: ['.github/workflows/colonies.yml','tools/colonies/**']
+permissions:
+  contents: read
+env:
+  BAT_WORKERS: '3'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        volume: [211,212,213,214,215,216,217,218,219,220,221,222,201,202,203,204,205,206,207,208,209,210]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+      - name: Inventory eligible recordings by treatment
+        run: |
+          python3 - <<'PY'
+          import json,collections
+          groups=collections.defaultdict(collections.Counter)
+          for r in json.load(open("raw/files${{ matrix.volume }}/rows.json")):
+              groups[r["treatment"]][r["code"] if r["caller"]>0 else 0]+=1
+          print('INVENTORY',json.dumps(groups))
+          PY
