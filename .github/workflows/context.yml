@@ -1,0 +1,17 @@
+name: Fruit bat audio experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [context-study]
+    paths: ['tools/context/**', '.github/workflows/context.yml', 'dist/features.js']
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -u tools/context/colony.py
