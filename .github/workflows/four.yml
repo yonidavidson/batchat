@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        volume: [203,204,208,209,210,219]
+        volume: [201,202,205,206,207]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,4 +34,4 @@ jobs:
       - if: steps.corpus.outputs.cache-hit != 'true'
         run: |
           pip install numpy==2.2.6 scipy==1.15.3
-          python -u tools/four/prepare.py ${{ matrix.volume }}
+          python -u tools/four/volumes.py ${{ matrix.volume }}
