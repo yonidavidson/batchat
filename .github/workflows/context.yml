@@ -25,3 +25,35 @@ jobs:
           key: colony-220-${{ hashFiles('tools/context/colony.py', 'tools/context/prepare.py') }}
       - if: steps.colony.outputs.cache-hit != 'true'
         run: python -u tools/context/prepare.py
+      - run: pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - run: node tools/context/extract.cjs
+      - run: python -u tools/context/fit.py
+      - run: node tests/context.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: |
+            dist/colony.json
+            dist/colony.pcm
+            data/context-test.csv
+  # Only update research outputs in the sandbox branch, never the site.
+  save:
+    if: github.ref == 'refs/heads/context-study'
+    needs: fit
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: model
+      - name: Record evaluated weights and CC0 listening examples
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/colony.json dist/colony.pcm data/context-test.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Record trained context heads, held-out predictions and example clips"
+            git push origin HEAD:context-study
+          fi
