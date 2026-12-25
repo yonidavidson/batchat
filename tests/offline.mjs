@@ -83,7 +83,7 @@ w.AudioContext=class{
   for(let i=0;i<a.length;i++)a[i]=amp*Math.sin(2*Math.PI*i*1200/48000)
  }}}
  createBuffer(_,n,sr){return {duration:n/sr,copyToChannel(){}}}
- createBufferSource(){return {connect(){},disconnect(){},start(){played++},stop(){}}}
+ createBufferSource(){return {playbackRate:{value:1},connect(){},disconnect(){},start(){played++},stop(){}}}
 }
 el('whistle').click()
 await until(()=>el('listenMode').textContent==='LOCAL WHISTLE'&&played===1)
