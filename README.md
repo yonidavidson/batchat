@@ -1,8 +1,25 @@
-# BatChat v35 · When the colony changes
+# BatChat v36 · Listening without a clock
 
-**[Explore the results](https://yonidavidson.github.io/batchat/?v=35)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=35) · [Watch the 90-second film](https://yonidavidson.github.io/batchat/context-v35.mp4) · [English captions](dist/context-v35.en.vtt) · [כתוביות בעברית](dist/context-v35.he.vtt) · [Methods and results](data/v35/README.md)
+**[Explore the experiment](https://yonidavidson.github.io/batchat/?v=36)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=36) · [Watch the 90-second film](https://yonidavidson.github.io/batchat/sequence-v36.mp4) · [English captions](dist/sequence-v36.en.vtt) · [כתוביות בעברית](dist/sequence-v36.he.vtt) · [Methods, tests and results](data/v36/README.md)
 
-[![When the colony changes](dist/assets/context-v35.jpg)](https://yonidavidson.github.io/batchat/?v=35)
+[![Listening without a clock](dist/assets/sequence-v36.jpg)](https://yonidavidson.github.io/batchat/?v=36#sequence)
+
+**Can earlier calls help identify what a bat is doing in another colony?** In a test of 12,096 calls from ten young bats, we hid the time of day and taught BatChat two tasks without behavior labels. A small neural network reconstructs missing parts of a sound. A second model learns which sound patterns persist across neighboring calls. The classifier then uses earlier calls and their relative spacing to distinguish four social settings.
+
+| Balanced accuracy | v35 single call | v36 order branch, no gaps | v36 with gaps, no hour | v36 with hour |
+|---|---:|---:|---:|---:|
+| Train 17 → test 16 | 45.15% | 57.56% | **61.17%** | 66.84% |
+| Train 16 → test 17 | 39.19% | 45.56% | **56.21%** | 61.54% |
+
+In group 16 the model with gaps detected 2,815 of 4,259 sleep-cluster interactions with 78 false alerts. The order branch alone found 3,049 with 107 false alerts. Adding the hour produced the highest score and 3,181 hits, but that version can exploit the laboratory schedule.
+
+The main comparison uses a batch of unlabeled recordings from the destination colony. With only 32 reference calls from the first week and pretraining confined to the source colony, group 16 scored 48.89% on later calls, compared with 42.71% for v35 audio. Both young groups were used for model selection and lived at the same facility. Results on adult groups were weaker. [Inspect the controls and limitations](data/v36/README.md).
+
+## BatChat v35 · When the colony changes
+
+**[Explore the results](https://yonidavidson.github.io/batchat/?v=36#v35)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=36#v35) · [Watch the 90-second film](https://yonidavidson.github.io/batchat/context-v35.mp4) · [English captions](dist/context-v35.en.vtt) · [כתוביות בעברית](dist/context-v35.he.vtt) · [Methods and results](data/v35/README.md)
+
+[![When the colony changes](dist/assets/context-v35.jpg)](https://yonidavidson.github.io/batchat/?v=36#v35)
 
 **How well can a model trained on one colony recognize calls in another?** We trained on one group of five young Egyptian fruit bats and tested on a separate group of five. We then reversed the roles, for a total of 12,096 calls. On group 16, the new model recognized **2,867 of 4,259 sleep-cluster calls**, up from 427 in v33 and 1,092 in the three-group v34 hierarchy. False sleep alarms rose from 21 in v33 to 49.
 

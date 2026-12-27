@@ -2,7 +2,24 @@
 import {JSDOM, VirtualConsole} from 'jsdom'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-const html=fs.readFileSync('release/BatChat.html','utf8')
+// Verify all video bytes before parsing the UI. Parsing the large base64
+// attributes twice otherwise exhausts the default Node heap on some hosts.
+function fixture(){
+ let page=fs.readFileSync('release/BatChat.html','utf8')
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36'}
+ for (const [id,stem] of Object.entries(clips)){
+  const start='<video id="'+id+'" src="data:video/mp4;base64,'
+  const at=page.indexOf(start)
+  assert.ok(at>=0,id)
+  const first=at+start.length
+  const last=page.indexOf('"',first)
+  assert.ok(last>first)
+  assert.ok(Buffer.from(page.slice(first,last),'base64').equals(fs.readFileSync('dist/'+stem+'.mp4')),id)
+  page=page.slice(0,first+32)+page.slice(last)
+ }
+ return page
+}
+const html=fixture()
 const errors=[]
 const v=new VirtualConsole()
 v.on('jsdomError',err=>errors.push(err.message))
@@ -70,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -141,6 +158,54 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
  assert.deepEqual([...v35('shifted').querySelectorAll('strong')].map(e=>e.textContent),
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
+// Score all v36 comparisons directly from observed/predicted context counts.
+const v36Report=JSON.parse(fs.readFileSync('data/v36/results.json'))
+const v36=k=>el('v36-'+k)
+const ba36=value=>(100*value.ba).toFixed(2)+'%'
+assert.equal(v36('score').textContent,ba36(v36Report[16].full))
+assert.ok(v36('intro').textContent.includes(formatCount(v36Report[16].full.sleep_tp)))
+assert.equal(v36('film').querySelector('track[default]').srclang,'en')
+for(const g of [16,17]){
+ v36(g).click()
+ const d=v36Report[g]
+ assert.equal(v36(g).getAttribute('aria-pressed'),'true')
+ assert.equal(v36(33-g).getAttribute('aria-pressed'),'false')
+ assert.ok(v36('cohort').textContent.includes(ba36(d.ssl)))
+ assert.ok(v36('cohort').textContent.includes(ba36(d.sequence)))
+ for(const k of ['full','sound','ssl','sequence','order','no_gaps','gaps','combined','timed','v33']){
+  const model=v36('models').querySelector('[data-model="'+k+'"]')
+  assert.equal(model.querySelector('bdi').textContent,ba36(d[k]))
+  if(k==='full')continue
+  model.click()
+  assert.equal(model.getAttribute('aria-pressed'),'true')
+  assert.equal(v36('models').querySelectorAll('[aria-pressed=true]').length,1)
+  const delta=100*(d.full.ba-d[k].ba)
+  assert.equal(v36('change').querySelector('bdi').textContent,(delta>0?'+':'')+delta.toFixed(2))
+  for(let i=0;i<4;i++){
+   const labels=v36('classes').querySelector('[data-context="'+i+'"]').querySelectorAll('td')
+   for(const [j,m] of [d.full,d[k]].entries()){
+    assert.equal(labels[j].firstChild.textContent,formatCount(m.matrix[i][i])+' / '+formatCount(m.matrix[i].reduce((a,b)=>a+b)))
+    assert.equal(labels[j].lastChild.textContent,(100*m.recall[i]).toFixed(1)+'%')
+   }
+  }
+  assert.ok(v36('insight').textContent.includes(formatCount(d[k].sleep_fp)))
+  assert.ok(v36('insight').textContent.includes(formatCount(d.full.sleep_fp)))
+  const bounds=d.full.paired_intervals[k]
+  if(bounds)assert.ok(v36('ci').textContent.includes(bounds.map(n=>(n>=0?'+':'')+(n*100).toFixed(1)).join(', ')))
+  const errors=[...v36('breakdown').querySelectorAll('.v36-missed bdi')].map(t=>t.textContent)
+  assert.deepEqual(errors,[d.full,d[k]].flatMap(m=>m.matrix[3].slice(0,3).map(formatCount)))
+ }
+}
+for(const k of ['order','timed','full']){
+ v36(k).click()
+ assert.equal(v36(k).getAttribute('aria-pressed'),'true')
+ for(const g of [16,17])assert.equal(v36('ba'+g).textContent,ba36(v36Report[g][k]))
+}
+for(const g of [9,10]){
+ assert.ok(v36('feeding').textContent.includes(ba36(v36Report[g].full)))
+ assert.ok(v36('feeding').textContent.includes(ba36(v36Report[g].sound)))
+}
+for(const k of ['timed','shifted_timed','full'])assert.ok(v36('time').textContent.includes(ba36(v36Report[16][k])))
 // Check every displayed confusion count, score and interval against the aggregate exports.
 const reports=['call','caller'].map(test=>JSON.parse(fs.readFileSync('data/v34/'+test+'.json')).models)
 const score=(x,d=1)=>(x*100).toFixed(d)+'%'
@@ -269,6 +334,18 @@ assert.match(heb('clObservation').textContent,/מנוחה בקבוצה/)
 assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
+assert.match(heb('v36-watch').textContent,/צפו בסרט/)
+assert.match(heb('v36-title').textContent,/בלי שעון/)
+assert.match(heb('v36-selection').textContent,/61\.86%/)
+assert.match(heb('v36-alternative').textContent,/3,110/)
+assert.equal(heb('v36-film').querySelector('track[default]').srclang,'he')
+heb('v36-17').click()
+heb('v36-models').querySelector('[data-model="timed"]').click()
+assert.match(heb('v36-cohort').textContent,/7,369/)
+assert.match(heb('v36-insight').textContent,/199/)
+heb('v36-timed').click()
+assert.equal(heb('v36-ba17').textContent,ba36(v36Report[17].timed))
+for(const id of ['sequence','learning'])assert.doesNotMatch(heb(id).textContent,/[a-z]{8}/i)
 assert.match(heb('v35-watch').textContent,/צפו בסרט/)
 assert.match(heb('v35-title').textContent,/מושבה חדשה/)
 assert.equal(heb('v35-film').querySelector('track[default]').srclang,'he')

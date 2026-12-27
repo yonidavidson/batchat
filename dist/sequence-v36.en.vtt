@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:03.050
+Can you tell what this bat was doing?
+
+00:00:03.270 --> 00:00:06.320
+[Egyptian fruit bat call at half speed]
+
+00:00:06.470 --> 00:00:10.620
+It was resting in a cluster
+of Egyptian fruit bats.
+
+00:00:10.850 --> 00:00:13.420
+Our earlier model had a clue.
+
+00:00:13.800 --> 00:00:16.760
+It knew when each call was recorded.
+
+00:00:17.040 --> 00:00:19.030
+Shift the clock by six hours,
+
+00:00:19.070 --> 00:00:23.170
+and the score for group 16 drops
+by nearly 25 points.
+
+00:00:23.840 --> 00:00:26.220
+So we took away the time of day.
+
+00:00:26.420 --> 00:00:28.940
+We trained on calls from group 17
+
+00:00:29.060 --> 00:00:31.900
+and tested on the five bats in group 16.
+
+00:00:32.760 --> 00:00:34.450
+Then we swapped the groups.
+
+00:00:34.730 --> 00:00:38.990
+We give each of four social settings
+equal weight.
+
+00:00:39.410 --> 00:00:41.430
+First, the model learns
+
+00:00:41.440 --> 00:00:43.910
+which patterns recur in nearby calls.
+
+00:00:44.010 --> 00:00:47.390
+It also learns to fill in
+missing parts of a sound.
+
+00:00:47.650 --> 00:00:50.380
+Neither task needs behaviour labels.
+
+00:00:50.720 --> 00:00:54.330
+Here are three calls leading up
+to the one you heard.
+
+00:00:55.250 --> 00:00:58.490
+We then teach a classifier to use the sounds
+
+00:00:58.520 --> 00:01:00.310
+and the gaps between them.
+
+00:01:00.580 --> 00:01:02.160
+In group 16,
+
+00:01:02.220 --> 00:01:05.920
+our earlier sound model scored 45 per cent.
+
+00:01:06.170 --> 00:01:09.890
+With a sequence, we reached 58.
+
+00:01:10.030 --> 00:01:13.580
+With the full model including gaps,
+we reach 61.
+
+00:01:13.830 --> 00:01:18.060
+In group 17, we reach 56 per cent.
+
+00:01:18.530 --> 00:01:22.850
+In group 16, using gaps cut false alarms,
+
+00:01:23.100 --> 00:01:25.540
+but we missed more sleep calls.
+
+00:01:26.210 --> 00:01:29.630
+Would this work in another lab?
+
