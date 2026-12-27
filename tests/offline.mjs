@@ -70,7 +70,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film']){
+for(const movie of ['film','v34-film','v35-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -92,6 +92,55 @@ assert.match(el('v34-matrix').textContent,/138 \/ 256/)
 assert.equal(el('v34-settings').firstChild.getAttribute('aria-pressed'),'true')
 assert.equal(el('v34-settings').lastChild.getAttribute('aria-pressed'),'false')
 assert.match(el('v34-transfer-scores').textContent,/1,092 \/ 4,259/)
+// Audit both test colonies against the aggregate publication, including cross-role controls.
+const v35Results=JSON.parse(fs.readFileSync('data/v35/summary.json'))
+const v35=id=>el('v35-'+id)
+const balanced=(hits,total)=>hits.reduce((a,n,i)=>a+25*n/total[i],0)
+const showBA=(hits,total)=>balanced(hits,total).toFixed(2)+'%'
+const formatCount=n=>n.toLocaleString('en-US')
+assert.equal(v35('film').querySelector('track[default]').srclang,'en')
+assert.equal(v35('16').getAttribute('aria-pressed'),'true')
+assert.equal(v35('base').value,'v33')
+assert.equal(v35('score').textContent,showBA(v35Results['16'].combined,v35Results['16'].total))
+assert.ok(v35('intro').textContent.includes(formatCount(v35Results['16'].combined[3])))
+for(const [idx,group] of ['16','17'].entries()){
+ v35(group).click()
+ const entry=v35Results[group]
+ const {total,combined,fp}=entry
+ assert.equal(v35(group).getAttribute('aria-pressed'),'true')
+ assert.equal(v35(idx?'16':'17').getAttribute('aria-pressed'),'false')
+ assert.ok(v35('cohort').textContent.includes(formatCount(total.reduce((a,b)=>a+b))))
+ for(const key of ['v33','sound','clock','source','shifted','always','hierarchy','timedHierarchy']){
+  v35('base').value=key
+  v35('base').dispatchEvent(new dom.window.Event('change'))
+  const alternatives={
+   always:[0,0,0,total[3]],
+   hierarchy:idx?[203,107,5,3977]:[222,78,3,1092],
+   timedHierarchy:idx?[244,127,20,4428]:[289,76,6,1499]
+  }
+  const ref=alternatives[key]||entry[key]
+  for(const [row,name] of [[combined,'main'],[ref,'ref']]){
+   assert.equal(v35('head').querySelector('.v35-'+name+' strong').textContent,showBA(row,total))
+   for(let j=0;j<4;j++){
+    const label=v35('bars').querySelector('[data-observed="'+j+'"] .v35-'+name+' .v35-tally')
+    assert.equal(label.firstChild.textContent,formatCount(row[j])+' / '+formatCount(total[j]))
+    assert.equal(label.lastChild.textContent,(100*row[j]/total[j]).toFixed(1)+'%')
+   }
+  }
+  if(fp[key]!=null)assert.ok(v35('insight').textContent.includes(formatCount(fp[key])))
+  assert.ok(v35('insight').textContent.includes(formatCount(fp.combined)))
+ }
+ for(const key of ['sound','clock','combined']){
+  const score=v35('controls').querySelectorAll('[data-model="'+key+'"] .v35-tally bdi')[idx]
+  assert.equal(score.textContent,showBA(entry[key],total))
+ }
+}
+for(const [button,key] of [['shift','shifted'],['real','combined']]){
+ v35(button).click()
+ assert.equal(v35(button).getAttribute('aria-pressed'),'true')
+ assert.deepEqual([...v35('shifted').querySelectorAll('strong')].map(e=>e.textContent),
+  ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
+}
 // Check every displayed confusion count, score and interval against the aggregate exports.
 const reports=['call','caller'].map(test=>JSON.parse(fs.readFileSync('data/v34/'+test+'.json')).models)
 const score=(x,d=1)=>(x*100).toFixed(d)+'%'
@@ -220,6 +269,15 @@ assert.match(heb('clObservation').textContent,/מנוחה בקבוצה/)
 assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
+assert.match(heb('v35-watch').textContent,/צפו בסרט/)
+assert.match(heb('v35-title').textContent,/מושבה חדשה/)
+assert.equal(heb('v35-film').querySelector('track[default]').srclang,'he')
+heb('v35-17').click()
+heb('v35-base').value='clock'
+heb('v35-base').dispatchEvent(new iw.window.Event('change'))
+assert.match(heb('v35-cohort').textContent,/7,369/)
+assert.match(heb('v35-head').textContent,/שעה בלבד/)
+for(const id of ['transfer','approach'])assert.doesNotMatch(heb(id).textContent,/[a-z]{8}/i)
 assert.match(heb('v34-watch').textContent,/צפו בסרט/)
 assert.equal(heb('v34-film').querySelector('track[default]').srclang,'he')
 assert.match(heb('v34-title').textContent,/ארבעה מצבים/)
