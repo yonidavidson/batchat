@@ -1,0 +1,51 @@
+name: v34 acoustic features
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [experiment/v34-hierarchical]
+    paths: [.github/workflows/v34-features.yml, tools/v34/coverage.py]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 tools/v34/coverage.py
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        volume: [201,202,203,204,205,206,207,208,209,210]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ac-${{ matrix.volume }}
+          path: raw/files${{ matrix.volume }}
+          retention-days: 2
+          if-no-files-found: error
