@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.000
+[Egyptian fruit bat call, half speed]
+
+00:00:03.270 --> 00:00:07.100
+That was an Egyptian fruit bat
+in a sleeping cluster.
+
+00:00:07.560 --> 00:00:12.100
+Can we tell what was happening,
+just by listening to the call?
+
+00:00:12.570 --> 00:00:15.940
+In 2016, researchers distinguished
+four situations
+
+00:00:15.940 --> 00:00:18.550
+with 61% balanced accuracy.
+
+00:00:18.950 --> 00:00:22.800
+Each situation counts equally,
+however often it happens.
+
+00:00:23.710 --> 00:00:26.350
+Our test uses a different sample.
+
+00:00:26.720 --> 00:00:30.960
+2,130 calls from nine female bats.
+
+00:00:31.420 --> 00:00:35.470
+We compared two models
+on exactly the same calls.
+
+00:00:35.990 --> 00:00:38.590
+Ours tracks the rhythm of the syllables,
+
+00:00:38.620 --> 00:00:41.120
+which frequencies stand out,
+
+00:00:41.240 --> 00:00:43.540
+and how they change through the call.
+
+00:00:44.180 --> 00:00:47.980
+We combine predictions from nine models
+in two ways.
+
+00:00:48.340 --> 00:00:51.250
+One scores all four settings at once.
+
+00:00:51.620 --> 00:00:55.100
+The other estimates the chance
+of a sleeping cluster first,
+
+00:00:55.320 --> 00:00:57.870
+then divides the rest
+among the other three.
+
+00:00:58.180 --> 00:01:00.870
+We average the two sets of scores.
+
+00:01:01.550 --> 00:01:04.700
+For familiar bats,
+balanced accuracy rose
+
+00:01:04.700 --> 00:01:09.410
+from 63.2 to 82.7 percent.
+
+00:01:10.030 --> 00:01:12.290
+For unfamiliar callers, it rose
+
+00:01:12.290 --> 00:01:17.010
+from 46.4 to 63.6 percent.
+
+00:01:17.380 --> 00:01:19.810
+The direct model did just as well.
+
+00:01:20.180 --> 00:01:24.370
+With only nine bats,
+we need to test another colony.
+

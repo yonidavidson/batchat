@@ -1,7 +1,7 @@
 name: Lab
 on:
   push:
-    branches: [main, context-study]
+    branches: [main, context-study, experiment/v34-hierarchical]
     paths-ignore: ['tools/pair-source.py', '.github/workflows/pairs.yml', 'film/**', '.github/workflows/film.yml']
   workflow_dispatch:
     inputs:
@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 tools/colonies/test_split.py
           python3 tools/colonies/verify.py data/colonies
+          python3 tools/v34/verify.py data/v34
       - run: cargo test --release
       - run: cargo build --release --lib --target wasm32-unknown-unknown
       - run: cp target/wasm32-unknown-unknown/release/batchat.wasm dist/batchat.wasm
