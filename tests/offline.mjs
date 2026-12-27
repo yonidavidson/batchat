@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -157,6 +157,35 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
  assert.equal(v35(button).getAttribute('aria-pressed'),'true')
  assert.deepEqual([...v35('shifted').querySelectorAll('strong')].map(e=>e.textContent),
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
+}
+// Replay both directions against the published matrices.
+const v37=k=>el('v37-'+k)
+const report37=JSON.parse(fs.readFileSync('data/v37/results.json'))
+assert.equal(v37('score').textContent,'70.71%')
+const secondary37=JSON.parse(fs.readFileSync('data/v37/secondary.json'))
+for(const arm of ['A','B','C','D']){
+ const expected=[secondary37.cohorts['16'][arm].ba,secondary37.cohorts['17'][arm].ba,secondary37.mean_ba[arm]]
+ const row=v37('table').querySelector('[data-test="'+arm+'"]')
+ assert.deepEqual([...row.querySelectorAll('td')].map(t=>t.textContent),expected.map(v=>(100*v).toFixed(2)+'%'))
+}
+for(const size of [1,2])assert.ok(v37('evidence').textContent.includes(secondary37['weeks'+size].DB.holm_4.toFixed(4)))
+assert.equal(v37('film').querySelector('track[default]').srclang,'en')
+for(const g of [16,17]){
+ v37(g).click()
+ for(const [id,ref] of Object.entries({offline:'offline', frozen:'past', past:'past_alt', mlp:'neural', full:'v36', v33:'v33', clock:'clock'})){
+  const entry=report37[g][ref]
+  const key=v37('models').querySelector('[data-arm="'+id+'"]')
+  assert.equal(key.querySelector('bdi').textContent,(100*entry.ba).toFixed(2)+'%')
+  key.click()
+  assert.equal(key.getAttribute('aria-pressed'),'true')
+  assert.equal(v37('models').querySelectorAll('[aria-pressed=true]').length,1)
+  assert.equal(v37('alarms').querySelector('strong').textContent,String(entry.sleep_fp))
+  const cells=v37('classes').querySelectorAll('tbody tr')
+  for(const [i,r] of entry.matrix.entries()){
+   const count=String(r[i].toLocaleString('en-US'))+' / '+r.reduce((a,b)=>a+b,0).toLocaleString('en-US')
+   assert.equal(cells[i].querySelector('td bdi').textContent,count)
+  }
+ }
 }
 // Score all v36 comparisons directly from observed/predicted context counts.
 const v36Report=JSON.parse(fs.readFileSync('data/v36/results.json'))
@@ -334,6 +363,15 @@ assert.match(heb('clObservation').textContent,/מנוחה בקבוצה/)
 assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
+assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v37-title').textContent,/המושבה/)
+assert.match(heb('v37-intro').textContent,/3,101/)
+heb('v37-17').click()
+assert.match(heb('v37-classes').textContent,/4,982/)
+assert.match(heb('v37-archive').textContent,/בשני הכיוונים/)
+assert.match(heb('v37-evidence').textContent,/0.0075/)
+assert.match(heb('v37-table').textContent,/46.37%/)
+assert.match(heb('v37-week').textContent,/57.94%/)
 assert.match(heb('v36-watch').textContent,/צפו בסרט/)
 assert.match(heb('v36-title').textContent,/בלי שעון/)
 assert.match(heb('v36-selection').textContent,/61\.86%/)

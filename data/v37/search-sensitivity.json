@@ -1,0 +1,128 @@
+{
+  "settings": 3542,
+  "blocks": {
+    "caller": {
+      "n": 10,
+      "models": {
+        "past": {
+          "delta_pp": 5.734137134247313,
+          "wins": 8,
+          "unadjusted": 0.05078125,
+          "maxT": 1.0
+        },
+        "offline": {
+          "delta_pp": 7.956676445658662,
+          "wins": 9,
+          "unadjusted": 0.005859375,
+          "maxT": 0.99609375
+        },
+        "clock": {
+          "delta_pp": 4.1990063456817035,
+          "wins": 7,
+          "unadjusted": 0.03515625,
+          "maxT": 1.0
+        },
+        "past_alt": {
+          "delta_pp": 6.0346536576611385,
+          "wins": 8,
+          "unadjusted": 0.07421875,
+          "maxT": 1.0
+        },
+        "neural": {
+          "delta_pp": 2.4669720540935423,
+          "wins": 8,
+          "unadjusted": 0.244140625,
+          "maxT": 1.0
+        },
+        "conservative": {
+          "delta_pp": 5.75975680058481,
+          "wins": 8,
+          "unadjusted": 0.08203125,
+          "maxT": 1.0
+        }
+      }
+    },
+    "fortnight": {
+      "n": 11,
+      "models": {
+        "past": {
+          "delta_pp": 5.734137134247322,
+          "wins": 9,
+          "unadjusted": 0.037109375,
+          "maxT": 1.0
+        },
+        "offline": {
+          "delta_pp": 7.956676445658657,
+          "wins": 9,
+          "unadjusted": 0.005859375,
+          "maxT": 1.0
+        },
+        "clock": {
+          "delta_pp": 4.199006345681706,
+          "wins": 8,
+          "unadjusted": 0.1123046875,
+          "maxT": 1.0
+        },
+        "past_alt": {
+          "delta_pp": 6.034653657661144,
+          "wins": 9,
+          "unadjusted": 0.0078125,
+          "maxT": 0.9267578125
+        },
+        "neural": {
+          "delta_pp": 2.466972054093543,
+          "wins": 9,
+          "unadjusted": 0.099609375,
+          "maxT": 1.0
+        },
+        "conservative": {
+          "delta_pp": 5.759756800584818,
+          "wins": 9,
+          "unadjusted": 0.01171875,
+          "maxT": 0.9931640625
+        }
+      }
+    },
+    "week": {
+      "n": 21,
+      "models": {
+        "past": {
+          "delta_pp": 5.734137134247324,
+          "wins": 15,
+          "unadjusted": 0.012646675109863281,
+          "maxT": 0.998682975769043
+        },
+        "offline": {
+          "delta_pp": 7.956676445658658,
+          "wins": 16,
+          "unadjusted": 0.000629425048828125,
+          "maxT": 0.9942722320556641
+        },
+        "clock": {
+          "delta_pp": 4.199006345681707,
+          "wins": 15,
+          "unadjusted": 0.038046836853027344,
+          "maxT": 1.0
+        },
+        "past_alt": {
+          "delta_pp": 6.034653657661145,
+          "wins": 16,
+          "unadjusted": 0.001068115234375,
+          "maxT": 0.7645168304443359
+        },
+        "neural": {
+          "delta_pp": 2.4669720540935427,
+          "wins": 16,
+          "unadjusted": 0.06986427307128906,
+          "maxT": 1.0
+        },
+        "conservative": {
+          "delta_pp": 5.759756800584818,
+          "wins": 17,
+          "unadjusted": 0.0013828277587890625,
+          "maxT": 0.948704719543457
+        }
+      }
+    }
+  }
+}

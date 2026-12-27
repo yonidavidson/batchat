@@ -1,4 +1,19 @@
-# BatChat v36 · Listening without a clock
+# BatChat v37 · The rhythm of a colony
+
+[Explore in English](https://yonidavidson.github.io/batchat/?v=37) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=37) · [Watch the film](https://yonidavidson.github.io/batchat/transfer-v37.mp4) · [English captions](dist/transfer-v37.en.vtt) · [כתוביות בעברית](dist/transfer-v37.he.vtt) · [Evidence, limitations and code](data/v37/README.md)
+
+[![BatChat v37 film](dist/assets/transfer-v37.jpg)](https://yonidavidson.github.io/batchat/?v=37#rhythm)
+
+**How much does a burst of calls tell us about the next one?** We measured how often a group called and how long it had been quiet. We combined those clues with acoustic patterns learned from unlabeled recordings. On a separate set of **14,186 calls** with unclear speaker roles, a model with activity history improved mean balanced accuracy from 42.07% to 46.37% against a matched sequence baseline. The difference was significant in a paired comparison by week after four tests (Holm p = 0.0075). It came with 311 more false sleep-cluster predictions. These recordings came from the same two groups. Generalization to a new colony remains open.
+
+The highest scores without the hour came from **offline analysis** of the original 12,096 calls. It uses calls on both sides of each recording. In group 16, it found 3,101 of 4,259 sleep-cluster interactions, up from 2,815 in v36 and 427 in v33. False alerts fell from 78 in v36 to 65. The search covered 3,542 settings. The archive result is exploratory and its improvement over v36 did not reach significance after accounting for the search. The separate statistical test above used different acoustic inputs and earlier calls only.
+
+| Balanced accuracy | v36 without hour | v37 fixed history | v37 offline without hour | v37 with hour |
+|---|---:|---:|---:|---:|
+| Train 17 → test 16 | 61.17% | 68.24% | **70.71%** | 73.06% |
+| Train 16 → test 17 | 56.21% | 60.61% | **62.59%** | 63.72% |
+
+## BatChat v36 · Listening without a clock
 
 **[Explore the experiment](https://yonidavidson.github.io/batchat/?v=36)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=36) · [Watch the 90-second film](https://yonidavidson.github.io/batchat/sequence-v36.mp4) · [English captions](dist/sequence-v36.en.vtt) · [כתוביות בעברית](dist/sequence-v36.he.vtt) · [Methods, tests and results](data/v36/README.md)
 
