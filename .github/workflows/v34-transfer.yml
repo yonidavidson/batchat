@@ -1,0 +1,52 @@
+name: BatChat v34 colony transfer
+on:
+  workflow_dispatch:
+    inputs:
+      feature_run:
+        description: Successful sleep-transfer run containing the 27 band artifacts
+        type: string
+        required: true
+        default: '52157669558'
+  push:
+    branches: [experiment/v34-transfer]
+    paths:
+      - .github/workflows/v34-transfer.yml
+      - tools/colonies/v34_transfer.py
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        design: ['17','16','17-1-2','16-1-2','16-9-10','17-10','17-9']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.feature_run || '52157669558' }}
+          pattern: bands-*
+          path: raw
+      - run: |
+          for d in raw/bands-*; do mv "$d" "raw/files${d##*-}"; done
+          pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
+          pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -u tools/colonies/v34_transfer.py ${{ matrix.design }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v34-fit-${{ matrix.design }}
+          path: transfer-results/
+          if-no-files-found: error
+          retention-days: 30
