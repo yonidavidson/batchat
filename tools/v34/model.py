@@ -33,7 +33,7 @@ def deleted(q, alpha, targets, i):
 
 def combine(train, y, test):
     def head(x, target, xs):
-        return LogisticRegression(C=.4, class_weight='balanced', max_iter=400,
+        return LogisticRegression(C=.4, class_weight='balanced', solver='newton-cholesky', max_iter=50,
                                   tol=1e-6).fit(x*3, target).predict_proba(xs*3)
     # Fixed comparison chosen before observing scores. Balanced binary
     # sleep odds have an implicit 1:1 prior. Convert to 1:3 for 4-way BA.

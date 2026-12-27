@@ -5,7 +5,7 @@ import numpy as np
 from model import one_out, group_out, ARMS
 from sound import extract, load, kernels, ROOT, LABELS
 
-OUT=Path('evaluation34')
+OUT=Path(os.getenv('BAT_OUT', 'evaluation34'))
 OUT.mkdir(exist_ok=True)
 
 
@@ -74,14 +74,21 @@ def main(mode):
         scores=np.zeros((len(rows),4))
         gate=np.zeros(len(rows))
         folds=[]
-        for held in np.unique(caller):
+        from joblib import Parallel, delayed
+        def fold(held):
             train=np.flatnonzero((caller!=held)&(listener!=held))
             test=np.flatnonzero(caller==held)
             assert held not in caller[train] and held not in listener[train]
             arr,mix=extract(rows,bg,read,int(held))
-            pred[test], scores[test],gate[test]=group_out(kernels(arr),y,train,test)
-            folds.append(dict(held=int(held),train=len(train),test=len(test),background=mix.count))
-            print('FOLD',folds[-1],flush=True)
+            out=group_out(kernels(arr),y,train,test)
+            info=dict(held=int(held),train=len(train),test=len(test),background=mix.count)
+            print('FOLD',info,flush=True)
+            return test, out, info
+        runs = Parallel(n_jobs=int(os.getenv('BAT_WORKERS','2')))(
+            delayed(fold)(held) for held in np.unique(caller))
+        for test, out, info in runs:
+            pred[test], scores[test],gate[test]=out
+            folds.append(info)
         assert (pred>=0).all()
         save(rows,mode,pred,scores,gate,folds)
     else:
