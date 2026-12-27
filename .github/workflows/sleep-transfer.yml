@@ -1,0 +1,51 @@
+name: Sleep transfer experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/sleep-transfer-v33]
+    paths:
+      - .github/workflows/sleep-transfer.yml
+      - tools/colonies/sleep*.py
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  features:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        # Exactly the volumes represented in the two v33 juvenile manifests.
+        volume: [210,211,212,213,214,215,216,217,218,219,220,221]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - name: Rebuild missing features from verified CC0 archives
+        if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+      - name: Stage only the acoustic bands and file inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: bands-${{ matrix.volume }}
+          path: |
+            raw/files${{ matrix.volume }}/bands.f32
+            raw/files${{ matrix.volume }}/rows.json
+          if-no-files-found: error
+          retention-days: 2
