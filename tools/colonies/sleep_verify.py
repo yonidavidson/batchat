@@ -57,10 +57,12 @@ def check_calibration(root, source, info):
         if ba >= floor:
             valid.append((recalls[-1], ba, -d))
     assert -max(valid)[-1] == info['tuning']['delta']
+    constrained = [-t[2] for t in valid if t[0] >= grid[0]['sleep_recall'] + .15]
+    assert info['tuning']['conservative'] == min(constrained, default=0.)
 
 
 def recount(rows, stats):
-    for arm in 'ABCD':
+    for arm in 'ABCDEF':
         s = stats[arm]
         mat = [[0]*4 for _ in range(4)]
         for r in rows:
@@ -109,6 +111,8 @@ def verify(root, source, extra):
             assert r['A'] == winner(r, 'A_')
             assert r['B'] == winner(r, 'B_')
             assert r['C'] == winner(r, 'A_', delta)
+            assert r['E'] == winner(r, 'A_', info['tuning']['conservative'])
+            assert r['F'] == winner(r, 'F_')
             assert math.isfinite(float(r['D_sleep_logit']))
             assert r['D'] == ('12' if float(r['D_sleep_logit']) > 0
                               else winner(r, 'A_', choices=CONTEXTS[:3]))

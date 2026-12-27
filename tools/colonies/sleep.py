@@ -21,7 +21,7 @@ SLEEP = CONTEXTS.index(12)
 OFFSETS = tuple(k / 10 for k in range(31))
 BA_LIMIT = 0.02
 GOAL = 0.15
-ARMS = ('A', 'B', 'C', 'D')
+ARMS = ('A', 'B', 'C', 'D', 'E', 'F')
 DATA = Path('data/colonies')
 
 
@@ -108,7 +108,19 @@ def soft_weights(y):
     return dict(enumerate(w))
 
 
-def fit_heads(latent, combined, y):
+def center_channels(latent, channels, n):
+    # Estimate channel shifts on the source only. The mean for a new channel
+    # falls back to the pooled source mean, yielding no shift for that channel.
+    x = latent.copy()
+    center = latent[:n].mean(0)
+    channels = np.asarray(channels)
+    for c in np.unique(channels[:n]):
+        correction = latent[:n][channels[:n] == c].mean(0) - center
+        x[channels == c] -= correction
+    return x
+
+
+def fit_heads(latent, combined, y, channels=None):
     """The first len(y) rows are the sole fit set. Other rows have no labels here."""
     def logits(x, target, c, weights):
         scaler = StandardScaler().fit(x[:len(y)])
@@ -120,16 +132,31 @@ def fit_heads(latent, combined, y):
     b = logits(latent, y, 1., soft_weights(y))
     d = logits(combined, y == SLEEP, .001, 'balanced')
     assert np.isfinite(a).all() and np.isfinite(b).all() and np.isfinite(d).all()
-    return a, b, d
+    if channels is None:
+        return a, b, d
+    f = logits(center_channels(latent, channels, len(y)), y, 1., 'balanced')
+    assert np.isfinite(f).all()
+    return a, b, d, f
 
 
-def encode(train, test, y):
+def encode(train, test, y, channels=None):
     # Same neural.embed as v33. The supervised and unsupervised fit use the same source.
     from neural import embed
     assert len(y) == len(train)
     inputs = [x[gate] for x, gate in train + test]
-    _, latent, combined, windows = embed(inputs, train, 6)
-    return fit_heads(latent, combined, y), windows
+    raw, latent, combined, windows = embed(inputs, train, 6)
+    if channels is None:
+        return fit_heads(latent, combined, y), windows
+    scores = fit_heads(latent, combined, y, channels)
+    # Direct comparison to the untouched v33 probe on these exact features.
+    from neural import probe
+    tr = np.arange(len(y))
+    te = np.arange(len(y), len(inputs))
+    a_check = probe(latent, y, tr, te, 1.)
+    assert np.array_equal(a_check, scores[0].argmax(1))
+    return scores, windows, {'encoder': a_check, 'bands': probe(raw, y, tr, te, .1),
+                             'combined': probe(combined, y, tr, te, .001)}
+
 
 
 def offset_predictions(a, delta):
@@ -138,10 +165,11 @@ def offset_predictions(a, delta):
     return scores.argmax(1)
 
 
-def decisions(scores, delta):
-    a, b, d = scores
+def decisions(scores, delta, conservative):
+    a, b, d, f = scores
     return {'A': a.argmax(1), 'B': b.argmax(1), 'C': offset_predictions(a, delta),
-            'D': np.where(d > 0, SLEEP, a[:, :SLEEP].argmax(1))}
+            'D': np.where(d > 0, SLEEP, a[:, :SLEEP].argmax(1)),
+            'E': offset_predictions(a, conservative), 'F': f.argmax(1)}
 
 
 def metrics(y, p):
@@ -170,6 +198,16 @@ def choose_offset(y, a):
     return best['delta'], trials
 
 
+def minimal_offset(grid):
+    # Exploratory control after seeing the primary C trade-off. Choose before
+    # scoring any extra groups, using only the original source validation grid.
+    for t in grid:
+        if (t['ba'] >= grid[0]['ba'] - BA_LIMIT and
+                t['sleep_recall'] >= grid[0]['sleep_recall'] + GOAL):
+            return t['delta']
+    return 0.
+
+
 def calibrate(rows, images, y, encode_fn=encode):
     """No target features, predictions or labels enter model selection."""
     result = np.full((len(y), 4), np.nan)
@@ -182,7 +220,7 @@ def calibrate(rows, images, y, encode_fn=encode):
                            train_counts=np.bincount(y[tr], minlength=4).tolist()))
     assert np.isfinite(result).all()
     delta, grid = choose_offset(y, result)
-    return delta, result, dict(folds=splits, grid=grid, delta=delta)
+    return delta, result, dict(folds=splits, grid=grid, delta=delta, conservative=minimal_offset(grid))
 
 
 def labels(rows):
@@ -205,15 +243,15 @@ def summarize(y, pred):
 
 
 def write_predictions(out, rows, scores, pred):
-    a, b, d = scores
+    a, b, d, channel = scores
     with out.open('w', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['file', 'volume', 'date', 'channel', 'caller', 'listener', 'context',
-                    *ARMS, *[f'{arm}_logit_{c}' for arm in ('A', 'B') for c in CONTEXTS],
+                    *ARMS, *[f'{arm}_logit_{c}' for arm in ('A', 'B', 'F') for c in CONTEXTS],
                     'D_sleep_logit'])
         for i, r in enumerate(rows):
             w.writerow([r['file'], r['vol'], r['day'], r['channel'], r['caller'], r['other'],
-                        r['code'], *[CODES[pred[k][i]] for k in ARMS], *a[i], *b[i], d[i]])
+                        r['code'], *[CODES[pred[k][i]] for k in ARMS], *a[i], *b[i], *channel[i], d[i]])
 
 
 def experiment(root, out, source, extra):
@@ -233,7 +271,8 @@ def experiment(root, out, source, extra):
     test = [r for g in test_groups for r in groups[g]]
     assert participants(train).isdisjoint(participants(test))
     assert {r['digest'] for r in train}.isdisjoint({r['digest'] for r in test})
-    scores, n = encode(train_x, read_images(root, test), y)
+    channels = [r['channel'] for r in train + test]
+    scores, n, replay = encode(train_x, read_images(root, test), y, channels)
     result = dict(source=source, train_n=len(train), windows=n, tuning=tuning,
                   duplicates=duplicates, tests={})
     offset = 0
@@ -241,13 +280,16 @@ def experiment(root, out, source, extra):
         rows = groups[g]
         scores_g = tuple(s[offset:offset+len(rows)] for s in scores)
         offset += len(rows)
-        pred = decisions(scores_g, delta)
+        pred = decisions(scores_g, delta, tuning['conservative'])
         name = f'{source}_to_{g}'
         if g == other:
             with (DATA / (name + '.csv')).open() as f:
-                archived = np.array([int(r['encoder']) for r in csv.DictReader(f)])
-            result['baseline_disagreements'] = int(np.sum(CODES[pred['A']] != archived))
-            print('V33 CHECK', name, result['baseline_disagreements'], 'different predictions')
+                archived = list(csv.DictReader(f))
+            result['archive_diff'] = {
+                k: int(np.sum(CODES[values[:len(rows)]] != [int(r[k]) for r in archived]))
+                for k, values in replay.items()}
+            result['baseline_disagreements'] = result['archive_diff']['encoder']
+            print('V33 CHECK', name, result['archive_diff'], 'different predictions')
         write_predictions(out / (name + '.csv'), rows, scores_g, pred)
         truth = labels(rows)
         stats = summarize(truth, pred)

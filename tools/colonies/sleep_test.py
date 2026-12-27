@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from sleep import (ARMS, BA_LIMIT, CODES, DATA, ROSTER, SLEEP, calibrate,
-                   choose_offset, decisions, fit_heads, labels, metrics,
+                   center_channels, choose_offset, decisions, fit_heads, labels, metrics, minimal_offset,
                    soft_weights, summarize, targets)
 
 
@@ -60,11 +60,21 @@ class TestExperiment(unittest.TestCase):
         delta, grid = choose_offset(y, logits)
         self.assertEqual(delta, .3)
         self.assertLess(grid[5]['ba'], grid[0]['ba'] - BA_LIMIT)
-        trial = decisions((logits, logits, np.zeros(len(y))), delta)
+        trial = decisions((logits, logits, np.zeros(len(y)), logits), delta, 0.)
         self.assertEqual(tuple(trial), ARMS)
         self.assertEqual(trial['C'][-1], SLEEP)
         self.assertEqual(trial['A'][-1], 0)
         self.assertTrue((trial['D'] != SLEEP).all())
+
+    def test_exploratory_controls(self):
+        grid = [dict(delta=0., ba=.4, sleep_recall=.2), dict(delta=.1, ba=.37, sleep_recall=.5),
+                dict(delta=.2, ba=.4, sleep_recall=.4), dict(delta=.3, ba=.43, sleep_recall=.5)]
+        self.assertEqual(minimal_offset(grid), .2)
+        self.assertEqual(minimal_offset(grid[:2]), 0.)
+        x = np.array([[0.], [2.], [4.], [6.], [51.], [1000.]])
+        corrected = center_channels(x, ['a', 'a', 'b', 'b', 'a', 'c'], 4)
+        np.testing.assert_allclose(corrected.ravel(), [2., 4., 2., 4., 53., 1000.])
+        np.testing.assert_allclose(x.ravel(), [0., 2., 4., 6., 51., 1000.])
 
     def test_missing_class_and_tied_logits(self):
         y = np.array([0, 1, 3])
@@ -74,7 +84,7 @@ class TestExperiment(unittest.TestCase):
         self.assertIsNone(m['recall'][2])
         self.assertAlmostEqual(m['observed_macro'], 1/3)
         a = np.zeros((3, 4))
-        pred = decisions((a, a, np.array([-1, 0, 1])), 0.)
+        pred = decisions((a, a, np.array([-1, 0, 1]), a), 0., 0.)
         np.testing.assert_array_equal(pred['A'], [0, 0, 0])
         np.testing.assert_array_equal(pred['D'], [0, 0, 3])
         self.assertIsNone(summarize(y, pred)['C']['meets_goal'])
