@@ -1,0 +1,44 @@
+name: v37 MFCC features
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/v37-transfer]
+    paths: [.github/workflows/v37-features.yml, tools/v37/extract.py]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        volume: [210,211,212,213,214,215,216,217,218,219,220,221]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install scipy==1.15.3
+          python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+      - run: python -u tools/v37/extract.py --volume ${{ matrix.volume }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cohort-${{ matrix.volume }}
+          path: audit37/cohort-${{ matrix.volume }}.npz
+          retention-days: 2
+          if-no-files-found: error
