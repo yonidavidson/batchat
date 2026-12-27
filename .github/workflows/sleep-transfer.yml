@@ -49,3 +49,42 @@ jobs:
             raw/files${{ matrix.volume }}/rows.json
           if-no-files-found: error
           retention-days: 2
+
+  compare:
+    needs: features
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the v33 CPU stack
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
+          pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify the source protocol, scoring and archived predictions
+        run: |
+          python tools/colonies/test_split.py
+          python tools/colonies/verify.py data/colonies
+          python tools/colonies/sleep_test.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bands-*
+          path: raw/
+      - name: Calibrate only on the source and evaluate the frozen decisions
+        run: |
+          for folder in raw/bands-*; do
+            mv "$folder" "raw/files${folder##*-}"
+          done
+          python -u tools/colonies/sleep.py 17
+          python -u tools/colonies/sleep.py 16
+          python tools/colonies/sleep_verify.py sleep-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sleep-transfer-results
+          path: sleep-results/
+          if-no-files-found: error
+          retention-days: 30
