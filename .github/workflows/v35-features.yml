@@ -1,0 +1,45 @@
+name: v35 transfer acoustics
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [experiment/v35-colony]
+    paths: [.github/workflows/v35-features.yml, tools/v35/spectral.py]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        volume: [210,211,212,213,214,215,216,217,218,219,220,221]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+      - run: python3 tools/v35/spectral.py ${{ matrix.volume }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-${{ matrix.volume }}
+          path: spectral/*.bin
+          retention-days: 2
+          if-no-files-found: error
