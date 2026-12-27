@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.100
+[Egyptian fruit bat call, half speed]
+
+00:00:03.230 --> 00:00:07.120
+That was an Egyptian fruit bat
+in a sleeping cluster.
+
+00:00:07.460 --> 00:00:10.220
+Could a model recognise that setting
+
+00:00:10.220 --> 00:00:12.670
+in a colony it had never heard?
+
+00:00:12.950 --> 00:00:16.060
+In group 16, our original model
+
+00:00:16.060 --> 00:00:18.760
+caught only one in ten of those calls.
+
+00:00:19.080 --> 00:00:21.630
+We trained on three colonies
+
+00:00:21.630 --> 00:00:23.890
+and checked for sleep first.
+
+00:00:24.040 --> 00:00:26.660
+Now we caught one in four.
+
+00:00:27.130 --> 00:00:31.340
+But nine out of ten calls in this group
+came from sleeping clusters.
+
+00:00:31.540 --> 00:00:36.090
+Always guessing sleep
+would miss every other situation.
+
+00:00:36.370 --> 00:00:39.840
+So we gave each of the four settings
+equal weight,
+
+00:00:39.840 --> 00:00:42.040
+and tested both colonies in turn.
+
+00:00:42.380 --> 00:00:44.780
+Take a feature like call duration.
+
+00:00:44.780 --> 00:00:47.310
+Where does it rank within its colony?
+
+00:00:47.420 --> 00:00:51.180
+For that, we need a batch
+of unlabelled recordings.
+
+00:00:51.540 --> 00:00:54.100
+Now look at the clock.
+
+00:00:54.240 --> 00:00:59.130
+In group 17, feeding calls
+were concentrated at night.
+
+00:00:59.410 --> 00:01:01.980
+We weight the sound predictions
+
+00:01:01.980 --> 00:01:05.590
+by how likely each setting is
+at that hour.
+
+00:01:06.050 --> 00:01:10.650
+Balanced accuracy reached
+60.7% in group 16,
+
+00:01:10.730 --> 00:01:13.930
+and 55.2 in group 17.
+
+00:01:14.070 --> 00:01:18.060
+We now caught two thirds of the sleep
+calls in group 16.
+
+00:01:18.130 --> 00:01:21.620
+False alarms rose from 21 to 49.
+
+00:01:21.900 --> 00:01:24.760
+When we moved the clock forward
+six hours,
+
+00:01:24.760 --> 00:01:27.040
+both scores fell sharply.
+
+00:01:27.050 --> 00:01:29.760
+Would this work on a different routine?
+

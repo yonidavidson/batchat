@@ -2,38 +2,109 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · One call, four contexts</title>
-<meta property="og:title" content="BatChat · One call, four contexts">
-<meta property="og:description" content="Can a bat call reveal its setting? Explore four-way predictions for 2,130 Egyptian fruit bat calls. Compare familiar and unfamiliar callers and watch the study film.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/context-v34.jpg">
+<title>BatChat · Calls across colonies</title>
+<meta property="og:title" content="BatChat · Calls across colonies">
+<meta property="og:description" content="How well does a model trained in other colonies recognize a bat call? Compare group 16 and group 17, explore four settings and watch the experiment.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/context-v35.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Can a bat call reveal its setting? Explore four-way predictions for 2,130 Egyptian fruit bat calls. Compare familiar and unfamiliar callers and watch the study film.">
+<meta name="description" content="How well does a model trained in other colonies recognize a bat call? Compare group 16 and group 17, explore four settings and watch the experiment.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
+<link rel="stylesheet" href="v35.css?v=3500000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#results">Results</a><a href="#method">Method</a><a href="#group16">Group 16</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#transfer">Results</a><a href="#approach">Method</a><a href="#v34">Earlier study</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v34-title">
+ <section id="home" aria-labelledby="v35-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v34</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v34-title">One call. <em>Four contexts.</em></h1>
-   <p>We analyzed 2,130 bat calls. Using sound alone, BatChat distinguished feeding, mating protests, perch displays and interactions in a sleeping group.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v35</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v35-title">New colony. <em>Four contexts.</em></h1>
+   <p id="v35-intro">In group 16, BatChat recognized 2,867 of 4,259 sleep calls, up from 427. The new model uses both the sound and the time of day.</p>
    <div class="v34-outcome">
-    <strong id="v34-score" dir="ltr">82.7%</strong>
-    <div><b>Balanced accuracy on new calls</b><span id="v34-gain">+19.4 points vs. a 63.2% baseline</span></div>
+    <strong id="v35-score" dir="ltr">60.74%</strong>
+    <div><b>Balanced accuracy in group 16</b><span id="v35-gain">+22.7 points vs. 38.06% in v33</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v34-watch" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:25</small></button>
-    <a class="textButton" href="#results">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v35-watch" aria-describedby="v35-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:30</small></button>
+    <a class="textButton" href="#transfer">Explore results <span aria-hidden="true">↓</span></a>
    </div>
   </div>
   <div class="v34-species" dir="ltr"><i>Rousettus aegyptiacus</i></div>
+ </section>
+ <div class="wrap study v35-study">
+  <section id="transfer" aria-labelledby="v35-compare">
+   <div class="v34-row">
+    <div>
+     <div class="kicker">01 &nbsp; / &nbsp; <span>ACROSS COLONIES</span></div>
+     <h2 id="v35-compare">Change the <em>test colony.</em></h2>
+    </div>
+    <div class="v34-toggle" role="group" aria-label="Test colony">
+     <button id="v35-16" aria-pressed="true">Group 16</button>
+     <button id="v35-17" aria-pressed="false">Group 17</button>
+    </div>
+   </div>
+   <div class="v35-select">
+    <p id="v35-cohort"></p>
+    <div>
+     <label for="v35-base">Compare BatChat v35 with</label>
+     <select id="v35-base"></select>
+    </div>
+   </div>
+   <div class="v35-chart">
+    <div id="v35-head" aria-live="polite"></div>
+    <div id="v35-bars"></div>
+    <p class="v34-fine" id="v35-insight"></p>
+   </div>
+   <div class="v34-grid">
+    <div>
+     <h3>Why count each setting equally?</h3>
+     <p id="v35-balance"></p>
+    </div>
+    <div>
+     <h3>Why every perch call matters</h3>
+     <p id="v35-perch"></p>
+    </div>
+   </div>
+  </section>
+  <section id="approach" aria-labelledby="v35-method">
+   <div class="kicker">02 &nbsp; / &nbsp; <span>THE METHOD</span></div>
+   <h2 id="v35-method">What helped <em>the model transfer?</em></h2>
+   <div id="v35-steps"></div>
+   <div id="v35-controls"></div>
+   <div class="v35-check">
+    <div class="v34-row">
+     <h3>What if the clock is wrong?</h3>
+     <div class="v34-toggle" role="group" aria-label="Test recording times">
+      <button id="v35-real" aria-pressed="true">Recorded time</button>
+      <button id="v35-shift" aria-pressed="false">Shift by 6 hours</button>
+     </div>
+    </div>
+    <div id="v35-shifted" aria-live="polite"></div>
+   </div>
+   <p id="v35-caution" class="v34-fine"></p>
+   <details id="v35-extra"><summary>What happened with less data and adult bats?</summary><p id="v35-week"></p><p id="v35-adult"></p></details>
+   <div class="v34-links"><a href="https://github.com/yonidavidson/batchat/tree/main/data/v35">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#group16">Previous colony tests ↓</a></div>
+  </section>
+ </div>
+ <section id="v34" aria-labelledby="v34-title">
+  <div class="wrap">
+   <div>
+    <div class="kicker"><span dir="ltr">BATCHAT v34</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+    <h2 id="v34-title">One call. <em>Four contexts.</em></h2>
+    <p>We analyzed 2,130 bat calls. Using sound alone, BatChat distinguished feeding, mating protests, perch displays and interactions in a sleeping group.</p>
+    <div class="v34-outcome">
+     <strong id="v34-score" dir="ltr">82.7%</strong>
+     <div><b>Balanced accuracy on new calls</b><span id="v34-gain">+19.4 points vs. a 63.2% baseline</span></div>
+    </div>
+    <a class="textButton" href="#results">Explore results <span aria-hidden="true">↓</span></a>
+   </div>
+   <button id="v34-watch" aria-describedby="v34-title" aria-haspopup="dialog"><img loading="lazy" src="assets/context-v34.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">1:25</small></span></button>
+  </div>
  </section>
  <div class="wrap study">
   <section id="results" aria-labelledby="v34-results">
@@ -402,6 +473,15 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v35-cinema" aria-labelledby="v35-film-title">
+ <div class="row"><span id="v35-film-title">When the colony changes</span><button id="v35-close" autofocus>Close</button></div>
+ <video id="v35-film" playsinline controls preload="none" poster="assets/context-v35.jpg">
+  <track src="context-v35.en.vtt?v=3500000001" kind="captions" label="English" srclang="en">
+  <track src="context-v35.he.vtt?v=3500000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="context-v35.mp4" download>Download film</a></div>
+ <p id="v35-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v34-cinema" aria-labelledby="v34-film-title">
  <div class="row"><span id="v34-film-title">One call. Four contexts.</span><button id="v34-close" autofocus>Close</button></div>
  <video id="v34-film" playsinline controls preload="none" poster="assets/context-v34.jpg">
@@ -414,7 +494,7 @@
 <dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=3400000001" defer></script>
+<script src="language.js?v=3500000001" defer></script>
 <script src="acoustics.js?v=39f5bc6edf" defer></script>
 <script src="lab.js?v=914984c713" defer></script>
 <script src="research.js?v=2fcc6dadae" defer></script>
@@ -425,4 +505,5 @@
 <script src="call-audio.js?v=d28d0a6ec8" defer></script>
 <script src="classify.js?v=3300000001" defer></script>
 <script src="v34.js?v=3400000001" defer></script>
+<script src="v35.js?v=3500000001" defer></script>
 </body></html>
