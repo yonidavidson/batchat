@@ -539,6 +539,8 @@ const I18N=(()=>{
  }
  function localize(node){
   if(node.nodeType===3){
+   // The offline HTML parser can add raw script text after installing this observer.
+   if(node.parentElement?.closest('script,style,svg,code'))return
    const str=node.data,converted=t(str)
    if(str!==converted)node.data=str.replace(str.trim(),()=>converted)
    return

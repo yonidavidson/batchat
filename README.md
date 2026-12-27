@@ -1,12 +1,32 @@
-# BatChat 3.1 · The listening forest
+# BatChat v34 · One call, four contexts
 
-**[Open the listening lab](https://yonidavidson.github.io/batchat/)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he) · [Watch the 3:11 film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [כתוביות בעברית](https://yonidavidson.github.io/batchat/film-he.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
+**[Explore the results](https://yonidavidson.github.io/batchat/?v=34)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=34) · [Watch the 1:25 film](https://yonidavidson.github.io/batchat/context-v34.mp4) · [English captions](dist/context-v34.en.vtt) · [כתוביות בעברית](dist/context-v34.he.vtt) · [Methods and results](data/v34/README.md)
+
+[![BatChat four-context study film](dist/assets/context-v34.jpg)](https://yonidavidson.github.io/batchat/?v=34)
+
+**Can a bat call reveal the situation in which it was made?** We tested 2,130 Egyptian fruit bat calls from nine adult females. Our combined classifier identified 343 more calls correctly than our reconstruction of the method in [Prat, Taub and Yovel (2016)](https://doi.org/10.1038/srep39419). The original authors reported 61% on a different sample of 5,255 interactions. The table gives our paired results, using the same recordings for every method within each row.
+
+| What was held out? | Reconstructed GMM–UBM | v34 direct | v34 fusion |
+| --- | ---: | ---: | ---: |
+| One call | 63.21% | **82.74%** | 82.66% |
+| One caller | 46.36% | 63.44% | **63.59%** |
+| One month | 52.59% | **67.81%** | 67.44% |
+
+These scores average recall across four contexts. Spectral patterns, changes in sound and syllable lengths provide complementary clues. Direct classification and a blend with a separate sleep decision were nearly tied. Holding out an entire adult group was much harder. The combined model scored just 37.05% and 28.73% in the two directions.
+
+In a [separate young-bat experiment](https://github.com/yonidavidson/batchat/blob/ff9ae25b96065f5015f204423525440200369508/data/colonies/v34-transfer/README.md), a hierarchy trained on three groups found 1,092 of 4,259 sleep calls in group 16. The direct model trained on those groups found 735 and the archived v33 encoder trained on one group found 427. Perch displays remain difficult. [Explore group 16](https://yonidavidson.github.io/batchat/?v=34#group16).
+
+The four-way scores describe research evaluations on segmented recordings. The interactive live classifier below still handles two settings.
+
+## The listening forest
+
+**[Open the listening lab](https://yonidavidson.github.io/batchat/#lab)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he#lab) · [Watch the 3:11 film](https://yonidavidson.github.io/batchat/batchat.mp4) · [English captions](https://yonidavidson.github.io/batchat/film.vtt) · [כתוביות בעברית](https://yonidavidson.github.io/batchat/film-he.vtt) · [Static site files](https://github.com/yonidavidson/batchat/tree/gh-pages)
 
 **Can a computer compose a call that a bat would recognize?** Explore how a bat finds a leaf roost, hear a simulated exchange and change the reply yourself.
 
-[![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)](https://yonidavidson.github.io/batchat/)
+[![Illustration of a disc-winged bat in a moonlit forest](dist/assets/flight.png)](https://yonidavidson.github.io/batchat/#lab)
 
-Open the [public lab](https://yonidavidson.github.io/batchat/) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
+Open the [public lab](https://yonidavidson.github.io/batchat/#lab) on a phone or computer. Choose **Try a whistle** to hear a sample and a generated reply. **Use microphone** lets you whistle instead. Choose **Watch the film** for the documentary in English with English and Hebrew captions. At 0:43 and 0:53 in the film, listen for the same whistle followed by two different replies. Both exchanges play 20 times slower than the simulated calls.
 
 ## How well does the model transfer to a different colony?
 
