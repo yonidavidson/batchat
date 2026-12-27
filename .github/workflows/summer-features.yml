@@ -1,4 +1,4 @@
-name: Summer holdout features
+name: Supplementary holdout features
 on:
   workflow_call:
   workflow_dispatch:
@@ -9,12 +9,48 @@ on:
       - tools/colonies/summer_volumes.py
 permissions:
   contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
 jobs:
-  inventory:
+  features:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        # Summer 1, 2 for both sources. Autumn 9, 10 for source 17 only.
+        volume: [101,102,103,104,105,106,201,202,203,204,205,206,207,208,209]
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 -u tools/colonies/summer_volumes.py
+      - uses: actions/cache@v4
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: sleep-holdout-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py','tools/colonies/summer_volumes.py','tools/four/colony_volumes.py') }}
+      - uses: actions/setup-python@v5
+        if: steps.corpus.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - name: Rebuild missing features from verified CC0 archives
+        if: steps.corpus.outputs.cache-hit != 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          if (( ${{ matrix.volume }} < 200 )); then
+            python -u tools/colonies/summer_volumes.py ${{ matrix.volume }}
+          else
+            python -u tools/four/colony_volumes.py ${{ matrix.volume }}
+          fi
+      - name: Stage only the acoustic bands and file inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: bands-${{ matrix.volume }}
+          path: |
+            raw/files${{ matrix.volume }}/bands.f32
+            raw/files${{ matrix.volume }}/rows.json
+          if-no-files-found: error
+          retention-days: 2
