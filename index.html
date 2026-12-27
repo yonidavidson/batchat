@@ -2,38 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · Listening without a clock</title>
-<meta property="og:title" content="BatChat · Listening without a clock">
-<meta property="og:description" content="What do previous calls tell us about an Egyptian fruit bat? Compare recordings from two colonies, inspect model errors and watch the 90-second film.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/sequence-v36.jpg">
+<title>BatChat · The rhythm of a colony</title>
+<meta property="og:title" content="BatChat · The rhythm of a colony">
+<meta property="og:description" content="Train on one colony, test on another. Explore how the rhythm of nearby calls changes four-way classification in Egyptian fruit bats.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/transfer-v37.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="What do previous calls tell us about an Egyptian fruit bat? Compare recordings from two colonies, inspect model errors and watch the 90-second film.">
+<meta name="description" content="Train on one colony, test on another. Explore how the rhythm of nearby calls changes four-way classification in Egyptian fruit bats.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
 <link rel="stylesheet" href="v35.css?v=3500000001">
 <link rel="stylesheet" href="v36.css?v=3600000001">
+<link rel="stylesheet" href="v37.css?v=3700000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#sequence">Results</a><a href="#learning">Method</a><a href="#v35">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#rhythm">Results</a><a href="#evidence">Method</a><a href="#v36">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v36-title">
+ <section id="home" aria-labelledby="v37-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v36</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v36-title">Listening <em>without a clock.</em></h1>
-   <p id="v36-intro">BatChat first learned patterns in unlabeled recordings. Using earlier calls and the gaps between them, it recognized 2,815 of 4,259 sleep calls in group 16.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v37</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v37-title">The rhythm <em>of a colony.</em></h1>
+   <p id="v37-intro">In an exploratory test on the full archive, BatChat recognized 3,101 of 4,259 sleep-cluster interactions in group 16. It used earlier and later calls without the hour of day.</p>
    <div class="v34-outcome">
-    <strong id="v36-score" dir="ltr">61.17%</strong>
-    <div><b>Balanced accuracy in group 16</b><span id="v36-gain">v35 without the clock · 45.15%</span></div>
+    <strong id="v37-score" dir="ltr">70.71%</strong>
+    <div><b>Balanced accuracy in group 16</b><span id="v37-gain">Full-archive calibration · v36 scored 61.17%</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v36-watch" aria-describedby="v36-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:30</small></button>
-    <a class="textButton" href="#sequence">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v37-watch" aria-describedby="v37-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:21</small></button>
+    <a class="textButton" href="#rhythm">Explore results <span aria-hidden="true">↓</span></a>
    </div>
+   <a id="v37-jump" href="#validation">Separate test · 14,186 more calls ↓</a>
   </div>
   <button id="v36-listen" type="button" aria-pressed="false" aria-label="Play a sleep cluster call at half speed">
    <span class="sample-icon" aria-hidden="true"><i class="play"></i></span>
@@ -46,6 +48,65 @@
     <span class="sample-meta"><span id="v36-sample-title">Sleep cluster · Group 17</span><span>½ speed</span></span>
    </span>
   </button>
+ </section>
+ <div class="wrap study v37-study">
+  <section id="rhythm" aria-labelledby="v37-compare">
+   <div class="v34-row">
+    <div><div class="kicker">01 &nbsp; / &nbsp; <span>ACROSS COLONIES</span></div>
+    <h2 id="v37-compare">What changes <em>with more context?</em></h2></div>
+    <div class="v34-toggle" role="group" aria-label="Choose the test group">
+     <button id="v37-16" aria-pressed="true">Group 16</button>
+     <button id="v37-17" aria-pressed="false">Group 17</button>
+    </div>
+   </div>
+   <p id="v37-cohort"></p>
+   <div class="v36-grid">
+    <div class="v36-board">
+     <h3>Balanced accuracy</h3>
+     <p id="v37-choose" class="v34-fine"></p>
+     <div id="v37-models" role="group" aria-label="Model comparison"></div>
+     <p class="v34-fine" id="v37-legend">Each context counts equally. A white tick marks the 25% expected by chance.</p>
+    </div>
+    <div id="v37-detail" aria-live="polite">
+     <div id="v37-delta"></div>
+     <div id="v37-classes"></div>
+     <p id="v37-alarms"></p>
+     <p id="v37-info"></p>
+    </div>
+   </div>
+   <div id="v37-archive"></div>
+   <div id="v37-caveat"></div>
+  </section>
+  <section id="validation" aria-labelledby="v37-check">
+   <div class="kicker" id="v37-kicker"></div>
+   <h2 id="v37-check"></h2>
+   <p id="v37-about"></p>
+   <div id="v37-proof"><div id="v37-paired"></div><div id="v37-table"></div></div>
+   <p id="v37-interpret"></p>
+  </section>
+  <section id="evidence" aria-labelledby="v37-method">
+   <div class="kicker">03 &nbsp; / &nbsp; <span>THE METHOD</span></div>
+   <h2 id="v37-method">Which clues <em>travel across colonies?</em></h2>
+   <div id="v37-steps"></div>
+   <div id="v37-evidence"></div>
+   <div id="v37-week"></div>
+   <div class="v34-links"><a href="https://github.com/yonidavidson/batchat/tree/main/data/v37">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#v36">The previous experiment ↓</a></div>
+  </section>
+ </div>
+ <section id="v36" aria-labelledby="v36-title">
+  <div class="wrap">
+   <div>   <div class="kicker"><span dir="ltr">BATCHAT v36</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+   <h2 id="v36-title">Listening <em>without a clock.</em></h2>
+   <p id="v36-intro">BatChat first learned patterns in unlabeled recordings. Using earlier calls and the gaps between them, it recognized 2,815 of 4,259 sleep calls in group 16.</p>
+   <div class="v34-outcome">
+    <strong id="v36-score" dir="ltr">61.17%</strong>
+    <div><b>Balanced accuracy in group 16</b><span id="v36-gain">v35 without the clock · 45.15%</span></div>
+   </div>
+
+    <a class="textButton" href="#sequence">Explore results <span aria-hidden="true">↓</span></a>
+   </div>
+   <button id="v36-watch" aria-describedby="v36-title" aria-haspopup="dialog"><img loading="lazy" src="assets/sequence-v36.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">1:30</small></span></button>
+  </div>
  </section>
  <div class="wrap study v36-study">
   <section id="sequence" aria-labelledby="v36-results">
@@ -576,6 +637,15 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v37-cinema" aria-labelledby="v37-film-title">
+ <div class="row"><span id="v37-film-title">The rhythm of a colony</span><button id="v37-close" autofocus>Close</button></div>
+ <video id="v37-film" playsinline controls preload="none" poster="assets/transfer-v37.jpg">
+  <track src="transfer-v37.en.vtt?v=3700000001" kind="captions" label="English" srclang="en">
+  <track src="transfer-v37.he.vtt?v=3700000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="transfer-v37.mp4" download>Download film</a></div>
+ <p id="v37-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v36-cinema" aria-labelledby="v36-film-title">
  <div class="row"><span id="v36-film-title">Listening without a clock</span><button id="v36-close" autofocus>Close</button></div>
  <video id="v36-film" playsinline controls preload="none" poster="assets/sequence-v36.jpg">
@@ -619,4 +689,5 @@
 <script src="v34.js?v=3400000001" defer></script>
 <script src="v35.js?v=3500000001" defer></script>
 <script src="v36.js?v=3600000001" defer></script>
+<script src="v37.js?v=3700000001" defer></script>
 </body></html>

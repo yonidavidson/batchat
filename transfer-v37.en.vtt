@@ -1,0 +1,72 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:03.050
+Can you tell what this bat was doing?
+
+00:00:03.270 --> 00:00:06.320
+[Egyptian fruit bat call at half speed]
+
+00:00:06.490 --> 00:00:10.010
+That call came from a cluster
+of resting bats.
+
+00:00:10.290 --> 00:00:13.740
+We tested four kinds of neural network.
+
+00:00:14.060 --> 00:00:18.330
+We also taught the model to find patterns
+in unlabelled calls.
+
+00:00:18.630 --> 00:00:23.080
+Then we measured the bursts and
+quiet gaps between recordings.
+
+00:00:23.500 --> 00:00:25.820
+We never gave it the time of day.
+
+00:00:26.980 --> 00:00:30.800
+We trained on one group,
+and tested on the other.
+
+00:00:31.080 --> 00:00:35.260
+In group 16, balanced accuracy
+rose from 61 percent
+
+00:00:35.290 --> 00:00:38.580
+to 68, using earlier calls.
+
+00:00:39.550 --> 00:00:43.240
+In the archive, we can also listen
+to what happens next.
+
+00:00:43.530 --> 00:00:46.490
+That brought us to nearly 71 percent,
+
+00:00:46.650 --> 00:00:48.800
+with fewer false alarms.
+
+00:00:49.290 --> 00:00:53.400
+In group 17, we reached nearly 63 percent.
+
+00:00:53.600 --> 00:00:58.590
+We chose these models using recordings
+from the same two groups.
+
+00:00:59.010 --> 00:01:02.930
+We ran a separate test on 14,000 other calls.
+
+00:01:03.150 --> 00:01:06.340
+We used only earlier calls for context.
+
+00:01:07.250 --> 00:01:11.940
+Adding bursts and gaps gave us
+a statistically significant gain,
+
+00:01:12.190 --> 00:01:15.530
+but also more false alarms
+for the sleep cluster.
+
+00:01:16.020 --> 00:01:20.810
+How well would they work in a colony
+we've never heard before?
+
