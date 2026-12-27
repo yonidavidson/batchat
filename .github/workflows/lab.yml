@@ -33,6 +33,7 @@ jobs:
           python3 tools/colonies/test_split.py
           python3 tools/colonies/verify.py data/colonies
           python3 tools/v34/verify.py data/v34
+          python3 tools/v35/verify.py data/v35
       - run: cargo test --release
       - run: cargo build --release --lib --target wasm32-unknown-unknown
       - run: cp target/wasm32-unknown-unknown/release/batchat.wasm dist/batchat.wasm

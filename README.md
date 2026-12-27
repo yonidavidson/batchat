@@ -1,8 +1,23 @@
-# BatChat v34 · One call, four contexts
+# BatChat v35 · When the colony changes
 
-**[Explore the results](https://yonidavidson.github.io/batchat/?v=34)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=34) · [Watch the 1:25 film](https://yonidavidson.github.io/batchat/context-v34.mp4) · [English captions](dist/context-v34.en.vtt) · [כתוביות בעברית](dist/context-v34.he.vtt) · [Methods and results](data/v34/README.md)
+**[Explore the results](https://yonidavidson.github.io/batchat/?v=35)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=35) · [Watch the 90-second film](https://yonidavidson.github.io/batchat/context-v35.mp4) · [English captions](dist/context-v35.en.vtt) · [כתוביות בעברית](dist/context-v35.he.vtt) · [Methods and results](data/v35/README.md)
 
-[![BatChat four-context study film](dist/assets/context-v34.jpg)](https://yonidavidson.github.io/batchat/?v=34)
+[![When the colony changes](dist/assets/context-v35.jpg)](https://yonidavidson.github.io/batchat/?v=35)
+
+**How well can a model trained on one colony recognize calls in another?** We trained on one group of five young Egyptian fruit bats and tested on a separate group of five. We then reversed the roles, for a total of 12,096 calls. On group 16, the new model recognized **2,867 of 4,259 sleep-cluster calls**, up from 427 in v33 and 1,092 in the three-group v34 hierarchy. False sleep alarms rose from 21 in v33 to 49.
+
+| Balanced accuracy | v33 encoder | v35 audio alone | Time alone | v35 audio and time |
+| --- | ---: | ---: | ---: | ---: |
+| Train 17 → test 16 | 38.06% | 45.15% | 46.00% | **60.74%** |
+| Train 16 → test 17 | 36.46% | 39.19% | 48.30% | **55.18%** |
+
+We ranked sound measurements within each colony, averaged five acoustic classifiers and weighted their scores by the times of day associated with each setting in the training group. This requires an unlabeled batch of segmented calls from the new colony. The chambers shared a laboratory, and the clock matters. Moving the test timestamps forward six hours reduced the scores to 36.15% and 33.19%. These comparisons are exploratory. [Try the clock shift](https://yonidavidson.github.io/batchat/?v=35#approach) or [inspect the full screen](data/v35/screen.csv).
+
+## BatChat v34 · One call, four contexts
+
+**[Explore the results](https://yonidavidson.github.io/batchat/?v=34#v34)** · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=34#v34) · [Watch the 1:25 film](https://yonidavidson.github.io/batchat/context-v34.mp4) · [English captions](dist/context-v34.en.vtt) · [כתוביות בעברית](dist/context-v34.he.vtt) · [Methods and results](data/v34/README.md)
+
+[![BatChat four-context study film](dist/assets/context-v34.jpg)](https://yonidavidson.github.io/batchat/?v=34#v34)
 
 **Can a bat call reveal the situation in which it was made?** We tested 2,130 Egyptian fruit bat calls from nine adult females. Our combined classifier identified 343 more calls correctly than our reconstruction of the method in [Prat, Taub and Yovel (2016)](https://doi.org/10.1038/srep39419). The original authors reported 61% on a different sample of 5,255 interactions. The table gives our paired results, using the same recordings for every method within each row.
 
