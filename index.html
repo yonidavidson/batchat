@@ -2,29 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · The listening forest</title>
-<meta property="og:title" content="BatChat · Can we answer a bat?">
-<meta property="og:description" content="Follow a bat through a Costa Rican forest, hear a real call and build a reply. Explore 446 trials, including the quiet ones.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/flight.png">
+<title>BatChat · One call, four contexts</title>
+<meta property="og:title" content="BatChat · One call, four contexts">
+<meta property="og:description" content="Can a bat call reveal its setting? Explore four-way predictions for 2,130 Egyptian fruit bat calls. Compare familiar and unfamiliar callers and watch the study film.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/context-v34.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Listen to a simulated bat exchange, generate your own reply, and test what recordings can tell us. An interactive bioacoustics study.">
+<meta name="description" content="Can a bat call reveal its setting? Explore four-way predictions for 2,130 Egyptian fruit bat calls. Compare familiar and unfamiliar callers and watch the study film.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
+<link rel="stylesheet" href="v34.css?v=3400000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#talk">Whistle</a><a href="#echo">Echoes</a><a href="#classify">Classify</a><a href="#research">Evidence</a></nav>
+ <nav><a href="#results">Results</a><a href="#method">Method</a><a href="#group16">Group 16</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home">
+ <section id="home" aria-labelledby="v34-title">
+  <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
+  <div class="wrap">
+   <div class="kicker"><span dir="ltr">BATCHAT v34</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v34-title">One call. <em>Four contexts.</em></h1>
+   <p>We analyzed 2,130 bat calls. Using sound alone, BatChat distinguished feeding, mating protests, perch displays and interactions in a sleeping group.</p>
+   <div class="v34-outcome">
+    <strong id="v34-score" dir="ltr">82.7%</strong>
+    <div><b>Balanced accuracy on new calls</b><span id="v34-gain">+19.4 points vs. a 63.2% baseline</span></div>
+   </div>
+   <div class="actions">
+    <button class="button primary" id="v34-watch" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:25</small></button>
+    <a class="textButton" href="#results">Explore results <span aria-hidden="true">↓</span></a>
+   </div>
+  </div>
+  <div class="v34-species" dir="ltr"><i>Rousettus aegyptiacus</i></div>
+ </section>
+ <div class="wrap study">
+  <section id="results" aria-labelledby="v34-results">
+   <div class="v34-row">
+    <div>
+     <div class="kicker">01 &nbsp; / &nbsp; <span>THE COMPARISON</span></div>
+     <h2 id="v34-results">Same calls, <em>harder test.</em></h2>
+    </div>
+    <div class="v34-toggle" role="group" aria-label="Choose a test">
+     <button aria-pressed="true" id="v34-call">New call</button>
+     <button aria-pressed="false" id="v34-caller">New caller</button>
+    </div>
+   </div>
+   <div class="v34-grid">
+    <div>
+     <p id="v34-test" aria-live="polite"></p>
+     <p class="v34-fine">Balanced accuracy gives all four contexts equal weight. The white ticks mark the 25% expected from guessing.</p>
+     <p class="v34-fine"><a href="https://doi.org/10.1038/srep39419">Prat, Taub &amp; Yovel (2016)</a> <span>reported 61% across seven bats (5,255 calls) and 75% when classifying each bat separately. Our direct comparison uses a reconstruction of the pooled method on the same 2,130 calls as BatChat.</span></p>
+    </div>
+    <div>
+     <div id="v34-bars"></div>
+     <p id="v34-uncertainty" class="v34-fine"></p>
+    </div>
+   </div>
+   <div class="v34-panel" id="errors">
+    <h3>Which calls did the model get right?</h3>
+    <p class="v34-fine">BatChat improved in all four contexts. Choose the setting the researchers observed to see where each model placed those calls.</p>
+    <div id="v34-settings" role="group" aria-label="Observed context"></div>
+    <div id="v34-matrix" aria-live="polite"></div>
+   </div>
+  </section>
+  <section id="method" aria-labelledby="v34-how">
+   <div class="kicker">02 &nbsp; / &nbsp; <span>THE METHOD</span></div>
+   <h2 id="v34-how">What changed <em>in the model?</em></h2>
+   <div id="v34-steps"></div>
+   <div class="v34-grid v34-method" id="v34-evidence"></div>
+   <p class="v34-fine" id="v34-month"></p>
+   <div class="v34-links"><a href="https://github.com/yonidavidson/batchat/tree/main/data/v34">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#four-way">Earlier models ↓</a></div>
+  </section>
+  <section id="group16" aria-labelledby="v34-transfer">
+   <div class="kicker">03 &nbsp; / &nbsp; <span>ACROSS COLONIES</span></div>
+   <h2 id="v34-transfer">How did we find <em>more sleep calls?</em></h2>
+   <div class="v34-grid">
+    <div id="v34-transfer-text"></div>
+    <div id="v34-transfer-scores"></div>
+   </div>
+   <div class="v34-links"><a href="https://github.com/yonidavidson/batchat/tree/experiment/v34-transfer/data/colonies/v34-transfer">Sleep experiment</a><a href="#colonies">Original colony test ↓</a></div>
+  </section>
+ </div>
+ <section id="lab">
  <div class="scene" aria-hidden="true"></div><div class="motes" aria-hidden="true"></div>
  <div class="wrap intro">
  <div class="kicker">BATCHAT 3.1 &nbsp; · &nbsp; COSTA RICA</div>
- <h1>Can we <br>answer <em>a bat?</em></h1>
+ <h2>Can we <br>answer <em>a bat?</em></h2>
  <p>A bat whistles in the dark. Another may answer from inside a curled leaf. Hear their calls, whistle your own and explore what counts as a reply.</p>
  <div class="actions"><a class="button primary" href="#talk" id="begin"><i class="play"></i>Try a whistle</a><button id="watch" class="textButton"><span class="filmIcon"><i class="play"></i></span>Watch the film</button></div>
- <a id="clEntry" href="#classify"><span>New</span>Classify a real bat call</a>
+ <a id="clEntry" href="#classify"><span>2-way</span>Classify a real bat call</a>
  </div>
  <div class="species">Spix’s disc-winged bat<br><i>Thyroptera tricolor</i></div>
  </section>
@@ -208,7 +274,7 @@
 <section class="chapter" id="classify">
  <div class="kicker">ISRAEL · EGYPTIAN FRUIT BATS</div>
  <h2>Food or <em>sleep?</em></h2>
- <p class="muted">Can you hear which setting a call came from? Compare the computer’s guess with what researchers saw while the bats fed or rested together.</p>
+ <p class="muted">This earlier live demo distinguishes only feeding and resting together. Listen and compare its guess with what researchers saw.</p>
  <div class="clBox">
   <div class="clListen">
    <div class="row"><span class="kicker" id="clSource">TEST RECORDING</span><span class="meta" id="clMeta" dir="ltr"></span></div>
@@ -244,7 +310,7 @@
  </div>
  <div id="clStatus" role="status"></div>
  <details id="colonies">
-  <summary>New colony · Can BatChat recognize the same four situations in another group?</summary>
+  <summary><bdi>v33 · </bdi>New colony · Can BatChat recognize the same four situations in another group?</summary>
   <p><strong>The predictive encoder scored highest in both directions. More labels raised its average balanced accuracy from 34.8% to 37.3%. In group 16 it recognized only 10% of sleep calls.</strong></p>
   <p>Two groups of five young bats lived in separate chambers in the same lab. We trained on 7,369 calls from group 17 and tested on 4,727 calls from group 16. Then we reversed the groups and trained from scratch.</p>
   <p>Each setting has equal weight. Guessing at random gives 25% on average. Each test group stayed out of all training, including the step where the model learns from unlabeled sound.</p>
@@ -268,7 +334,7 @@
   <p><a href="https://github.com/yonidavidson/batchat/blob/main/data/colonies/README.md">All eight comparisons and predictions</a></p>
  </details>
  <details id="four-way">
-  <summary>Four contexts · How well does BatChat recognize calls from unfamiliar bats?</summary>
+  <summary><bdi>v32 · </bdi>Four contexts · How well does BatChat recognize calls from unfamiliar bats?</summary>
   <p><strong>BatChat had the highest score for new callers. The predictive model using the paper’s sound features scored highest for new calls from familiar bats. With only nine bats, both leads are uncertain.</strong></p>
   <p>We tested 2,130 calls from 9 adult females. Balanced accuracy gives each of the four settings equal weight. Random guessing averages 25%. The live tool above still compares two settings.</p>
   <div class="clResults"><table><thead><tr><th>Model</th><th>New call</th><th>New caller</th></tr></thead><tbody id="fourScores"><tr><td>Reconstructed baseline</td><td dir="ltr">63.2%</td><td dir="ltr">46.4%</td></tr>
@@ -336,10 +402,19 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v34-cinema" aria-labelledby="v34-film-title">
+ <div class="row"><span id="v34-film-title">One call. Four contexts.</span><button id="v34-close" autofocus>Close</button></div>
+ <video id="v34-film" playsinline controls preload="none" poster="assets/context-v34.jpg">
+  <track src="context-v34.en.vtt?v=3400000001" kind="captions" label="English" srclang="en">
+  <track src="context-v34.he.vtt?v=3400000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="context-v34.mp4" download>Download film</a></div>
+ <p id="v34-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="cinema"><div class="row"><span>A voice in the leaves</span><button id="close">Close</button></div><video id="film" playsinline controls preload="none" poster="assets/poster.jpg"><track src="film.vtt?v=3000000000" kind="captions" label="English" srclang="en"><track src="film-he.vtt?v=3000000000" kind="captions" label="עברית" srclang="he"></video><div id="videoError" hidden><a href="batchat.mp4?v=3000000000">Open the MP4 directly</a></div>
 <div class="cueBar"><button id="interactive" aria-pressed="false">Pause for experiments</button><button id="jump">Try this scene ↗</button></div>
 <div id="cueLabel" role="status"></div><div id="chapters"></div></dialog>
-<script src="language.js?v=3300000001" defer></script>
+<script src="language.js?v=3400000001" defer></script>
 <script src="acoustics.js?v=39f5bc6edf" defer></script>
 <script src="lab.js?v=914984c713" defer></script>
 <script src="research.js?v=2fcc6dadae" defer></script>
@@ -349,4 +424,5 @@
 <script src="features.js?v=688bee7261" defer></script>
 <script src="call-audio.js?v=d28d0a6ec8" defer></script>
 <script src="classify.js?v=3300000001" defer></script>
+<script src="v34.js?v=3400000001" defer></script>
 </body></html>
