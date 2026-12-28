@@ -1,4 +1,14 @@
-# BatChat v38 · Feeding or resting?
+# BatChat v39 · Listening to two new colonies
+
+[Explore](https://yonidavidson.github.io/batchat/?v=39#transfer39) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=39#transfer39) · [Watch with captions](https://yonidavidson.github.io/batchat/?v=39#v39-cinema) · [Results and limitations](data/v39) · [Reproduce](tools/v39)
+
+[![BatChat v39 film](dist/assets/transfer-v39.jpg)](https://yonidavidson.github.io/batchat/?v=39#v39-cinema)
+
+We tested the v38 models on **15 bats from two summer colonies** absent from training. After seven days of unlabeled calibration, mean recall rose from **37.84% to 40.26%** across 2,733 scored calls using only current sound and earlier calls, without time of day. The extended model prevented 130 false sleep alerts but missed 46 additional sleep interactions. A separate archive model that sees later calls reached 40.71%.
+
+Only three of the four contexts appeared in the summer test. The models could still predict all four. A threat prediction counted as an error. Performance differed sharply between the colonies, and two colonies in the same archive cannot establish broader generalization.
+
+## BatChat v38 · Feeding or resting?
 
 [Explore in English](https://yonidavidson.github.io/batchat/?v=38#specialist) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=38#specialist) · [Film](https://yonidavidson.github.io/batchat/context-v38.mp4) · [English captions](dist/context-v38.en.vtt) · [כתוביות בעברית](dist/context-v38.he.vtt) · [Results and limitations](data/v38) · [Reproduce](tools/v38)
 

@@ -3,12 +3,12 @@ const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const b64=name=>fs.readFileSync('dist/'+name).toString('base64')
 const data={classifier:JSON.parse(read('colony.json')),colonyPCM:b64('colony.pcm'),scenes:JSON.parse(read('scenes.json')),pairs:JSON.parse(read('pairs.json')),turns:b64('turns.bin'),calls:JSON.parse(read('calls.json')),results:JSON.parse(read('results.json')),experiments:JSON.parse(read('experiments.json')),wasm:b64('batchat.wasm')}
 let page=read('index.html').replace(/\?v=[0-9a-f]{10}(?=")/g,'')
-for(const css of ['style.css','v34.css','v35.css','v36.css','v37.css','v38.css']){
+for(const css of ['style.css','v34.css','v35.css','v36.css','v37.css','v38.css','v39.css']){
  page=page.replace('<link rel="stylesheet" href="'+css+'">',()=>'<style>'+read(css)+'</style>')
 }
 for(const pic of ['flight','leaf','forest','egypt'])page=page.replaceAll('assets/'+pic+'.png','data:image/png;base64,'+b64('assets/'+pic+'.png'))
 page=page.replace(/<meta property="og:image".*?>/,'')
-for(const js of ['language','acoustics','lab','research','forest','night','echo','features','call-audio','classify','v34','v35','v36','v37','v38']){
+for(const js of ['language','acoustics','lab','research','forest','night','echo','features','call-audio','classify','v34','v35','v36','v37','v38','v39']){
  const prefix=js==='lab'?'window.BAT_PACK='+JSON.stringify(data)+';\n':''
  page=page.replace('<script src="'+js+'.js" defer></script>',()=>'<script>'+prefix+read(js+'.js')+'</script>')
 }
@@ -31,4 +31,5 @@ embed('v35-film','context-v35.mp4','assets/context-v35.jpg','context-v35.en.vtt'
 embed('v36-film','sequence-v36.mp4','assets/sequence-v36.jpg','sequence-v36.en.vtt','sequence-v36.he.vtt','BatChat-v36')
 embed('v37-film','transfer-v37.mp4','assets/transfer-v37.jpg','transfer-v37.en.vtt','transfer-v37.he.vtt','BatChat-v37')
 embed('v38-film','context-v38.mp4','assets/context-v38.jpg','context-v38.en.vtt','context-v38.he.vtt','BatChat-v38')
+embed('v39-film','transfer-v39.mp4','assets/transfer-v39.jpg','transfer-v39.en.vtt','transfer-v39.he.vtt','BatChat-v39')
 fs.writeFileSync('release/BatChat.html',page)

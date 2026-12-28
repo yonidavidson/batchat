@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -159,6 +159,45 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
 // Replay both directions against the published matrices.
+const v39=k=>el('v39-'+k)
+assert.equal(v39('film').querySelector('track[default]').srclang,'en')
+const report39=JSON.parse(fs.readFileSync('data/v39/results.json'))
+const pct39=v=>(v*100).toFixed(2)+'%'
+const n39=x=>x.toLocaleString('en-US')
+assert.equal(v39('score').textContent,pct39(report39.summary.E.mean_ba))
+for(const g of ['1','2','all']){
+ v39('groups-'+g).click()
+ assert.equal(v39('groups-'+g).getAttribute('aria-pressed'),'true')
+ for(const key of ['D','offline','E']){
+  v39('models-'+key).click()
+  assert.equal(v39('models-'+key).getAttribute('aria-pressed'),'true')
+  const arms=(g==='all'?['1','2']:[g]).map(j=>report39.groups[j][key])
+  const observed=g==='all'?report39.summary[key]:arms[0]
+  const matrix=arms[0].matrix.map((r,i)=>r.map((_,j)=>arms.reduce((s,a)=>s+a.matrix[i][j],0)))
+  assert.equal(v39('models-'+key).querySelector('b').textContent,pct39(g==='all'?observed.mean_ba:observed.ba))
+  const sleep=[...v39('sleep').querySelectorAll('strong')]
+  assert.equal(sleep[0].textContent,n39(observed.sleep_tp))
+  assert.equal(sleep[1].textContent,n39(observed.sleep_fp))
+  assert.ok(v39('count').textContent.includes(n39(observed.correct)))
+  assert.equal(matrix[2].reduce((a,b)=>a+b,0),0)
+  for(const i of [0,1,3]){
+   const total=matrix[i].reduce((a,b)=>a+b,0)
+   v39('labels-'+i).click()
+   const bars=v39('predicted').querySelectorAll('.v39-predrow')
+   assert.equal(bars.length,4)
+   assert.ok(bars[i].classList.contains('correct'))
+   assert.equal(v39('labels-'+i).querySelector('bdi').textContent,n39(matrix[i][i])+' / '+n39(total))
+   for(let j=0;j<4;j++){
+    assert.equal(bars[j].querySelector('b').textContent,pct39(matrix[i][j]/total))
+   }
+  }
+ }
+}
+const omit39=Object.values(report39.leave_one_week_out_delta_pp)
+for(const v of [Math.min(...omit39),Math.max(...omit39)]){
+ assert.ok(v39('omit').textContent.includes(Math.abs(v).toFixed(2)))
+}
+
 const v38=k=>el('v38-'+k)
 const report38=JSON.parse(fs.readFileSync('data/v38/comparison.json'))
 assert.equal(v38('score').textContent,(100*report38.summary.E.mean_ba).toFixed(2)+'%')
@@ -392,6 +431,12 @@ assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v39-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v39-intro').textContent,/שעת/)
+assert.match(heb('v39-title').textContent,/מושבות/)
+assert.match(heb('v39-where').textContent,/שלושה/)
+assert.equal(heb('v39-score').textContent,pct39(report39.summary.E.mean_ba))
+
 assert.equal(heb('v38-film').querySelector('track[default]').srclang,'he')
 assert.match(heb('v38-title').textContent,/אכילה/)
 assert.match(heb('v38-intro').textContent,/780/)
