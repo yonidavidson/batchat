@@ -4,8 +4,8 @@ The acoustic archive contains no behavior labels, identities or predictions.
 import sys,io,tempfile,hashlib,wave,zipfile,json
 from pathlib import Path
 sys.path[:0]=['tools/four','tools/v37']
-from inventory import index
 from prepare import entry, download, features, bands, WINDOW, RATE
+from inventory import index
 from extract import describe, WIDTH
 import numpy as np
 ART={101:4555921,102:4555918,103:4555906,104:4555912,105:4555915,106:4555909}
