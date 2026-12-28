@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.220
+Where do you think this bat was calling from?
+
+00:00:03.440 --> 00:00:06.100
+[Egyptian fruit bat call at half speed]
+
+00:00:06.420 --> 00:00:09.830
+Researchers recorded it while the bats were feeding.
+
+00:00:10.270 --> 00:00:14.470
+Our previous model often confused feeding
+with calls from a resting group.
+
+00:00:14.930 --> 00:00:20.230
+In fact, feeding accounted for nine out of ten
+extra false alarms.
+
+00:00:20.640 --> 00:00:25.910
+So we trained a specialist to double-check
+just those two situations.
+
+00:00:27.330 --> 00:00:30.520
+We also trained a Transformer to reconstruct
+
+00:00:30.520 --> 00:00:33.800
+missing sound features, using unlabelled recordings.
+
+00:00:34.300 --> 00:00:37.910
+It could look back as far as 64 calls,
+
+00:00:38.060 --> 00:00:40.030
+without knowing the time of day.
+
+00:00:40.560 --> 00:00:43.950
+We adjusted for differences in sound between groups,
+
+00:00:44.200 --> 00:00:46.170
+without seeing the answers.
+
+00:00:47.170 --> 00:00:49.420
+On the same 14,000 calls,
+
+00:00:49.510 --> 00:00:53.690
+balanced accuracy rose from 46
+to nearly 49 percent.
+
+00:00:54.010 --> 00:00:57.500
+Then we added examples from the training group
+
+00:00:57.500 --> 00:01:00.650
+where the behaviour was known,
+but the speaker was unclear.
+
+00:01:01.080 --> 00:01:04.780
+That brought the score to 55 percent.
+
+00:01:05.120 --> 00:01:08.090
+False alarms fell by more than half.
+
+00:01:08.430 --> 00:01:13.520
+But we missed 95 more calls
+from the resting group.
+
+00:01:14.080 --> 00:01:16.190
+The gains held across weeks.
+
+00:01:17.890 --> 00:01:22.500
+Next, we gave the model just one week
+to adjust to the new group.
+
+00:01:22.780 --> 00:01:26.770
+With each call, it updated that calibration
+using only the past.
+
+00:01:27.220 --> 00:01:31.300
+Accuracy still rose from 46 to 55 percent.
+
+00:01:32.220 --> 00:01:37.060
+In a separate archive study, we could also
+use calls that came later.
+
+00:01:37.520 --> 00:01:42.260
+In group 16, that score reached
+nearly 75 percent.
+
+00:01:42.520 --> 00:01:45.210
+Group 17 barely changed.
+
+00:01:46.350 --> 00:01:50.770
+Whether they carry over to a new colony
+is still an open question.
+
