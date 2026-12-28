@@ -2,42 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · Feeding or resting?</title>
-<meta property="og:title" content="BatChat · Feeding or resting?">
-<meta property="og:description" content="Can BatChat distinguish feeding calls from interactions in a sleeping cluster? Explore the results on 14,186 calls from two colonies.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/context-v38.jpg">
+<title>BatChat · Two new colonies</title>
+<meta property="og:title" content="BatChat · Two new colonies">
+<meta property="og:description" content="Can BatChat recognize feeding, mating protests and interactions in a resting group among unfamiliar bats? Explore a test without the time of day.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/transfer-v39.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Can BatChat distinguish feeding calls from interactions in a sleeping cluster? Explore the results on 14,186 calls from two colonies.">
+<meta name="description" content="Can BatChat recognize feeding, mating protests and interactions in a resting group among unfamiliar bats? Explore a test without the time of day.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
 <link rel="stylesheet" href="v35.css?v=3500000001">
 <link rel="stylesheet" href="v36.css?v=3600000001">
 <link rel="stylesheet" href="v37.css?v=3700000001">
 <link rel="stylesheet" href="v38.css?v=3800000001">
+<link rel="stylesheet" href="v39.css?v=3900000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#specialist">Results</a><a href="#approach38">Method</a><a href="#v37">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#transfer39">Results</a><a href="#approach39">Method</a><a href="#v38">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v38-title">
+ <section id="home" aria-labelledby="v39-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
 
+
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v38</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v38-title">Feeding <em>or resting?</em></h1>
-   <p id="v38-intro">Many calls BatChat labeled as sleep came from bats feeding. With more labeled examples from the training colony, the new model made 780 fewer false sleep predictions. It also missed 95 more sleep interactions.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v39</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v39-title">Two new <em>colonies.</em></h1>
+   <p id="v39-intro">We tested v38 on 15 unfamiliar bats across two colonies without using the time of day. Compared with v37, it recognized more feeding calls and made 130 fewer false sleep predictions but missed 46 more sleep interactions.</p>
    <div class="v34-outcome">
-    <strong id="v38-score" dir="ltr">55.43%</strong>
-    <div><b id="v38-scoreTitle">Mean balanced accuracy</b><span id="v38-gain">14,186 calls · 46.37% in v37</span></div>
+    <strong id="v39-score" dir="ltr">40.26%</strong>
+    <div><b id="v39-scoreTitle">Mean recall across three contexts</b><span id="v39-gain">2,733 calls · 37.84% in v37</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v38-watch" aria-describedby="v38-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:51</small></button>
-    <a class="textButton" href="#specialist">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v39-watch" aria-describedby="v39-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:54</small></button>
+    <a class="textButton" href="#transfer39">Explore results <span aria-hidden="true">↓</span></a>
    </div>
-   <a id="v38-jump" href="#weeks">See the test across 21 weeks ↓</a>
+   <a id="v39-jump" href="#approach39">How we kept the test separate ↓</a>
   </div>
   <button id="v36-listen" type="button" aria-pressed="false" aria-label="Play a sleep cluster call at half speed">
    <span class="sample-icon" aria-hidden="true"><i class="play"></i></span>
@@ -50,6 +52,63 @@
     <span class="sample-meta"><span id="v36-sample-title">Sleep cluster · Group 17</span><span>½ speed</span></span>
    </span>
   </button>
+ </section>
+ <div class="wrap study v39-study">
+  <section id="transfer39" aria-labelledby="v39-results">
+   <div class="v34-row">
+    <div><div class="kicker" id="v39-k1"></div><h2 id="v39-results"></h2></div>
+    <div id="v39-groups" class="v34-toggle" role="group" aria-label="Choose the test group"></div>
+   </div>
+   <p id="v39-where"></p>
+   <div class="v39-grid">
+    <div>
+     <h3 id="v39-compare"></h3>
+     <div id="v39-models" role="group" aria-label="Model comparison"></div>
+     <p id="v39-explain"></p>
+    </div>
+    <div id="v39-calls" aria-live="polite" aria-atomic="true">
+     <div id="v39-count"></div>
+     <div id="v39-sleep"></div>
+     <p id="v39-outcome"></p>
+    </div>
+   </div>
+   <div class="v39-detail">
+    <div>
+     <h3 id="v39-contexts"></h3>
+     <p id="v39-choose"></p>
+     <div id="v39-labels" role="group"></div>
+    </div>
+    <div id="v39-predicted" aria-live="polite" aria-atomic="true"></div>
+   </div>
+   <p id="v39-definition"></p>
+  </section>
+  <section id="approach39" aria-labelledby="v39-method">
+   <div class="kicker" id="v39-k2"></div>
+   <h2 id="v39-method"></h2>
+   <p id="v39-model"></p>
+   <div id="v39-map"></div>
+   <p id="v39-flow"></p>
+   <div id="v39-steps"></div>
+   <div id="v39-limit"></div>
+   <details id="v39-dates"><summary id="v39-week-title"></summary><p id="v39-omit"></p></details>
+   <div class="v34-links"><a href="https://github.com/yonidavidson/batchat/tree/main/data/v39">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#v38">The previous experiment ↓</a></div>
+  </section>
+ </div>
+ <section id="v38" aria-labelledby="v38-title">
+  <div class="wrap">
+   <div>   <div class="kicker"><span dir="ltr">BATCHAT v38</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+   <h2 id="v38-title">Feeding <em>or resting?</em></h2>
+   <p id="v38-intro">Many calls BatChat labeled as sleep came from bats feeding. With more labeled examples from the training colony, the new model made 780 fewer false sleep predictions. It also missed 95 more sleep interactions.</p>
+   <div class="v34-outcome">
+    <strong id="v38-score" dir="ltr">55.43%</strong>
+    <div><b id="v38-scoreTitle">Mean balanced accuracy</b><span id="v38-gain">14,186 calls · 46.37% in v37</span></div>
+   </div>
+
+    <a class="textButton" href="#specialist">Explore results <span aria-hidden="true">↓</span></a><br>
+    <a id="v38-jump" href="#weeks">See the test across 21 weeks ↓</a>
+   </div>
+   <button id="v38-watch" aria-describedby="v38-title" aria-haspopup="dialog"><img loading="lazy" src="assets/context-v38.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">1:51</small></span></button>
+  </div>
  </section>
  <div class="wrap study v38-study">
   <section id="specialist" aria-labelledby="v38-errors">
@@ -693,6 +752,15 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v39-cinema" aria-labelledby="v39-film-title">
+ <div class="row"><span id="v39-film-title">New voices</span><button id="v39-close" autofocus>Close</button></div>
+ <video id="v39-film" playsinline controls preload="none" poster="assets/transfer-v39.jpg">
+  <track src="transfer-v39.en.vtt?v=3900000001" kind="captions" label="English" srclang="en">
+  <track src="transfer-v39.he.vtt?v=3900000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="transfer-v39.mp4" download>Download film</a></div>
+ <p id="v39-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v38-cinema" aria-labelledby="v38-film-title">
  <div class="row"><span id="v38-film-title">Feeding or resting?</span><button id="v38-close" autofocus>Close</button></div>
  <video id="v38-film" playsinline controls preload="none" poster="assets/context-v38.jpg">
@@ -756,4 +824,5 @@
 <script src="v36.js?v=3600000001" defer></script>
 <script src="v37.js?v=3700000001" defer></script>
 <script src="v38.js?v=3800000001" defer></script>
+<script src="v39.js?v=3900000001" defer></script>
 </body></html>

@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:02.920
+Can a model recognise what bats are doing
+
+00:00:02.920 --> 00:00:05.470
+when it’s never heard their voices?
+
+00:00:05.840 --> 00:00:08.740
+[Colony 1, mating protest at quarter speed]
+
+00:00:09.030 --> 00:00:12.840
+Our model learned from groups 16 and 17.
+
+00:00:13.170 --> 00:00:17.740
+We found two earlier colonies
+in the same sound archive.
+
+00:00:18.080 --> 00:00:21.520
+None of their 15 bats had been in training.
+
+00:00:22.090 --> 00:00:26.430
+We kept the order of the calls
+and the gaps between them.
+
+00:00:26.890 --> 00:00:29.680
+We left out the time of day.
+
+00:00:30.790 --> 00:00:33.060
+We used the first week to learn
+
+00:00:33.060 --> 00:00:37.360
+which sounds were typical of each colony,
+without seeing any answers.
+
+00:00:37.810 --> 00:00:40.500
+From then on, each prediction used
+
+00:00:40.500 --> 00:00:43.310
+the current call and its history.
+
+00:00:43.830 --> 00:00:45.140
+There was a catch.
+
+00:00:45.680 --> 00:00:51.270
+Only three of the model’s four categories
+appeared in the test calls.
+
+00:00:51.570 --> 00:00:56.340
+So every prediction of a threat display
+counted as an error.
+
+00:00:56.890 --> 00:01:00.880
+We gave the other three categories
+equal weight.
+
+00:01:02.400 --> 00:01:04.320
+We compared two models.
+
+00:01:04.600 --> 00:01:07.460
+The newer one learned from more examples
+
+00:01:07.460 --> 00:01:10.360
+and can look back up to 64 calls.
+
+00:01:10.770 --> 00:01:13.920
+A specialist checks whether a call
+from a resting group
+
+00:01:13.920 --> 00:01:16.800
+might actually be a feeding call.
+
+00:01:17.760 --> 00:01:20.220
+Across the two colonies, mean recall rose
+
+00:01:20.220 --> 00:01:22.880
+from about 38 to 40 percent.
+
+00:01:23.240 --> 00:01:27.020
+Both scores improved, though the second
+colony proved harder.
+
+00:01:27.460 --> 00:01:30.970
+We saw 130 fewer false sleep alerts,
+
+00:01:30.970 --> 00:01:34.050
+but missed 46 more calls from resting bats.
+
+00:01:34.790 --> 00:01:37.120
+In a separate test, we let an offline model
+
+00:01:37.120 --> 00:01:40.170
+hear later calls too.
+
+00:01:40.520 --> 00:01:44.470
+Its score reached nearly 41 percent.
+
+00:01:45.270 --> 00:01:47.680
+The gains were modest.
+
+00:01:48.010 --> 00:01:50.500
+Two colonies in one lab can’t tell us
+
+00:01:50.500 --> 00:01:53.610
+how well this will work in the wild.
+
