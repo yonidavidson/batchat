@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · Recognizing feeding calls</title>
-<meta property="og:title" content="BatChat · Recognizing feeding calls">
-<meta property="og:description" content="Two small neural networks helped a combined model recognize 477 of 928 feeding calls. Explore nine comparisons without using the time of day.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/transfer-v41.jpg">
+<title>BatChat · When models disagree</title>
+<meta property="og:title" content="BatChat · When models disagree">
+<meta property="og:description" content="Explore how two small neural networks and three other models combine their predictions on Egyptian fruit bat calls. Compare the results across two colonies.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/circuit-v42.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Two small neural networks helped a combined model recognize 477 of 928 feeding calls. Explore nine comparisons without using the time of day.">
+<meta name="description" content="Explore how two small neural networks and three other models combine their predictions on Egyptian fruit bat calls. Compare the results across two colonies.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
 <link rel="stylesheet" href="v35.css?v=3500000001">
@@ -17,43 +17,156 @@
 <link rel="stylesheet" href="v39.css?v=3900000001">
 <link rel="stylesheet" href="v40.css?v=4000000001">
 <link rel="stylesheet" href="v41.css?v=4100000001">
+<link rel="stylesheet" href="v42.css?v=4200000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#transfer41">Results</a><a href="#approach41">Method</a><a href="#v40">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#transfer42">Results</a><a href="#circuit42" id="v42-nav">Inside the model</a><a href="#v41">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v41-title">
+ <section id="home" aria-labelledby="v42-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
 
 
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v41</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v41-title">Feeding <em>or resting?</em></h1>
-   <p id="v41-intro">We combined two small neural networks with three other models and recognized 477 of 928 feeding calls, up from 230. Mean recall reached 67.44% without time of day or channel data. A separate test using the channel on every call reached 83.32%.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v42</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v42-title">When models <em>disagree.</em></h1>
+   <p id="v42-intro">Our best result without time of day or channel data came from a follow-up. Model X recognized 599 of 928 feeding calls, reaching <a href="#follow42">72.93%</a> mean recall versus 72.14% for J. A separate model with the recording channel on every call reached 85.07%.</p>
    <div class="v34-outcome">
-    <strong id="v41-score" dir="ltr">67.44%</strong>
-    <div><b id="v41-scoreTitle">Mean recall without channel data</b><span id="v41-gain">2,733 calls · 55.34% in v40</span></div>
+    <strong id="v42-score" dir="ltr">72.93%</strong>
+    <div><b id="v42-scoreTitle">Follow-up X · Mean recall</b><span id="v42-gain">2,733 calls · 67.44% in v41</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v41-watch" aria-describedby="v41-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">2:12</small></button>
-    <a class="textButton" href="#transfer41">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v42-watch" aria-describedby="v42-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">3:00</small></button>
+    <a class="textButton" href="#transfer42">Explore results <span aria-hidden="true">↓</span></a>
    </div>
-   <a id="v41-jump" href="#approach41">See how it works ↓</a>
+   <a id="v42-jump" href="#circuit42">See how the models connect ↓</a>
   </div>
   <button id="v36-listen" type="button" aria-pressed="false" aria-label="Play a sleep cluster call at half speed">
    <span class="sample-icon" aria-hidden="true"><i class="play"></i></span>
    <span class="sample-body">
     <svg viewBox="0 0 360 52" aria-hidden="true" preserveAspectRatio="none">
      <defs><clipPath id="v36-trace"><rect id="v36-progress" height="52" width="0"/></clipPath></defs>
-     <path id="v36-wave" d="M1 25v2M4 25v2M7 25v2M10 25v2M13 25v2M16 25v2M19 25v2M22 25v2M25 25v2M28 25v2M31 25v2M34 25v2M37 25v2M40 25v2M43 25v2M46 25v2M49 11v30M52 3v46M55 2v48M58 6v41M61 7v38M64 11v30M67 15v22M70 24v4M73 24v4M76 25v2M79 25v2M82 22v8M85 18v16M88 15v22M91 15v22M94 16v20M97 15v22M100 16v20M103 14v24M106 13v26M109 10v32M112 8v36M115 9v34M118 9v34M121 11v30M124 14v24M127 15v22M130 18v16M133 25v2M136 25v2M139 25v2M142 25v2M145 25v2M148 19v14M151 18v16M154 19v14M157 19v14M160 20v12M163 20v12M166 21v10M169 21v10M172 22v8M175 22v8M178 20v12M181 21v10M184 20v12M187 20v12M190 20v12M193 20v12M196 21v10M199 24v4M202 25v2M205 25v2M208 25v2M211 25v2M214 25v2M217 25v2M220 25v2M223 25v2M226 25v2M229 24v4M232 23v6M235 24v4M238 24v4M241 24v4M244 25v2M247 25v2M250 25v2M253 25v2M256 25v2M259 18v16M262 17v18M265 12v28M268 12v28M271 14v24M274 12v28M277 13v26M280 15v22M283 21v10M286 23v6M289 25v2M292 25v2M295 25v2M298 25v2M301 23v6M304 18v16M307 17v18M310 18v16M313 19v14M316 19v14M319 19v14M322 20v12M325 21v10M328 22v8M331 22v8M334 20v12M337 20v12M340 21v10M343 21v10M346 21v10M349 21v10M352 20v12M355 21v10M358 20v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+     <path id="v36-wave" d="M1 25v2M4 25v2M7 25v2M10 25v2M13 25v2M16 25v2M19 25v2M22 25v2M25 25v2M28 25v2M31 25v2M34 25v2M37 25v2M40 25v2M43 25v2M46 25v2M49 11v30M52 3v46M55 2v48M58 6v42M61 7v38M64 11v30M67 15v22M70 24v4M73 24v4M76 25v2M79 25v2M82 22v8M85 18v16M88 15v22M91 15v22M94 16v20M97 15v22M100 16v20M103 14v24M106 13v26M109 10v32M112 8v36M115 9v34M118 9v34M121 11v30M124 14v24M127 15v22M130 18v16M133 25v2M136 25v2M139 25v2M142 25v2M145 25v2M148 19v14M151 18v16M154 19v14M157 19v14M160 20v12M163 20v12M166 21v10M169 21v10M172 22v8M175 22v8M178 20v12M181 21v10M184 20v12M187 20v12M190 20v12M193 20v12M196 21v10M199 24v4M202 25v2M205 25v2M208 25v2M211 25v2M214 25v2M217 25v2M220 25v2M223 25v2M226 25v2M229 24v4M232 23v6M235 24v4M238 24v4M241 24v4M244 25v2M247 25v2M250 25v2M253 25v2M256 25v2M259 18v16M262 17v18M265 12v28M268 12v28M271 14v24M274 12v28M277 13v26M280 15v22M283 21v10M286 23v6M289 25v2M292 25v2M295 25v2M298 25v2M301 23v6M304 18v16M307 17v18M310 18v16M313 19v14M316 19v14M319 19v14M322 20v12M325 21v10M328 22v8M331 22v8M334 20v12M337 20v12M340 21v10M343 21v10M346 21v10M349 21v10M352 20v12M355 21v10M358 20v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
      <use href="#v36-wave" clip-path="url(#v36-trace)" color="var(--gold)"/>
     </svg>
     <span class="sample-meta"><span id="v36-sample-title">Sleep cluster · Group 17</span><span>½ speed</span></span>
    </span>
   </button>
+ </section>
+ <div class="wrap study v42-study">
+  <section id="circuit42" aria-labelledby="v42-mapTitle">
+   <div class="kicker" id="v42-mapTag"></div>
+   <h2 id="v42-mapTitle"></h2>
+   <p id="v42-mapIntro"></p>
+   <div id="v42-trace">
+    <div id="v42-wiring" role="group">
+     <div id="v42-experts"></div>
+     <div id="v42-pool"></div>
+     <div id="v42-outcome"><p id="v42-verdict" aria-live="polite"></p><button id="v42-reset" type="button"></button></div>
+    </div>
+    <div id="v42-detail">
+     <div class="v42-progress">
+      <span id="v42-position" dir="ltr"></span>
+      <button type="button" id="v42-back"></button>
+      <button type="button" id="v42-next"></button>
+     </div>
+     <div aria-live="polite" aria-atomic="true">
+      <div id="v42-description"><h3 id="v42-inside"></h3><p id="v42-story"></p></div>
+      <div id="v42-output"></div>
+     </div>
+    </div>
+   </div>
+   <p id="v42-reader"></p>
+   <details id="v42-layers"></details>
+   <div id="v42-extend"><h3 id="v42-extendTitle"></h3><p id="v42-extendBody"></p><div id="v42-extendScores"></div></div>
+  </section>
+  <section id="transfer42" aria-labelledby="v42-results">
+   <div class="v34-row">
+    <div><div class="kicker" id="v42-k1"></div><h2 id="v42-results"></h2></div>
+
+   </div>
+   <p id="v42-where"></p>
+   <p id="v42-disagreement"></p>
+   <aside id="v42-control" aria-labelledby="v42-robust"></aside>
+   <div class="v34-row v42-switch"><h3 id="v42-choose"></h3>    <div id="v42-training" role="group" class="v34-toggle"></div><div id="v42-groups" class="v34-toggle" role="group" aria-label="Choose the test group"></div></div>
+   <div class="v42-grid">
+    <div id="v42-board">
+     <div id="v42-head"></div>
+     <div id="v42-models" role="group"></div>
+     <p id="v42-note"></p>
+     <div id="v42-missed" aria-live="polite"></div>
+    </div>
+    <div id="v42-calls" aria-live="polite" aria-atomic="true">
+     <h3 id="v42-picked"></h3><p id="v42-explain"></p>
+     <div id="v42-bars"></div>
+     <div id="v42-sleep"></div>
+     <p id="v42-count"></p>
+    </div>
+   </div>
+   <p id="v42-definition"></p>
+  </section>
+  <section id="follow42" aria-labelledby="v42-later">
+   <div class="kicker" id="v42-laterTag"></div>
+   <h2 id="v42-later"></h2>
+   <div class="v42-follow">
+    <div>
+     <p id="v42-question"></p>
+     <p id="v42-answer"></p>
+     <p id="v42-why"></p>
+     <a id="v42-laterplan" href="https://github.com/yonidavidson/batchat/blob/main/tools/v42/FOLLOWUP.md">Follow-up design</a> &nbsp; <a id="v42-roomJump" href="#room8">See group 8 ↓</a>
+    </div>
+    <div>
+     <div class="v34-toggle" id="v42-otherTrain" role="group"></div>
+     <table id="v42-more" aria-labelledby="v42-later"><thead></thead><tbody></tbody></table>
+     <p id="v42-sleepNote"></p>
+    </div>
+   </div>
+  </section>
+  <section id="room8" aria-labelledby="v42-roomTitle">
+   <div class="kicker" id="v42-roomTag"></div>
+   <h2 id="v42-roomTitle"></h2>
+   <div class="v42-follow">
+    <div>
+     <p id="v42-roomIntro"></p>
+     <p id="v42-roomAnswer" aria-live="polite"></p>
+     <a id="v42-roomPlan" href="https://github.com/yonidavidson/batchat/blob/main/tools/v42/ROOM8.md">Group 8 test design</a>
+    </div>
+    <div>
+     <div class="v34-toggle" id="v42-roomTrain" role="group"></div>
+     <table id="v42-roomTable" aria-labelledby="v42-roomTitle"><thead></thead><tbody></tbody></table>
+     <p id="v42-roomNote"></p>
+    </div>
+   </div>
+  </section>
+  <section id="approach42" aria-labelledby="v42-method">
+   <div class="kicker" id="v42-k2"></div>
+   <h2 id="v42-method"></h2>
+   <p id="v42-context"></p>
+   <div id="v42-steps"></div>
+   <div id="v42-limit"></div>
+   <div class="v34-links"><a id="v42-plan" href="https://github.com/yonidavidson/batchat/blob/main/tools/v42/PLAN.md">Experiment plan</a><a href="https://github.com/yonidavidson/batchat/tree/main/data/v42">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#v41">The previous experiment ↓</a></div>
+  </section>
+ </div>
+ <section id="v41" aria-labelledby="v41-title">
+
+
+  <div class="wrap">
+   <div><div class="kicker"><span dir="ltr">BATCHAT v41</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+   <h2 id="v41-title">Feeding <em>or resting?</em></h2>
+   <p id="v41-intro">We combined two small neural networks with three other models and recognized 477 of 928 feeding calls, up from 230. Mean recall reached 67.44% without time of day or channel data. A separate test using the channel on every call reached 83.32%.</p>
+   <div class="v34-outcome">
+    <strong id="v41-score" dir="ltr">67.44%</strong>
+    <div><b id="v41-scoreTitle">Mean recall without channel data</b><span id="v41-gain">2,733 calls · 55.34% in v40</span></div>
+   </div>
+   <a class="textButton" href="#transfer41">Explore results <span aria-hidden="true">↓</span></a>
+   <br>
+   <a id="v41-jump" href="#approach41">See how it works ↓</a>
+  </div>
+  <button id="v41-watch" aria-describedby="v41-title" aria-haspopup="dialog"><img loading="lazy" src="assets/transfer-v41.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">2:12</small></span></button>
+  </div>
  </section>
  <div class="wrap study v41-study">
   <section id="transfer41" aria-labelledby="v41-results">
@@ -855,6 +968,15 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v42-cinema" aria-labelledby="v42-film-title">
+ <div class="row"><span id="v42-film-title">When models disagree</span><button id="v42-close" autofocus>Close</button></div>
+ <video id="v42-film" playsinline controls preload="none" poster="assets/circuit-v42.jpg">
+  <track src="circuit-v42.en.vtt?v=4200000001" kind="captions" label="English" srclang="en">
+  <track src="circuit-v42.he.vtt?v=4200000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="circuit-v42.mp4" download>Download film</a></div>
+ <p id="v42-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v41-cinema" aria-labelledby="v41-film-title">
  <div class="row"><span id="v41-film-title">A call at mealtime</span><button id="v41-close" autofocus>Close</button></div>
  <video id="v41-film" playsinline controls preload="none" poster="assets/transfer-v41.jpg">
@@ -948,4 +1070,5 @@
 <script src="v39.js?v=3900000001" defer></script>
 <script src="v40.js?v=4000000001" defer></script>
 <script src="v41.js?v=4100000001" defer></script>
+<script src="v42.js?v=4200000001" defer></script>
 </body></html>

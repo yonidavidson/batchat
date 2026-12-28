@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:02.830
+Three models point to a threat display.
+
+00:00:03.020 --> 00:00:05.700
+So why does BatChat choose feeding?
+
+00:00:05.980 --> 00:00:08.140
+We picked 16 feeding calls
+
+00:00:08.140 --> 00:00:10.530
+where the two neural networks disagreed,
+
+00:00:10.590 --> 00:00:12.260
+and combined their scores.
+
+00:00:12.560 --> 00:00:15.010
+Follow the gold line for feeding,
+
+00:00:15.010 --> 00:00:17.140
+and the purple one for threat.
+
+00:00:17.490 --> 00:00:20.840
+The first network scans 28 frequency bands
+
+00:00:20.840 --> 00:00:23.820
+across 64 slices of each call.
+
+00:00:24.070 --> 00:00:28.130
+Three layers pick up patterns
+in the changing sound.
+
+00:00:28.350 --> 00:00:32.300
+A second path compares it
+with earlier calls.
+
+00:00:32.450 --> 00:00:34.920
+Together, they give feeding a score
+
+00:00:34.920 --> 00:00:37.620
+of nearly 79 percent.
+
+00:00:37.890 --> 00:00:41.410
+The other network looks back 12 calls.
+
+00:00:41.560 --> 00:00:45.650
+Watch its 32 memory units
+update at each step.
+
+00:00:45.980 --> 00:00:48.780
+It combines that memory
+with the current call
+
+00:00:48.820 --> 00:00:52.390
+and gives threat display nearly 74 percent.
+
+00:00:53.190 --> 00:00:55.730
+Two more models favour threat.
+
+00:00:56.010 --> 00:00:58.680
+The decision trees favour sleep.
+
+00:00:59.060 --> 00:01:02.990
+But every model sends
+all four scores forward.
+
+00:01:03.220 --> 00:01:04.800
+Even the ones that lost.
+
+00:01:05.060 --> 00:01:07.880
+We combine them with
+a weighted geometric mean.
+
+00:01:08.070 --> 00:01:10.990
+The trees carry half the weight
+of each other model.
+
+00:01:11.270 --> 00:01:14.590
+Threat still leads by 10 percentage points.
+
+00:01:14.860 --> 00:01:17.320
+Then we apply a preset adjustment.
+
+00:01:17.510 --> 00:01:20.630
+Feeding gets a boost.
+Threat gets a discount.
+
+00:01:20.980 --> 00:01:22.490
+The winner changes.
+
+00:01:22.690 --> 00:01:25.810
+Feeding now leads with 47 percent.
+
+00:01:26.080 --> 00:01:27.840
+That was our previous model.
+
+00:01:27.990 --> 00:01:30.670
+The new version goes one step further.
+
+00:01:30.810 --> 00:01:33.600
+It finds sounds that repeat in nearby calls,
+
+00:01:33.630 --> 00:01:36.470
+and checks predictions
+from the last 20 minutes.
+
+00:01:36.680 --> 00:01:39.130
+It also gives less weight to threats,
+
+00:01:39.130 --> 00:01:41.240
+and more to mating protests.
+
+00:01:41.450 --> 00:01:45.750
+We tested it on the same 2,733 calls.
+
+00:01:45.860 --> 00:01:48.540
+Without microphone labels
+or the time of day,
+
+00:01:48.550 --> 00:01:52.230
+mean recall rose from 67 to 72 percent.
+
+00:01:52.440 --> 00:01:55.660
+We recognised 609 feeding calls,
+
+00:01:55.660 --> 00:01:58.020
+up from 477.
+
+00:01:58.210 --> 00:02:00.080
+False sleep alerts fell,
+
+00:02:00.190 --> 00:02:03.250
+but we missed 49 more sleep interactions.
+
+00:02:03.560 --> 00:02:05.760
+The gain held when we excluded
+
+00:02:05.760 --> 00:02:08.400
+an entire training group that shared two bats.
+
+00:02:08.710 --> 00:02:10.900
+Knowing the microphone for every call
+
+00:02:10.900 --> 00:02:13.320
+raised the score to 85 percent.
+
+00:02:13.510 --> 00:02:15.280
+That could depend on the room.
+
+00:02:15.540 --> 00:02:19.310
+Could we do better
+without the microphone label?
+
+00:02:19.460 --> 00:02:22.220
+We compared the calling rate
+over the last two hours
+
+00:02:22.220 --> 00:02:25.060
+with the rate 7 to 14 hours earlier.
+
+00:02:25.250 --> 00:02:29.310
+Mean recall edged up
+to nearly 73 percent.
+
+00:02:29.440 --> 00:02:31.340
+We gained 78 sleep calls
+
+00:02:31.340 --> 00:02:33.240
+and lost 10 feeding calls.
+
+00:02:33.550 --> 00:02:35.470
+Then we tried group 8,
+
+00:02:35.550 --> 00:02:37.800
+recorded with a single microphone.
+
+00:02:37.940 --> 00:02:41.950
+None of its four bats had supplied
+training calls.
+
+00:02:42.090 --> 00:02:43.910
+Compared with model F,
+
+00:02:43.910 --> 00:02:45.920
+model X caught three more feeding calls
+
+00:02:45.920 --> 00:02:47.620
+and three fewer sleep calls.
+
+00:02:47.820 --> 00:02:50.350
+Both got 141 right,
+
+00:02:50.380 --> 00:02:53.080
+out of 187.
+
+00:02:53.560 --> 00:02:56.090
+Earlier tests informed these choices.
+
+00:02:56.160 --> 00:02:59.520
+We still need a fresh colony
+to see what carries over.
+
