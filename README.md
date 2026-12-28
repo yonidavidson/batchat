@@ -1,4 +1,16 @@
-# BatChat v42 · When the models disagree
+# BatChat v43 · Which calls matter?
+
+[Explore the winning model](https://yonidavidson.github.io/batchat/?v=43#winner43) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=43#winner43) · [Watch the film](https://yonidavidson.github.io/batchat/?v=43#v43-cinema) · [Full results](data/v43) · [Reproduce](tools/v43)
+
+[![BatChat v43 film](dist/assets/routing-v43.jpg)](https://yonidavidson.github.io/batchat/?v=43#v43-cinema)
+
+**We recognized 788 of 928 feeding interactions, up from 599.** The leading follow-up learned from earlier sounds in each room without new behavioral labels, time of day or microphone identity. Mean recall rose from 72.93% to **81.31%** across the two summer colonies. In colony 2 it rose from 62.06% to **73.78%**. The model corrected 317 previous mistakes and introduced 39.
+
+The planned combination of a 48-call Transformer, a learned mixer and acoustic self-supervision reached 78.67%. The strongest planned variant reached 80.04%. The follow-up winner P kept the original five models and the acoustic adaptation. See [where the Transformer looked](https://yonidavidson.github.io/batchat/?v=43#memory43) and [compare all 12 results](https://yonidavidson.github.io/batchat/?v=43#transfer43).
+
+P reached 75.72% after removing all of group 9 from training. In a separate one-microphone group it lost one correct decision. The original and refitted baselines differed on 83 calls, so we report both. These are previously studied groups. A test in new colonies is still needed.
+
+## BatChat v42 · When the models disagree
 
 [Try the interactive model](https://yonidavidson.github.io/batchat/?v=42#circuit42) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=42#circuit42) · [Watch the film](https://yonidavidson.github.io/batchat/?v=42#v42-cinema) · [Results](data/v42) · [Reproduce](tools/v42)
 

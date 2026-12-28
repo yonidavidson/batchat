@@ -1,0 +1,99 @@
+{
+  "arms": [
+    "C10",
+    "N",
+    "Q",
+    "T",
+    "R"
+  ],
+  "counts": {
+    "10": [
+      32,
+      169,
+      58,
+      569
+    ],
+    "16": [
+      305,
+      132,
+      25,
+      4233
+    ],
+    "17": [
+      276,
+      525,
+      50,
+      6422
+    ]
+  },
+  "params": 1765,
+  "seeds": [
+    4311,
+    4337
+  ],
+  "fixed": [
+    0.2222222222222222,
+    0.2222222222222222,
+    0.2222222222222222,
+    0.1111111111111111,
+    0.2222222222222222
+  ],
+  "learned_fraction": 0.6,
+  "targets": {
+    "1": {
+      "events": 3596,
+      "warmup": 407,
+      "mean": [
+        0.2340910033568005,
+        0.23445899553814917,
+        0.20948662232368342,
+        0.10700111562222529,
+        0.21496226315914208
+      ],
+      "sd": [
+        0.16294274100602743,
+        0.14219088468163782,
+        0.10598157515752787,
+        0.05898567227547569,
+        0.15453281074486386
+      ]
+    },
+    "2": {
+      "events": 7325,
+      "warmup": 213,
+      "mean": [
+        0.22467555321319618,
+        0.22645348840592103,
+        0.21117982642375718,
+        0.10396288406048348,
+        0.23372824789664015
+      ],
+      "sd": [
+        0.15871789513744652,
+        0.13820850853171698,
+        0.10837822180041284,
+        0.05915707107731939,
+        0.17018238972451552
+      ]
+    },
+    "8": {
+      "events": 268,
+      "warmup": 110,
+      "mean": [
+        0.233678652095696,
+        0.21026564611221973,
+        0.2075950450992005,
+        0.09854691436641216,
+        0.24991374232647148
+      ],
+      "sd": [
+        0.1592546570506316,
+        0.1266724541442637,
+        0.1118973328349936,
+        0.05535168873663763,
+        0.17083490458531886
+      ]
+    }
+  },
+  "method": "35→32→16→5 MLP with GELU and softmax, fit on the post-week intersection of held-out source proxies. Inputs per path are four scaled log probabilities, normalized entropy, peak probability and L1 distance from the mean prediction. AdamW, 12 epochs, equal expected mass per group and class. Cross-entropy on weighted log probabilities plus 0.08 KL(final weights || fixed). Mean of two routers blended with fixed weights. Aggregates cover all post-week events. Population SD. Parameter count per seed."
+}

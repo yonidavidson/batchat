@@ -1,0 +1,5 @@
+# Amendment after a failed reproduction check
+
+The scoring script stopped at its first baseline assertion before printing any new scores. On replay, N and T changed decisions despite using the documented package versions and seeds. For filtered summer groups, C10, Q and R had zero mismatches against v41. N had 106 and 234 respectively and T had 31 and 75. The fused X changed 25 and 58. Without room 9 the fused differences were 19 and 37. In group 8 they were 6 and 3 respectively. We have not established the underlying cause. These are disagreements, without regard to correctness.
+
+The exact reproduction condition in PLAN.md failed. We keep all v43 predictions unchanged and compare them against **both** the original X decisions from the private archive (primary, checked for exact scores) and the present same-run X refit, XR. Show both throughout. The secondary within-run comparison isolates the changes without attributing refit differences to v43. The resulting comparisons remain descriptive.
