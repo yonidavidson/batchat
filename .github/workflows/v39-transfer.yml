@@ -14,3 +14,36 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -u tools/v39/inventory39.py
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        volume: [101,102,103,104,105,106,201,202,203,204,205,206,207,208,209,210]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        if: matrix.volume >= 201
+        id: corpus
+        with:
+          path: raw/files${{ matrix.volume }}
+          key: four-bat-${{ matrix.volume }}-${{ hashFiles('tools/four/prepare.py','tools/four/inventory.py','tools/context/colony.py') }}
+      - uses: actions/setup-python@v5
+        if: matrix.volume < 201 || steps.corpus.outputs.cache-hit == 'true'
+        with:
+          python-version: '3.12'
+      - if: matrix.volume < 201 || steps.corpus.outputs.cache-hit == 'true'
+        run: |
+          pip install numpy==2.2.6 scipy==1.15.3
+          python -u tools/v39/prepare39.py ${{ matrix.volume }}
+      - uses: actions/upload-artifact@v4
+        if: matrix.volume < 201 || steps.corpus.outputs.cache-hit == 'true'
+        with:
+          name: acoustic-${{ matrix.volume }}
+          path: extract39/*.npz
+          if-no-files-found: error
+          retention-days: 1

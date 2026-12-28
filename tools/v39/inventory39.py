@@ -11,7 +11,7 @@ def inventory():
     for info,rows in index():
         if len(rows)!=1 or info[1] not in ('1','2'): continue
         r=rows[0]
-        if r[1]*r[2]<=0 or abs(r[1])==abs(r[2]):continue
+        # Summer annotations permit missing identity in either role.
         if r[3] in LABELS:
             counts[(info[1],info[3],r[1]>0)][r[3]]+=1
             vols[info[3]]+=1
