@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41','v42-film':'circuit-v42','v43-film':'routing-v43'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41','v42-film':'circuit-v42','v43-film':'routing-v43','v46-film':'batchat-v46'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film','v41-film','v42-film','v43-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film','v41-film','v42-film','v43-film','v46-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -159,6 +159,47 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
 // Replay both directions against the published matrices.
+// Verify the two training regimes and each slider stop against the public chart.
+const v46=id=>el('v46-'+id)
+const chart46=JSON.parse(fs.readFileSync('data/v46/v46.json'))
+const models46=JSON.parse(fs.readFileSync('data/v46/results.json')).models
+const pct46=x=>(100*x).toFixed(2)+'%'
+const num46=x=>x.toLocaleString('en-US')
+assert.equal(d.querySelector('h1').id,'v46-title')
+assert.equal(d.querySelectorAll('h1').length,1)
+assert.equal(v46('score').textContent,pct46(models46.T2['0'].all.accuracy))
+assert.equal(v46('film').querySelector('track[default]').srclang,'en')
+assert.equal(v46('acc').textContent,'95.05%')
+assert.equal(v46('cov').textContent,'73.95%')
+for(const row of v46('table').tBodies[0].rows){
+ const ref=models46[row.dataset.model]['0'].all
+ assert.deepEqual([...row.cells].slice(1).map(c=>c.textContent),[num46(ref.hits),pct46(ref.accuracy),pct46(ref.balanced)])
+}
+for(const t of ['target','no9']){
+ v46('training-'+t).click()
+ for(const g of ['all','g1','g2']){
+  v46('groups-'+g).click()
+  const r=chart46[t][g]
+  const m=[...v46('matrix').querySelectorAll('tbody td')].map(c=>c.textContent)
+  assert.deepEqual(m,[0,1,3].flatMap(k=>r.matrix[k].map(num46)))
+  for(const [i,cut] of chart46.cuts.entries()){
+   v46('cut').value=String(i)
+   v46('cut').dispatchEvent(new dom.window.Event('input'))
+   assert.equal(v46('value').textContent,cut.toFixed(2))
+   assert.equal(v46('acc').textContent,pct46(r.correct[i]/r.answered[i]))
+   assert.equal(v46('cov').textContent,pct46(r.answered[i]/r.total))
+   assert.deepEqual([...v46('key').querySelectorAll('bdi')].map(b=>b.textContent),[r.correct[i],r.answered[i]-r.correct[i],r.total-r.answered[i]].map(num46))
+   assert.deepEqual([...v46('bars').querySelectorAll('.v46-line bdi')].map(b=>b.textContent),
+    [0,1,3].map(k=>num46(r.acceptedClasses[i][k])+' / '+num46(r.acceptedClasses[0][k])))
+  }
+ }
+}
+for(const k of ['trees','R2','H2']){
+ v46('paths-'+k).click()
+ assert.equal(v46('paths-'+k).getAttribute('aria-pressed'),'true')
+ assert.equal(v46('paths').querySelectorAll('[aria-pressed=true]').length,1)
+ assert.ok(v46('detail').textContent.length>85)
+}
 // Every displayed v43 score and attention overview comes from public aggregates.
 const v43=id=>el('v43-'+id)
 const pct43=x=>(100*x).toFixed(2)+'%'
@@ -167,7 +208,7 @@ const read43=(t,name)=>JSON.parse(fs.readFileSync('data/v43/'+(t==='no9'?'no9/':
 assert.equal(v43('score').textContent,pct43(read43('filtered','results').summary.P.mean_ba))
 assert.equal(v43('film').querySelector('track[default]').srclang,'en')
 assert.equal(v43('models-P').getAttribute('aria-pressed'),'true')
-assert.equal(d.querySelector('h1').id,'v43-title')
+assert.equal(v43('title').tagName,'H2')
 assert.equal(v43('wire').hash,'#circuit42')
 for(const t of ['filtered','no9']){
  const {groups,summary,room8}=read43(t,'results')
@@ -663,6 +704,15 @@ assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v46-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v46-watch').textContent,/צפו בסרט/)
+for(const id of ['title','intro','method','errors','detail','warning','scoring'])assert.match(heb('v46-'+id).textContent,/[א-ת]/)
+heb('v46-groups-g2').click()
+assert.equal(heb('v46-acc').textContent,'93.27%')
+heb('v46-reset').click()
+assert.equal(heb('v46-acc').textContent,'83.98%')
+heb('v46-example').click()
+assert.equal(heb('v46-acc').textContent,'93.27%')
 assert.equal(heb('v43-film').querySelector('track[default]').srclang,'he')
 assert.equal(heb('v43-score').textContent,pct43(read43('filtered','results').summary.P.mean_ba))
 for(const id of ['title','intro','win','finding','protocol','summary','paired','separate','history','detail','caution'])assert.match(heb('v43-'+id).textContent,/[א-ת]/)

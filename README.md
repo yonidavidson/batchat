@@ -1,4 +1,25 @@
-# BatChat v43 · Which calls matter?
+# BatChat v46 · One model, two colonies
+
+[Explore the results](https://yonidavidson.github.io/batchat/?v=46#transfer46) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=46) · [Watch the film](https://yonidavidson.github.io/batchat/?v=46#v46-cinema) · [Inside the model](https://yonidavidson.github.io/batchat/?v=46#inside46) · [Aggregate results](data/v46) · [Verify the numbers](tools/v46)
+
+[![BatChat v46 · Can we identify the context of 95% of calls?](dist/assets/batchat-v46-poster.jpg)](https://yonidavidson.github.io/batchat/?lang=he&v=46#v46-cinema)
+
+**T2 correctly classified 2,383 of 2,733 bat calls (87.19%).** It reached 95.53% in colony 1 and 83.98% in colony 2. The model uses sound and prior activity without time of day, microphone ID or bat identity. A small attention network compares each call with up to 48 earlier calls. T2 blends those scores with two estimates based on activity history.
+
+We trained the transfer layer on one labeled summer colony, tested it on the other and exchanged their roles. The first week of each stream provided unlabeled calibration. This is a different protocol from v43. Both colonies have already influenced design decisions.
+
+| Test | Correct | Answered | Accuracy on answers |
+|---|---:|---:|---:|
+| All calls | 2,383 | 2,733 (100%) | 87.19% |
+| Minimum score 0.80 | 1,921 | 2,021 (73.95%) | 95.05% |
+
+The 95% goal on all calls remains open. At the 0.80 threshold, 712 calls went unanswered. Only 58.31% of mating protests received an answer. The [interactive threshold control](https://yonidavidson.github.io/batchat/?v=46#transfer46) shows this tradeoff by colony, training set and context.
+
+We compared ten new variants. The planned combination J reached 86.79%. T2 led on accuracy, gaining four correct answers over H2 (37 corrections and 33 new errors). R2 still had the best mean recall at 87.68%. The T2 gain over H2 was not significant in a two-sided colony sign-flip test (p = 1.00). Testing on independent colonies remains essential.
+
+The [66-second film](dist/batchat-v46.mp4) has Hebrew diagrams, English AI narration and captions in [Hebrew](dist/batchat-v46.he.vtt) and [English](dist/batchat-v46.en.vtt). The [animation source](tools/v46/render46.py) renders the silent visuals. Run `python3 tools/v46/verify.py` to check the published aggregates. The browser lab's original live classifier remains separate from this retrospective evaluation of pre-segmented calls.
+
+## BatChat v43 · Which calls matter?
 
 [Explore the winning model](https://yonidavidson.github.io/batchat/?v=43#winner43) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=43#winner43) · [Watch the film](https://yonidavidson.github.io/batchat/?v=43#v43-cinema) · [Full results](data/v43) · [Reproduce](tools/v43)
 

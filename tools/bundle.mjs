@@ -3,12 +3,12 @@ const read=name=>fs.readFileSync('dist/'+name,'utf8')
 const b64=name=>fs.readFileSync('dist/'+name).toString('base64')
 const data={classifier:JSON.parse(read('colony.json')),colonyPCM:b64('colony.pcm'),scenes:JSON.parse(read('scenes.json')),pairs:JSON.parse(read('pairs.json')),turns:b64('turns.bin'),calls:JSON.parse(read('calls.json')),results:JSON.parse(read('results.json')),experiments:JSON.parse(read('experiments.json')),wasm:b64('batchat.wasm')}
 let page=read('index.html').replace(/\?v=[0-9a-f]{10}(?=")/g,'')
-for(const css of ['style.css','v34.css','v35.css','v36.css','v37.css','v38.css','v39.css','v40.css','v41.css','v42.css','v43.css']){
+for(const css of ['style.css','v34.css','v35.css','v36.css','v37.css','v38.css','v39.css','v40.css','v41.css','v42.css','v43.css','v46.css']){
  page=page.replace('<link rel="stylesheet" href="'+css+'">',()=>'<style>'+read(css)+'</style>')
 }
 for(const pic of ['flight','leaf','forest','egypt'])page=page.replaceAll('assets/'+pic+'.png','data:image/png;base64,'+b64('assets/'+pic+'.png'))
 page=page.replace(/<meta property="og:image".*?>/,'')
-for(const js of ['language','acoustics','lab','research','forest','night','echo','features','call-audio','classify','v34','v35','v36','v37','v38','v39','v40','v41','v42','v43']){
+for(const js of ['language','acoustics','lab','research','forest','night','echo','features','call-audio','classify','v34','v35','v36','v37','v38','v39','v40','v41','v42','v43','v46']){
  const prefix=js==='lab'?'window.BAT_PACK='+JSON.stringify(data)+';\n':''
  page=page.replace('<script src="'+js+'.js" defer></script>',()=>'<script>'+prefix+read(js+'.js')+'</script>')
 }
@@ -36,4 +36,5 @@ embed('v40-film','update-v40.mp4','assets/update-v40.jpg','update-v40.en.vtt','u
 embed('v41-film','transfer-v41.mp4','assets/transfer-v41.jpg','transfer-v41.en.vtt','transfer-v41.he.vtt','BatChat-v41')
 embed('v42-film','circuit-v42.mp4','assets/circuit-v42.jpg','circuit-v42.en.vtt','circuit-v42.he.vtt','BatChat-v42')
 embed('v43-film','routing-v43.mp4','assets/routing-v43.jpg','routing-v43.en.vtt','routing-v43.he.vtt','BatChat-v43')
+embed('v46-film','batchat-v46.mp4','assets/batchat-v46-poster.jpg','batchat-v46.en.vtt','batchat-v46.he.vtt','BatChat-v46')
 fs.writeFileSync('release/BatChat.html',page)
