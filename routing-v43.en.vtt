@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:04.300
+How far back would you listen to
+make sense of a single bat call?
+
+00:00:04.700 --> 00:00:08.450
+Our earlier network
+followed the last 12 calls.
+
+00:00:08.800 --> 00:00:13.900
+This time, we gave a small
+Transformer up to 48.
+
+00:00:14.150 --> 00:00:18.350
+It knows which call came first,
+and how much time has passed.
+
+00:00:18.750 --> 00:00:21.600
+It never sees the time of day.
+
+00:00:22.800 --> 00:00:27.250
+The current call sends a
+query through two layers.
+
+00:00:27.500 --> 00:00:32.350
+In each layer, four attention
+heads weigh the earlier calls.
+
+00:00:32.650 --> 00:00:37.200
+In colony 2, the last 12 get
+about a third of the weight.
+
+00:00:37.550 --> 00:00:43.050
+That tells us where the network looks.
+Whether it helps is a separate question.
+
+00:00:44.250 --> 00:00:49.100
+For feeding, a second network learns
+from earlier calls, without new labels.
+
+00:00:49.500 --> 00:00:54.100
+Within 20 minutes, it learns
+to give similar scores.
+
+00:00:54.450 --> 00:01:00.200
+7 to 14 hours apart, it learns to
+avoid giving both calls high scores.
+
+00:01:00.550 --> 00:01:04.150
+It updates every 256 calls.
+
+00:01:04.750 --> 00:01:08.800
+A third network decides how much
+to trust each of five models.
+
+00:01:09.150 --> 00:01:12.850
+One follows changes inside a call.
+Another remembers a sequence.
+
+00:01:13.300 --> 00:01:19.400
+To train this router, we held back a group
+and asked the models to predict its calls.
+
+00:01:19.750 --> 00:01:24.850
+The router learns from those predictions,
+and adjusts the weights for each new call.
+
+00:01:25.750 --> 00:01:30.150
+Together, these changes turn
+our previous model, X, into H.
+
+00:01:30.450 --> 00:01:34.850
+We gave each model a week of
+unlabelled sound to calibrate.
+
+00:01:35.150 --> 00:01:39.800
+Then we scored the same 2,733 calls.
+
+00:01:40.100 --> 00:01:45.000
+Each of three behaviours counts
+equally, and so does each colony.
+
+00:01:45.680 --> 00:01:51.050
+Mean recall rose from 72.9% to 78.7%.
+
+00:01:51.400 --> 00:01:55.000
+Then a simpler follow-up reached 81.3%.
+
+00:01:55.320 --> 00:01:59.500
+We kept self-supervision, and
+dropped the Transformer and router.
+
+00:01:59.750 --> 00:02:04.100
+We trusted the adjustment only
+when earlier scores agreed.
+
+00:02:04.450 --> 00:02:09.050
+Without group 9 in training,
+recall fell to 75.7%.
+
+00:02:09.350 --> 00:02:12.150
+In group 8 we lost one correct call.
+
+00:02:12.350 --> 00:02:14.770
+We still need fresh colonies.
+
