@@ -1,4 +1,14 @@
-# BatChat v40 · The feeding puzzle
+# BatChat v41 · Feeding or resting?
+
+[Explore](https://yonidavidson.github.io/batchat/?v=41#transfer41) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=41#transfer41) · [Captioned film](https://yonidavidson.github.io/batchat/?v=41#v41-cinema) · [All results](data/v41) · [Reproduce](tools/v41)
+
+[![Watch the BatChat v41 film](dist/assets/transfer-v41.jpg)](https://yonidavidson.github.io/batchat/?v=41#v41-cinema)
+
+**Two small neural networks helped BatChat recognize 477 of 928 feeding calls, up from 230.** One reads a call's changing spectrum. The other uses the 12 preceding calls. Combined with three other models, mean recall rose from **55.34% to 67.44%** without time of day or microphone channel. Both summer colonies improved. The model found 136 more sleep interactions and 10 fewer mating protests.
+
+After excluding a training room where two summer bats once lived, the score was **60.65%**. A separate model with the microphone channel on every call reached 83.32% but fell to 57.72% when that room was removed. The channel can reveal the recording setup. These are retrospective comparisons on 2,733 calls in two previously tested groups. The gain needs confirmation in new colonies.
+
+## BatChat v40 · The feeding puzzle
 
 [Explore](https://yonidavidson.github.io/batchat/?v=40#transfer40) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=40#transfer40) · [Captioned film](https://yonidavidson.github.io/batchat/?v=40#v40-cinema) · [Full results](data/v40) · [Reproduce](tools/v40)
 

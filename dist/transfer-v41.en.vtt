@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.940
+Could a small neural network spot a bat
+calling during a meal?
+
+00:00:05.350 --> 00:00:08.160
+Our previous model recognised
+
+00:00:08.160 --> 00:00:10.890
+only one in four feeding calls.
+
+00:00:11.320 --> 00:00:13.660
+We tested a network that follows the sound
+
+00:00:13.660 --> 00:00:15.970
+through 64 slices of a call.
+
+00:00:16.320 --> 00:00:19.180
+It looks for changes across frequencies
+
+00:00:19.310 --> 00:00:22.190
+and compares the call with earlier sounds.
+
+00:00:23.040 --> 00:00:27.110
+The network trained on recordings
+from four groups of bats.
+
+00:00:27.510 --> 00:00:30.510
+We removed calls involving known participants
+
+00:00:30.510 --> 00:00:32.940
+from either summer test colony.
+
+00:00:33.270 --> 00:00:37.950
+In each test colony, a week of unlabelled
+sound gave us a reference.
+
+00:00:38.280 --> 00:00:42.700
+After that, we could use earlier calls
+and the gaps between them,
+
+00:00:42.830 --> 00:00:44.830
+without knowing the time of day.
+
+00:00:45.790 --> 00:00:48.240
+A second network looked back
+
+00:00:48.240 --> 00:00:50.740
+over a sequence of 12 earlier calls.
+
+00:00:51.110 --> 00:00:53.510
+We tested both networks on the same
+
+00:00:53.510 --> 00:00:56.290
+2,733 calls.
+
+00:00:56.570 --> 00:00:59.480
+We gave equal weight to three
+observed contexts,
+
+00:00:59.610 --> 00:01:00.950
+and to both colonies.
+
+00:01:01.380 --> 00:01:04.220
+The first network beat our previous model.
+
+00:01:04.450 --> 00:01:06.220
+The second fell short.
+
+00:01:06.490 --> 00:01:09.550
+We combined their predictions
+with three other models
+
+00:01:09.710 --> 00:01:11.890
+and gave feeding extra weight.
+
+00:01:12.190 --> 00:01:13.890
+Without the recording channel,
+
+00:01:13.890 --> 00:01:17.630
+mean recall rose from 55 to 67 percent.
+
+00:01:18.040 --> 00:01:21.410
+We caught twice as many feeding calls,
+and more sleep interactions,
+
+00:01:21.480 --> 00:01:23.590
+but missed 10 more mating protests.
+
+00:01:23.980 --> 00:01:27.850
+Then we asked which microphone
+picked up the call.
+
+00:01:28.210 --> 00:01:30.930
+During the first week, the network rated
+
+00:01:30.930 --> 00:01:34.940
+calls from one channel more likely
+to be feeding calls.
+
+00:01:35.350 --> 00:01:37.660
+Using the channel just for that week
+
+00:01:37.850 --> 00:01:40.130
+gave us 76 percent.
+
+00:01:40.560 --> 00:01:42.730
+Keeping it for every prediction
+
+00:01:42.780 --> 00:01:45.750
+brought mean recall to 83 percent.
+
+00:01:46.170 --> 00:01:50.420
+That advantage could depend on where
+the microphones were placed.
+
+00:01:50.740 --> 00:01:53.150
+Leaving group 9 out of training
+
+00:01:53.150 --> 00:01:56.140
+switched the preferred channel in colony 1.
+
+00:01:56.390 --> 00:01:59.860
+The channel model fell to 58 percent.
+
+00:02:00.110 --> 00:02:01.510
+Without the channel,
+
+00:02:01.510 --> 00:02:05.470
+we still beat the previous model
+in both colonies.
+
+00:02:06.290 --> 00:02:10.960
+The real test is a fresh colony
+with a different recording setup.
+

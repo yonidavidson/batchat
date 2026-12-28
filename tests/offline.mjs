@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film','v41-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -159,6 +159,44 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
 // Replay both directions against the published matrices.
+const v41=k=>el('v41-'+k)
+const report41=JSON.parse(fs.readFileSync('data/v41/results.json'))
+const pct41=v=>(100*v).toFixed(2)+'%'
+assert.equal(v41('score').textContent,pct41(report41.summary.F.mean_ba))
+assert.equal(v41('film').querySelector('track[default]').srclang,'en')
+for(const g of ['1','2','all']){
+ v41('groups-'+g).click()
+ assert.equal(v41('groups-'+g).getAttribute('aria-pressed'),'true')
+ for(const k of Object.keys(report41.summary)){
+  v41('models-'+k).click()
+  assert.equal(v41('models-'+k).getAttribute('aria-pressed'),'true')
+  const r=g==='all'?report41.summary[k]:report41.groups[g][k]
+  assert.equal(v41('models-'+k).querySelector('b').textContent,pct41(g==='all'?r.mean_ba:r.ba))
+  for(const i of [0,1,3]){
+   const row=v41('bars').querySelector('[data-context="'+i+'"]')
+   const count=r.matrix[i][i],total=r.matrix[i].reduce((x,y)=>x+y,0)
+   assert.equal(row.querySelector('b').textContent,pct41(count/total))
+   assert.equal(row.querySelector('small').textContent,count.toLocaleString('en-US')+' / '+total.toLocaleString('en-US'))
+  }
+  assert.deepEqual([...v41('sleep').querySelectorAll('strong')].map(s=>s.textContent),[r.sleep_tp,r.sleep_fp].map(n=>n.toLocaleString('en-US')))
+  assert.ok(v41('count').textContent.includes(r.correct.toLocaleString('en-US')))
+  assert.deepEqual([...v41("missed").querySelectorAll("bdi")].map(el=>el.textContent),[r.matrix[0][1]+r.matrix[0][2]+r.matrix[0][3],r.matrix[0][3],r.matrix[0][1],r.matrix[0][2]].map(n=>n.toLocaleString("en-US")))
+ }
+}
+const diag41=JSON.parse(fs.readFileSync('data/v41/diagnostics.json'))
+for(const k of ['minus_both','channel_rule','reversed_M']){
+ assert.ok(v41('limit').textContent.includes(pct41(diag41.summary[k].mean_ba)))
+}
+assert.ok(v41('limit').textContent.includes((100*(report41.summary.F.mean_ba-diag41.summary.minus_both.mean_ba)).toFixed(2)))
+assert.ok(v41('limit').textContent.includes('p = '+diag41.colony_sign_flip.two_sided.toFixed(2)))
+const omitted41=Object.values(report41.leave_one_week_out_delta_pp).map(row=>row.F)
+for(const v of [Math.min(...omitted41),Math.max(...omitted41)])assert.ok(v41('limit').textContent.includes(v.toFixed(2)))
+const control41=JSON.parse(fs.readFileSync('data/v41/no9/results.json'))
+for(const value of [control41.summary.F.mean_ba,control41.groups['1'].F.ba,control41.groups['2'].F.ba,control41.summary.M.mean_ba]){
+ assert.ok(v41('control').textContent.includes(pct41(value)))
+}
+assert.ok(v41('control').textContent.includes(String(control41.summary.F.matrix[0][0])))
+
 const v40=k=>el('v40-'+k)
 const report40=JSON.parse(fs.readFileSync('data/v40/results.json'))
 const pct40=v=>(100*v).toFixed(2)+'%'
@@ -455,6 +493,9 @@ assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v41-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v41-title').textContent,/[א-ת]/)
+assert.equal(heb('v41-score').textContent,pct41(report41.summary.F.mean_ba))
 assert.equal(heb('v40-film').querySelector('track[default]').srclang,'he')
 assert.match(heb('v40-title').textContent,/צליל/)
 assert.equal(heb('v40-score').textContent,pct40(report40.summary.C10.mean_ba))
