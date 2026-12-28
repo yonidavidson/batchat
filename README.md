@@ -1,4 +1,16 @@
-# BatChat v41 · Feeding or resting?
+# BatChat v42 · When the models disagree
+
+[Try the interactive model](https://yonidavidson.github.io/batchat/?v=42#circuit42) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=42#circuit42) · [Watch the film](https://yonidavidson.github.io/batchat/?v=42#v42-cinema) · [Results](data/v42) · [Reproduce](tools/v42)
+
+[![BatChat v42 film](dist/assets/circuit-v42.jpg)](https://yonidavidson.github.io/batchat/?v=42#v42-cinema)
+
+**Two small neural networks disagreed on 1,574 of 2,733 summer calls.** One reads the changing spectrum inside the call. The other remembers the 12 calls that came before. See their internal activity, then mute any of five model paths to discover how their four scores change the result.
+
+The strongest planned model without the hour or channel identity reached 72.14% mean recall, up from 67.44%. A follow-up using earlier call rates reached **72.93%**. It identified 599 feeding calls and 1,072 sleep-cluster interactions, up from 477 and 1,043. After removing the entire training room with two shared residents the score was 66.92%. A separate test using the microphone channel for every call reached 85.07%.
+
+These summer colonies had been evaluated before. In a separate single-microphone group, both the previous and follow-up systems got 141 of 187 calls right. The follow-up recognized three more feeding interactions and three fewer sleep interactions. The [full comparison](data/v42) explains why the results are specific to this archive.
+
+## BatChat v41 · Feeding or resting?
 
 [Explore](https://yonidavidson.github.io/batchat/?v=41#transfer41) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=41#transfer41) · [Captioned film](https://yonidavidson.github.io/batchat/?v=41#v41-cinema) · [All results](data/v41) · [Reproduce](tools/v41)
 

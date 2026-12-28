@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41','v42-film':'circuit-v42'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film','v41-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film','v39-film','v40-film','v41-film','v42-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -159,6 +159,102 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
 // Replay both directions against the published matrices.
+const v42=k=>el('v42-'+k)
+const replay42=path=>JSON.parse(fs.readFileSync('data/v42/'+path+'.json'))
+const report42=replay42('results')
+const pct42=v=>(100*v).toFixed(2)+'%'
+assert.equal(v42('score').textContent,pct42(replay42('extra/results').summary.X.mean_ba))
+assert.equal(v42('film').querySelector('track[default]').srclang,'en')
+for(const training of ['filtered','no9']){
+ const report42=replay42(training==='filtered'?'results':'no9/results')
+ v42('training-'+training).click()
+ assert.equal(v42('training-'+training).getAttribute('aria-pressed'),'true')
+ for(const g of ['1','2','all']){
+ v42('groups-'+g).click()
+ assert.equal(v42('groups-'+g).getAttribute('aria-pressed'),'true')
+ for(const k of Object.keys(report42.summary)){
+  v42('models-'+k).click()
+  assert.equal(v42('models-'+k).getAttribute('aria-pressed'),'true')
+  const r=g==='all'?report42.summary[k]:report42.groups[g][k]
+  assert.equal(v42('models-'+k).querySelector('b').textContent,pct42(g==='all'?r.mean_ba:r.ba))
+  for(const i of [0,1,3]){
+   const row=v42('bars').querySelector('[data-context="'+i+'"]')
+   const count=r.matrix[i][i],total=r.matrix[i].reduce((x,y)=>x+y,0)
+   assert.equal(row.querySelector('b').textContent,pct42(count/total))
+   assert.equal(row.querySelector('small').textContent,count.toLocaleString('en-US')+' / '+total.toLocaleString('en-US'))
+  }
+  assert.deepEqual([...v42('sleep').querySelectorAll('strong')].map(s=>s.textContent),[r.sleep_tp,r.sleep_fp].map(n=>n.toLocaleString('en-US')))
+  assert.ok(v42('count').textContent.includes(r.correct.toLocaleString('en-US')))
+  assert.deepEqual([...v42("missed").querySelectorAll("bdi")].map(el=>el.textContent),[r.matrix[0][1]+r.matrix[0][2]+r.matrix[0][3],r.matrix[0][3],r.matrix[0][1],r.matrix[0][2]].map(n=>n.toLocaleString("en-US")))
+ }
+}
+}
+const example42=replay42('example')
+const extension42=replay42('extension')
+const percent42=a=>a.map(x=>(x*100).toFixed(1)+'%')
+const output42=()=>[...v42('output').querySelectorAll('b')].map(n=>n.textContent)
+for(const [k,a] of Object.entries(example42.scores)){
+ v42('node-'+k).click()
+ assert.deepEqual(output42(),percent42(a))
+}
+assert.equal(v42('maps').querySelectorAll('rect').length,16*48+12*32)
+const inputs42=Object.keys(example42.weights)
+for(let mask=1;mask<32;mask++){
+ const enabled=inputs42.filter((_,i)=>mask&(1<<i))
+ v42('reset').click()
+ for(const k of inputs42)if(!enabled.includes(k))v42('mute-'+k).click()
+ const powers=enabled.reduce((n,k)=>n+example42.weights[k],0)
+ const pool=[0,1,2,3].map(j=>enabled.reduce((p,k)=>p*Math.pow(example42.scores[k][j],example42.weights[k]/powers),1))
+ const adjust=pool.map((p,j)=>p*[1.6,1,.75,1][j])
+ for(const [name,arr] of [['U',pool],['F',adjust]]){
+  const z=arr.reduce((x,y)=>x+y,0)
+  v42('node-'+name).click()
+  assert.deepEqual(output42(),percent42(arr.map(v=>v/z)))
+ }
+ for(const [k,a] of Object.entries(extension42.scores)){
+  assert.equal(v42('extendScores').querySelector('[data-stage="'+k+'"] b').textContent,pct42(a[0]))
+ }
+ if(enabled.length===1)assert.ok(v42('mute-'+enabled[0]).disabled)
+}
+v42('node-N').click()
+v42('back').click()
+assert.ok(v42('back').disabled)
+v42('next').click()
+assert.equal(v42('node-Q').getAttribute('aria-pressed'),'true')
+const votes42=replay42('diagnostics').network_votes
+assert.ok(v42('mapIntro').textContent.includes(votes42.disagree.n.toLocaleString('en-US')))
+const excluded42=replay42('no9/results')
+assert.ok(v42('control').textContent.includes(pct42(excluded42.summary.J.mean_ba)))
+assert.ok(v42('limit').textContent.includes(pct42(excluded42.summary.L.mean_ba)))
+assert.ok(v42('intro').textContent.includes(pct42(report42.summary.L.mean_ba)))
+assert.ok(v42('context').textContent.includes(pct42(report42.summary.S.mean_ba)))
+assert.ok(v42('context').textContent.includes(pct42(report42.summary.P.mean_ba)))
+const disputed42=votes42.disagree
+for(const n of [disputed42.feed,disputed42.feed_J,disputed42.feed_F,disputed42.feed_J-disputed42.feed_F]){
+ assert.ok(v42('disagreement').textContent.includes(String(n)))
+}
+for(const training of ['no9','filtered']){
+ const r=replay42((training==='filtered'?'':'no9/')+'extra/results')
+ v42('later-'+training).click()
+ assert.equal(v42('later-'+training).getAttribute('aria-pressed'),'true')
+ for(const k of ['J','X','W','Y','D','E','L']){
+  const row=v42('more').querySelector('[data-model="'+k+'"]')
+  const a=r.groups['1'][k],b=r.groups['2'][k]
+  assert.deepEqual([...row.querySelectorAll('td')].map(cell=>cell.textContent),[pct42(a.ba),pct42(b.ba),pct42(r.summary[k].mean_ba),b.sleep_tp.toLocaleString('en-US')])
+ }
+ assert.ok(v42('answer').textContent.includes(pct42(r.summary.X.mean_ba)))
+}
+const room8report=replay42('room8')
+for(const t of ['no9','filtered']){
+ v42('room-'+t).click()
+ assert.equal(v42('room-'+t).getAttribute('aria-pressed'),'true')
+ for(const [k,m] of Object.entries(room8report.regimes[t])){
+  const row=v42('roomTable').querySelector('[data-model="'+k+'"]')
+  assert.deepEqual([...row.querySelectorAll('td')].map(n=>n.textContent),[m.matrix[0][0]+' / '+m.support[0],m.sleep_tp+' / '+m.support[3],pct42(m.feeding_sleep_mean)])
+  if(k==='F'||k==='X')assert.ok(v42('roomAnswer').textContent.includes(String(m.correct)))
+ }
+}
+
 const v41=k=>el('v41-'+k)
 const report41=JSON.parse(fs.readFileSync('data/v41/results.json'))
 const pct41=v=>(100*v).toFixed(2)+'%'
@@ -493,6 +589,9 @@ assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v42-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v42-title').textContent,/[א-ת]/)
+assert.equal(heb('v42-score').textContent,pct42(replay42('extra/results').summary.X.mean_ba))
 assert.equal(heb('v41-film').querySelector('track[default]').srclang,'he')
 assert.match(heb('v41-title').textContent,/[א-ת]/)
 assert.equal(heb('v41-score').textContent,pct41(report41.summary.F.mean_ba))
