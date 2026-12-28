@@ -6,7 +6,7 @@ import fs from 'node:fs'
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
  let page=fs.readFileSync('release/BatChat.html','utf8')
- const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37'}
+ const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
   const at=page.indexOf(start)
@@ -87,7 +87,7 @@ el('forward').click()
 assert.match(el('progress').textContent,/23\.0/)
 el('restart').click()
 assert.equal(el('heading').textContent,'0°')
-for(const movie of ['film','v34-film','v35-film','v36-film','v37-film']){
+for(const movie of ['film','v34-film','v35-film','v36-film','v37-film','v38-film']){
  const player=el(movie)
  assert.ok(player.getAttribute('src').startsWith('data:video/mp4'))
  assert.ok(player.getAttribute('poster').startsWith('data:image/jpeg'))
@@ -159,6 +159,34 @@ for(const [button,key] of [['shift','shifted'],['real','combined']]){
   ['16','17'].map(group=>balanced(v35Results[group][key],v35Results[group].total).toFixed(1)+'%'))
 }
 // Replay both directions against the published matrices.
+const v38=k=>el('v38-'+k)
+const report38=JSON.parse(fs.readFileSync('data/v38/comparison.json'))
+assert.equal(v38('score').textContent,(100*report38.summary.E.mean_ba).toFixed(2)+'%')
+const replay38=JSON.parse(fs.readFileSync('data/v38/online.json'))
+for(const key of ['D','E']){
+ const dirs=['16','17'].map(g=>replay38[g][key])
+ assert.ok(v38('controls').textContent.includes((50*(dirs[0].ba+dirs[1].ba)).toFixed(2)+'%'))
+ assert.ok(v38('controls').textContent.includes((dirs[0].sleep_fp+dirs[1].sleep_fp).toLocaleString('en-US')))
+}
+assert.equal(v38('film').querySelector('track[default]').srclang,'en')
+for(const g of ['16','17','all']){
+ v38(g).click()
+ for(const k of ['S','E']){
+  v38(k).click()
+  assert.equal(v38(k).getAttribute('aria-pressed'),'true')
+  const r=g==='all'?report38.summary[k]:report38.groups[g][k]
+  assert.equal(v38(k).querySelector('strong').textContent,(100*(r.mean_ba||r.ba)).toFixed(2)+'%')
+  for(const [key,count] of [['fp',r.sleep_fp],['feed',r.feed_sleep||r.matrix[0][3]],['tp',r.sleep_tp]]){
+   const observed=v38('bars').querySelector('[data-measure="'+key+'"] .v38-band:last-child strong')
+   assert.equal(observed.textContent,count.toLocaleString('en-US'))
+  }
+ }
+}
+for(const k of ['S','E']){
+ assert.ok(v38('test').textContent.includes(report38.weeks1[k].holm2.toFixed(k==='E'?6:4)))
+ assert.ok(v38('test').textContent.includes(report38.weeks2[k].holm2.toFixed(4)))
+}
+
 const v37=k=>el('v37-'+k)
 const report37=JSON.parse(fs.readFileSync('data/v37/results.json'))
 assert.equal(v37('score').textContent,'70.71%')
@@ -364,6 +392,11 @@ assert.equal(doc.documentElement.lang,'he')
 assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v38-film').querySelector('track[default]').srclang,'he')
+assert.match(heb('v38-title').textContent,/אכילה/)
+assert.match(heb('v38-intro').textContent,/780/)
+assert.match(heb('v38-controls').textContent,/54[.]97%/)
+assert.match(heb('v38-test').textContent,/0.000019/)
 assert.match(heb('v37-title').textContent,/המושבה/)
 assert.match(heb('v37-intro').textContent,/3,101/)
 heb('v37-17').click()

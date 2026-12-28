@@ -1,4 +1,14 @@
-# BatChat v37 · The rhythm of a colony
+# BatChat v38 · Feeding or resting?
+
+[Explore in English](https://yonidavidson.github.io/batchat/?v=38#specialist) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=38#specialist) · [Film](https://yonidavidson.github.io/batchat/context-v38.mp4) · [English captions](dist/context-v38.en.vtt) · [כתוביות בעברית](dist/context-v38.he.vtt) · [Results and limitations](data/v38) · [Reproduce](tools/v38)
+
+[![BatChat v38 film](dist/assets/context-v38.jpg)](https://yonidavidson.github.io/batchat/?v=38#specialist)
+
+**Could we stop mistaking feeding for interactions in a resting group?** A 64-call Transformer and a specialist network improved mean four-class balanced accuracy from 46.37% to 48.58% on 14,186 recordings. Adding labeled examples from the training group raised it to **55.43%**, with 780 fewer false sleep alerts and 95 fewer correct sleep detections. The expanded model gained in 20 of 21 weeks (paired Holm p = 0.000019). We used the same two groups again. Testing a new colony remains an open question.
+
+In a follow-up replay, calibration based on earlier calls gave 54.97% without future recordings or the hour of day. In a separate offline search on the original calls, we found **3,327 of 4,259** sleep interactions in group 16 with 64 false alerts. That search used later calls too. The statistical comparison applies only to the 14,186-call study.
+
+## BatChat v37 · The rhythm of a colony
 
 [Explore in English](https://yonidavidson.github.io/batchat/?v=37) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=37) · [Watch the film](https://yonidavidson.github.io/batchat/transfer-v37.mp4) · [English captions](dist/transfer-v37.en.vtt) · [כתוביות בעברית](dist/transfer-v37.he.vtt) · [Evidence, limitations and code](data/v37/README.md)
 
