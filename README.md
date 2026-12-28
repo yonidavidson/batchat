@@ -1,4 +1,14 @@
-# BatChat v39 · Listening to two new colonies
+# BatChat v40 · The feeding puzzle
+
+[Explore](https://yonidavidson.github.io/batchat/?v=40#transfer40) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=40#transfer40) · [Captioned film](https://yonidavidson.github.io/batchat/?v=40#v40-cinema) · [Full results](data/v40) · [Reproduce](tools/v40)
+
+[![BatChat v40 film](dist/assets/update-v40.jpg)](https://yonidavidson.github.io/batchat/?v=40#v40-cinema)
+
+**How often does a feeding call sound like a sleep interaction?** In our previous summer test the model made that mistake 596 times. A combination of frequency bands, recent acoustic history and extra training examples from colony 10 cut that count to 333. The largest improvement was in recognizing mating protests.
+
+On the same 2,733 calls from two summer colonies, the highest mean recall rose from **40.26% to 55.34%**. The new combination made 480 fewer false sleep predictions and missed 93 more sleep interactions. The model using only the original training groups reached 43.43%. After a week of unlabeled calibration we used only current and earlier sound, with no time of day. This retrospective comparison scores three observed contexts with all four outputs active. It cannot establish performance in new populations.
+
+## BatChat v39 · Listening to two new colonies
 
 [Explore](https://yonidavidson.github.io/batchat/?v=39#transfer39) · [עברית](https://yonidavidson.github.io/batchat/?lang=he&v=39#transfer39) · [Watch with captions](https://yonidavidson.github.io/batchat/?v=39#v39-cinema) · [Results and limitations](data/v39) · [Reproduce](tools/v39)
 
