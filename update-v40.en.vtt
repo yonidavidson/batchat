@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:04.120
+Can we tell feeding calls from calls
+in a sleeping group?
+
+00:00:04.650 --> 00:00:08.340
+In our last test, the model
+often confused the two.
+
+00:00:08.740 --> 00:00:11.730
+It labelled nearly two thirds
+of the feeding calls
+
+00:00:11.730 --> 00:00:14.730
+as interactions in a resting group.
+
+00:00:15.500 --> 00:00:19.860
+We revisited the same two summer colonies,
+with the same rules.
+
+00:00:20.350 --> 00:00:23.710
+Neither colony supplied
+any training labels.
+
+00:00:24.450 --> 00:00:28.710
+We used the first week to learn
+how each colony sounded.
+
+00:00:29.230 --> 00:00:33.480
+Then we used earlier calls and the gaps
+between them, without the time of day.
+
+00:00:34.270 --> 00:00:36.990
+Of the four possible answers,
+
+00:00:36.990 --> 00:00:39.760
+only three appeared in the test recordings.
+
+00:00:40.310 --> 00:00:43.310
+Every prediction of a threat display
+counted as an error.
+
+00:00:43.840 --> 00:00:46.880
+We gave each of the three observed
+situations equal weight,
+
+00:00:46.880 --> 00:00:49.100
+and did the same for the two colonies.
+
+00:00:50.160 --> 00:00:54.260
+We compared each call with earlier sounds
+and measured how often the bats called.
+
+00:00:54.660 --> 00:00:58.610
+With the original training groups,
+mean recall rose from 40 to 43 percent.
+
+00:00:59.140 --> 00:01:01.840
+Then we added labelled calls
+from a third training colony,
+
+00:01:01.840 --> 00:01:04.060
+and combined two views of each sound.
+
+00:01:04.440 --> 00:01:06.180
+One tracked changes over time.
+
+00:01:06.180 --> 00:01:08.650
+The other measured energy
+across frequencies.
+
+00:01:09.250 --> 00:01:13.160
+This combination scored highest
+among the approaches we planned.
+
+00:01:13.710 --> 00:01:16.340
+Mean recall reached 55 percent.
+
+00:01:16.340 --> 00:01:18.410
+Both summer colonies improved.
+
+00:01:19.070 --> 00:01:21.390
+Fewer feeding calls
+were mistaken for sleep.
+
+00:01:21.390 --> 00:01:24.670
+The biggest gain came
+in recognising mating protests.
+
+00:01:25.740 --> 00:01:30.900
+We caught 268 of them, up from 69.
+
+00:01:31.630 --> 00:01:34.970
+We also cut false sleep alerts
+by more than half,
+
+00:01:34.970 --> 00:01:38.220
+but missed 93 more sleep interactions.
+
+00:01:38.780 --> 00:01:43.100
+These are the same two test colonies,
+from one research archive.
+
+00:01:43.530 --> 00:01:47.030
+We still need fresh recordings
+to see how well this holds up.
+
