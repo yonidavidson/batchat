@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · Which calls matter?</title>
-<meta property="og:title" content="BatChat · Which calls matter?">
-<meta property="og:description" content="BatChat reached 81.31% mean recall on two summer colonies in an exploratory follow-up. See how the model learns from earlier bat calls without the time of day or microphone ID.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/routing-v43.jpg">
+<title>BatChat · One model, two colonies</title>
+<meta property="og:title" content="BatChat · One model, two colonies">
+<meta property="og:description" content="BatChat classified 2,383 of 2,733 bat calls correctly across two summer colonies. Explore how leaving uncertain calls unanswered changes accuracy and coverage.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/batchat-v46-poster.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="BatChat reached 81.31% mean recall on two summer colonies in an exploratory follow-up. See how the model learns from earlier bat calls without the time of day or microphone ID.">
+<meta name="description" content="BatChat classified 2,383 of 2,733 bat calls correctly across two summer colonies. Explore how leaving uncertain calls unanswered changes accuracy and coverage.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
 <link rel="stylesheet" href="v35.css?v=3500000001">
@@ -19,29 +19,30 @@
 <link rel="stylesheet" href="v41.css?v=4100000001">
 <link rel="stylesheet" href="v42.css?v=4200000001">
 <link rel="stylesheet" href="v43.css?v=4300000001">
+<link rel="stylesheet" href="v46.css?v=4600000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#transfer43">Results</a><a href="#circuit42" id="v42-nav">Inside the model</a><a href="#v42">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#transfer46">Results</a><a href="#inside46" id="v42-nav">Inside the model</a><a href="#v43">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v43-title">
+ <section id="home" aria-labelledby="v46-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v43</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v43-title">Which calls <em>matter?</em></h1>
-   <p id="v43-intro">We recognized 788 of 928 feeding calls, up from 599. Our best follow-up model learned from unlabeled sounds and gaps between calls, without the time of day or microphone ID.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v46</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v46-title">One model, <em>two colonies.</em></h1>
+   <p id="v46-intro">Can a model learn the context of a bat call in one colony and recognize it in another? Using sound and gaps between calls, without time of day, T2 reached 95.53% accuracy in colony 1 and 83.98% in colony 2.</p>
    <div class="v34-outcome">
-    <strong id="v43-score" dir="ltr">81.31%</strong>
-    <div><b id="v43-scoreTitle">Mean recall · exploratory P</b><span id="v43-gain">2,733 calls · 72.93% in v42</span></div>
+    <strong id="v46-score" dir="ltr">87.19%</strong>
+    <div><b id="v46-scoreTitle">Accuracy on all calls</b><span id="v46-gain">2,383 of 2,733 correct · T2</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v43-watch" aria-describedby="v43-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">2:15</small></button>
-    <a class="textButton" href="#transfer43">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v46-watch" aria-describedby="v46-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:06</small></button>
+    <a class="textButton" href="#transfer46">Explore results <span aria-hidden="true">↓</span></a>
    </div>
-   <a id="v43-jump" href="#winner43">How did model P learn? ↓</a>
+   <a id="v46-jump" href="#inside46">How do the models work together? ↓</a>
   </div>
   <button id="v36-listen" type="button" aria-pressed="false" aria-label="Play a sleep cluster call at half speed">
    <span class="sample-icon" aria-hidden="true"><i class="play"></i></span>
@@ -54,6 +55,79 @@
     <span class="sample-meta"><span id="v36-sample-title">Sleep cluster · Group 17</span><span>½ speed</span></span>
    </span>
   </button>
+ </section>
+ <div class="wrap study v46-study">
+  <section id="transfer46" aria-labelledby="v46-question">
+   <div class="kicker" id="v46-k1"></div>
+   <h2 id="v46-question"></h2>
+   <p id="v46-lead" class="v46-lead"></p>
+   <div id="v46-controls">
+    <div class="v34-toggle" role="group" id="v46-groups"></div>
+    <div class="v34-toggle" role="group" id="v46-training"></div>
+   </div>
+   <div class="v46-panel">
+    <div class="v46-dial">
+     <div class="v46-line"><label for="v46-cut" id="v46-label"></label><output id="v46-value" for="v46-cut" dir="ltr"></output></div>
+     <input type="range" id="v46-cut" min="0" max="9" step="1" value="5" aria-describedby="v46-warning">
+     <div class="v46-line v46-endpoints"><span id="v46-all"></span><span id="v46-few"></span></div>
+     <div id="v46-shortcuts"><button id="v46-reset" type="button"></button><button id="v46-example" type="button"></button></div>
+    </div>
+    <div id="v46-readout" aria-live="polite" aria-atomic="true">
+     <div class="v46-metrics">
+      <div><span id="v46-a"></span><strong id="v46-acc" dir="ltr"></strong></div>
+      <div><span id="v46-c"></span><strong id="v46-cov" dir="ltr"></strong></div>
+     </div>
+     <div class="v46-track" id="v46-track" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="v46-key" id="v46-key"></div>
+     <p id="v46-text"></p>
+    </div>
+    <div id="v46-classes"><h3 id="v46-which"></h3><div id="v46-bars"></div></div>
+   </div>
+   <p class="v34-fine" id="v46-warning"></p>
+   <details id="v46-breakdown"><summary id="v46-show"></summary><div id="v46-matrix"></div><p id="v46-misread"></p></details>
+  </section>
+  <section id="inside46" aria-labelledby="v46-inside">
+   <div class="kicker" id="v46-k2"></div>
+   <h2 id="v46-inside"></h2>
+   <p id="v46-method" class="v46-lead"></p>
+   <div class="v46-circuit">
+    <div id="v46-paths" role="group"></div>
+    <div class="v46-feed" aria-hidden="true" dir="ltr">
+     <svg viewBox="0 0 150 300" preserveAspectRatio="none" fill="none"><path d="M0 45 C90 45 55 150 150 150"/><path d="M0 150 H150"/><path d="M0 255 C90 255 55 150 150 150"/></svg>
+     <span>T2</span>
+    </div>
+    <div id="v46-detail" aria-live="polite" aria-atomic="true"></div>
+   </div>
+   <p id="v46-mix" class="v34-fine"></p>
+  </section>
+  <section id="compare46" aria-labelledby="v46-results">
+   <div class="kicker" id="v46-k3"></div>
+   <h2 id="v46-results"></h2>
+   <div class="v46-split">
+    <div id="v46-delta"></div>
+    <div><table id="v46-table" aria-labelledby="v46-results"></table><p id="v46-scoring" class="v34-fine"></p></div>
+   </div>
+   <div id="v46-errors"></div>
+   <div class="v34-links">
+    <a id="v46-data" href="https://github.com/yonidavidson/batchat/tree/main/data/v46">Results and methods</a>
+    <a id="v46-code" href="https://github.com/yonidavidson/batchat/tree/main/tools/v46">Analysis code</a>
+    <a id="v46-previous" href="#v43">Earlier studies ↓</a>
+   </div>
+  </section>
+ </div>
+ <section id="v43" aria-labelledby="v43-title">
+  <div class="wrap">
+   <div><div class="kicker"><span dir="ltr">BATCHAT v43</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+   <h2 id="v43-title">Which calls <em>matter?</em></h2>
+   <p id="v43-intro">We recognized 788 of 928 feeding calls, up from 599. Our best follow-up model learned from unlabeled sounds and gaps between calls, without the time of day or microphone ID.</p>
+   <div class="v34-outcome">
+    <strong id="v43-score" dir="ltr">81.31%</strong>
+    <div><b id="v43-scoreTitle">Mean recall · exploratory P</b><span id="v43-gain">2,733 calls · 72.93% in v42</span></div>
+   </div>
+   <a id="v43-jump" href="#winner43">How did model P learn? ↓</a>
+   </div>
+   <button id="v43-watch" aria-describedby="v43-title" aria-haspopup="dialog"><img loading="lazy" src="assets/routing-v43.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">2:15</small></span></button>
+  </div>
  </section>
  <div class="wrap study v43-study">
   <section id="winner43" aria-labelledby="v43-win">
@@ -1069,6 +1143,16 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v46-cinema" aria-labelledby="v46-film-title">
+ <div class="row"><span id="v46-film-title">BatChat · One model, two colonies</span><button id="v46-close" autofocus>Close</button></div>
+ <video id="v46-film" playsinline controls preload="none" poster="assets/batchat-v46-poster.jpg">
+  <track src="batchat-v46.en.vtt?v=4600000001" kind="captions" label="English" srclang="en">
+  <track src="batchat-v46.he.vtt?v=4600000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div id="v46-subtitles" hidden><span id="v46-caption" dir="auto"></span></div>
+ <div class="row"><button type="button" id="v46-cc" aria-pressed="true" aria-controls="v46-subtitles">Captions</button><span id="v46-audio">English AI narration · Hebrew graphics · EN / HE captions</span><a href="batchat-v46.mp4" download>Download film</a></div>
+ <p id="v46-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v43-cinema" aria-labelledby="v43-film-title">
  <div class="row"><span id="v43-film-title">Which calls matter?</span><button id="v43-close" autofocus>Close</button></div>
  <video id="v43-film" playsinline controls preload="none" poster="assets/routing-v43.jpg">
@@ -1182,4 +1266,5 @@
 <script src="v41.js?v=4100000001" defer></script>
 <script src="v42.js?v=4200000001" defer></script>
 <script src="v43.js?v=4300000001" defer></script>
+<script src="v46.js?v=4600000001" defer></script>
 </body></html>

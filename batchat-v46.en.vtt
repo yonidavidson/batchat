@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:03.300
+Can we tell what bats are doing
+from their calls,
+
+00:00:03.350 --> 00:00:05.610
+with 95% accuracy?
+
+00:00:06.100 --> 00:00:10.420
+We trained on one summer colony
+and tested on the other.
+
+00:00:10.650 --> 00:00:13.810
+Then we swapped them.
+No clock required.
+
+00:00:14.190 --> 00:00:18.550
+Was that a feeding call,
+or a scuffle in a sleeping cluster?
+
+00:00:18.930 --> 00:00:23.610
+A small neural network tracks earlier
+calls and the gaps between them.
+
+00:00:23.970 --> 00:00:28.370
+Our new model, T2,
+combines three sets of scores.
+
+00:00:28.470 --> 00:00:32.630
+The strongest weight goes to models
+tracking recent activity.
+
+00:00:33.040 --> 00:00:37.460
+Across all calls,
+accuracy reached 87.19%.
+
+00:00:37.660 --> 00:00:40.680
+That’s four more correct answers
+than before.
+
+00:00:41.620 --> 00:00:44.380
+But look at the difference
+between colonies.
+
+00:00:44.720 --> 00:00:48.590
+Over 95% in one,
+just under 84% in the other.
+
+00:00:49.230 --> 00:00:52.960
+What if we let the model skip
+the calls it’s unsure about?
+
+00:00:53.240 --> 00:00:57.670
+Accuracy tops 95%,
+with 712 calls unanswered.
+
+00:00:58.080 --> 00:01:02.160
+All 31 methods missed
+the same 197 calls.
+
+00:01:02.380 --> 00:01:05.250
+Now we need the test
+on fresh colonies.
