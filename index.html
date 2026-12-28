@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#04121e">
-<title>BatChat · Learning from the rhythm</title>
-<meta property="og:title" content="BatChat · Learning from the rhythm">
-<meta property="og:description" content="Can recent sounds help us recognize a feeding call? Compare BatChat models on 2,733 calls from two summer colonies.">
-<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/update-v40.jpg">
+<title>BatChat · Recognizing feeding calls</title>
+<meta property="og:title" content="BatChat · Recognizing feeding calls">
+<meta property="og:description" content="Two small neural networks helped a combined model recognize 477 of 928 feeding calls. Explore nine comparisons without using the time of day.">
+<meta property="og:image" content="https://yonidavidson.github.io/batchat/assets/transfer-v41.jpg">
 <meta property="og:type" content="website">
-<meta name="description" content="Can recent sounds help us recognize a feeding call? Compare BatChat models on 2,733 calls from two summer colonies.">
+<meta name="description" content="Two small neural networks helped a combined model recognize 477 of 928 feeding calls. Explore nine comparisons without using the time of day.">
 <link rel="stylesheet" href="style.css?v=c60752a9c1">
 <link rel="stylesheet" href="v34.css?v=3400000001">
 <link rel="stylesheet" href="v35.css?v=3500000001">
@@ -16,43 +16,96 @@
 <link rel="stylesheet" href="v38.css?v=3800000001">
 <link rel="stylesheet" href="v39.css?v=3900000001">
 <link rel="stylesheet" href="v40.css?v=4000000001">
+<link rel="stylesheet" href="v41.css?v=4100000001">
 </head>
 <body>
 <header>
  <a class="brand" href="#home" aria-label="BatChat home"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 9m0-12 6 17m0-14 6 18m0-9 4 13 4-13m0 9 6-18m0 14 6-17m0 12 5-9"/></svg>BatChat</a>
- <nav><a href="#transfer40">Results</a><a href="#approach40">Method</a><a href="#v39">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
+ <nav><a href="#transfer41">Results</a><a href="#approach41">Method</a><a href="#v40">Earlier studies</a><a href="#lab">Explore the lab</a></nav>
  <div class="headLinks"><button id="language" lang="he">עברית</button><a class="code" href="https://github.com/yonidavidson/batchat" aria-label="Source on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-3 16"/></svg><span>Source code</span></a></div>
 </header>
 <main>
- <section id="home" aria-labelledby="v40-title">
+ <section id="home" aria-labelledby="v41-title">
   <div class="v34-photo" role="img" aria-label="Illustration of two Egyptian fruit bats roosting in a cave"></div>
 
 
   <div class="wrap">
-   <div class="kicker"><span dir="ltr">BATCHAT v40</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
-   <h1 id="v40-title">Sound <em>and rhythm.</em></h1>
-   <p id="v40-intro">On the same 2,733 calls, our best combination recognized 268 mating protests, up from 69. After adding examples from a third training colony, it made 480 fewer false sleep predictions but missed 93 more sleep interactions.</p>
+   <div class="kicker"><span dir="ltr">BATCHAT v41</span> &nbsp; / &nbsp; <span>EGYPTIAN FRUIT BATS</span></div>
+   <h1 id="v41-title">Feeding <em>or resting?</em></h1>
+   <p id="v41-intro">We combined two small neural networks with three other models and recognized 477 of 928 feeding calls, up from 230. Mean recall reached 67.44% without time of day or channel data. A separate test using the channel on every call reached 83.32%.</p>
    <div class="v34-outcome">
-    <strong id="v40-score" dir="ltr">55.34%</strong>
-    <div><b id="v40-scoreTitle">Mean recall across three contexts</b><span id="v40-gain">2,733 calls · 40.26% in v39</span></div>
+    <strong id="v41-score" dir="ltr">67.44%</strong>
+    <div><b id="v41-scoreTitle">Mean recall without channel data</b><span id="v41-gain">2,733 calls · 55.34% in v40</span></div>
    </div>
    <div class="actions">
-    <button class="button primary" id="v40-watch" aria-describedby="v40-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">1:48</small></button>
-    <a class="textButton" href="#transfer40">Explore results <span aria-hidden="true">↓</span></a>
+    <button class="button primary" id="v41-watch" aria-describedby="v41-title" aria-haspopup="dialog"><i class="play"></i><span>Watch the film</span><small dir="ltr">2:12</small></button>
+    <a class="textButton" href="#transfer41">Explore results <span aria-hidden="true">↓</span></a>
    </div>
-   <a id="v40-jump" href="#approach40">How the models learned ↓</a>
+   <a id="v41-jump" href="#approach41">See how it works ↓</a>
   </div>
   <button id="v36-listen" type="button" aria-pressed="false" aria-label="Play a sleep cluster call at half speed">
    <span class="sample-icon" aria-hidden="true"><i class="play"></i></span>
    <span class="sample-body">
     <svg viewBox="0 0 360 52" aria-hidden="true" preserveAspectRatio="none">
      <defs><clipPath id="v36-trace"><rect id="v36-progress" height="52" width="0"/></clipPath></defs>
-     <path id="v36-wave" d="M1 25v2M4 25v2M7 25v2M10 25v2M13 25v2M16 25v2M19 25v2M22 25v2M25 25v2M28 25v2M31 25v2M34 25v2M37 25v2M40 25v2M43 25v2M46 25v2M49 11v30M52 3v46M55 2v48M58 6v40M61 7v38M64 11v30M67 15v22M70 24v4M73 24v4M76 25v2M79 25v2M82 22v8M85 18v16M88 15v22M91 15v22M94 16v20M97 15v22M100 16v20M103 14v24M106 13v26M109 10v32M112 8v36M115 9v34M118 9v34M121 11v30M124 14v24M127 15v22M130 18v16M133 25v2M136 25v2M139 25v2M142 25v2M145 25v2M148 19v14M151 18v16M154 19v14M157 19v14M160 20v12M163 20v12M166 21v10M169 21v10M172 22v8M175 22v8M178 20v12M181 21v10M184 20v12M187 20v12M190 20v12M193 20v12M196 21v10M199 24v4M202 25v2M205 25v2M208 25v2M211 25v2M214 25v2M217 25v2M220 25v2M223 25v2M226 25v2M229 24v4M232 23v6M235 24v4M238 24v4M241 24v4M244 25v2M247 25v2M250 25v2M253 25v2M256 25v2M259 18v16M262 17v18M265 12v28M268 12v28M271 14v24M274 12v28M277 13v26M280 15v22M283 21v10M286 23v6M289 25v2M292 25v2M295 25v2M298 25v2M301 23v6M304 18v16M307 17v18M310 18v16M313 19v14M316 19v14M319 19v14M322 20v12M325 21v10M328 22v8M331 22v8M334 20v12M337 20v12M340 21v10M343 21v10M346 21v10M349 21v10M352 20v12M355 21v10M358 20v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+     <path id="v36-wave" d="M1 25v2M4 25v2M7 25v2M10 25v2M13 25v2M16 25v2M19 25v2M22 25v2M25 25v2M28 25v2M31 25v2M34 25v2M37 25v2M40 25v2M43 25v2M46 25v2M49 11v30M52 3v46M55 2v48M58 6v41M61 7v38M64 11v30M67 15v22M70 24v4M73 24v4M76 25v2M79 25v2M82 22v8M85 18v16M88 15v22M91 15v22M94 16v20M97 15v22M100 16v20M103 14v24M106 13v26M109 10v32M112 8v36M115 9v34M118 9v34M121 11v30M124 14v24M127 15v22M130 18v16M133 25v2M136 25v2M139 25v2M142 25v2M145 25v2M148 19v14M151 18v16M154 19v14M157 19v14M160 20v12M163 20v12M166 21v10M169 21v10M172 22v8M175 22v8M178 20v12M181 21v10M184 20v12M187 20v12M190 20v12M193 20v12M196 21v10M199 24v4M202 25v2M205 25v2M208 25v2M211 25v2M214 25v2M217 25v2M220 25v2M223 25v2M226 25v2M229 24v4M232 23v6M235 24v4M238 24v4M241 24v4M244 25v2M247 25v2M250 25v2M253 25v2M256 25v2M259 18v16M262 17v18M265 12v28M268 12v28M271 14v24M274 12v28M277 13v26M280 15v22M283 21v10M286 23v6M289 25v2M292 25v2M295 25v2M298 25v2M301 23v6M304 18v16M307 17v18M310 18v16M313 19v14M316 19v14M319 19v14M322 20v12M325 21v10M328 22v8M331 22v8M334 20v12M337 20v12M340 21v10M343 21v10M346 21v10M349 21v10M352 20v12M355 21v10M358 20v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
      <use href="#v36-wave" clip-path="url(#v36-trace)" color="var(--gold)"/>
     </svg>
     <span class="sample-meta"><span id="v36-sample-title">Sleep cluster · Group 17</span><span>½ speed</span></span>
    </span>
   </button>
+ </section>
+ <div class="wrap study v41-study">
+  <section id="transfer41" aria-labelledby="v41-results">
+   <div class="v34-row">
+    <div><div class="kicker" id="v41-k1"></div><h2 id="v41-results"></h2></div>
+
+   </div>
+   <p id="v41-where"></p>
+   <aside id="v41-control" aria-labelledby="v41-robust"></aside>
+   <div class="v34-row v41-switch"><h3 id="v41-choose"></h3>    <div id="v41-groups" class="v34-toggle" role="group" aria-label="Choose the test group"></div></div>
+   <div class="v41-grid">
+    <div id="v41-board">
+     <div id="v41-head"></div>
+     <div id="v41-models" role="group"></div>
+     <p id="v41-note"></p>
+     <div id="v41-missed" aria-live="polite"></div>
+    </div>
+    <div id="v41-calls" aria-live="polite" aria-atomic="true">
+     <h3 id="v41-picked"></h3><p id="v41-explain"></p>
+     <div id="v41-bars"></div>
+     <div id="v41-sleep"></div>
+     <p id="v41-count"></p>
+    </div>
+   </div>
+   <p id="v41-definition"></p>
+  </section>
+  <section id="approach41" aria-labelledby="v41-method">
+   <div class="kicker" id="v41-k2"></div>
+   <h2 id="v41-method"></h2>
+   <p id="v41-context"></p>
+   <div id="v41-steps"></div>
+   <div id="v41-limit"></div>
+   <div class="v34-links"><a id="v41-plan" href="https://github.com/yonidavidson/batchat/blob/main/tools/v41/PLAN.md">Experiment plan</a><a href="https://github.com/yonidavidson/batchat/tree/main/data/v41">Results and methods</a><a href="https://doi.org/10.1038/sdata.2017.143">Recording archive</a><a href="#v40">The previous experiment ↓</a></div>
+  </section>
+ </div>
+ <section id="v40" aria-labelledby="v40-title">
+
+
+  <div class="wrap">
+   <div><div class="kicker"><span dir="ltr">BATCHAT v40</span> &nbsp; / &nbsp; <span>EARLIER STUDY</span></div>
+   <h2 id="v40-title">Sound <em>and rhythm.</em></h2>
+   <p id="v40-intro">On the same 2,733 calls, our best combination recognized 268 mating protests, up from 69. After adding examples from a third training colony, it made 480 fewer false sleep predictions but missed 93 more sleep interactions.</p>
+   <div class="v34-outcome">
+    <strong id="v40-score" dir="ltr">55.34%</strong>
+    <div><b id="v40-scoreTitle">Mean recall across three contexts</b><span id="v40-gain">2,733 calls · 40.26% in v39</span></div>
+   </div>
+   <a class="textButton" href="#transfer40">Explore results <span aria-hidden="true">↓</span></a>
+   <br>
+   <a id="v40-jump" href="#approach40">How the models learned ↓</a>
+  </div>
+  <button id="v40-watch" aria-describedby="v40-title" aria-haspopup="dialog"><img loading="lazy" src="assets/update-v40.jpg" alt=""><span><i class="play"></i><span>Watch the film</span><small dir="ltr">1:48</small></span></button>
+  </div>
  </section>
  <div class="wrap study v40-study">
   <section id="transfer40" aria-labelledby="v40-results">
@@ -802,6 +855,15 @@
  <footer class="row"><b>BatChat</b><span>Yoni Davidson</span><a href="https://github.com/yonidavidson/batchat">GitHub</a></footer>
  </div>
 </main>
+<dialog id="v41-cinema" aria-labelledby="v41-film-title">
+ <div class="row"><span id="v41-film-title">A call at mealtime</span><button id="v41-close" autofocus>Close</button></div>
+ <video id="v41-film" playsinline controls preload="none" poster="assets/transfer-v41.jpg">
+  <track src="transfer-v41.en.vtt?v=4100000001" kind="captions" label="English" srclang="en">
+  <track src="transfer-v41.he.vtt?v=4100000001" kind="captions" label="עברית" srclang="he">
+ </video>
+ <div class="row"><span>AI narration in English · Hebrew and English captions</span><a href="transfer-v41.mp4" download>Download film</a></div>
+ <p id="v41-film-error" role="status" hidden>Playback is unavailable here. Try downloading the film.</p>
+</dialog>
 <dialog id="v40-cinema" aria-labelledby="v40-film-title">
  <div class="row"><span id="v40-film-title">Sound and rhythm</span><button id="v40-close" autofocus>Close</button></div>
  <video id="v40-film" playsinline controls preload="none" poster="assets/update-v40.jpg">
@@ -885,4 +947,5 @@
 <script src="v38.js?v=3800000001" defer></script>
 <script src="v39.js?v=3900000001" defer></script>
 <script src="v40.js?v=4000000001" defer></script>
+<script src="v41.js?v=4100000001" defer></script>
 </body></html>
