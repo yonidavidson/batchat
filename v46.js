@@ -19,11 +19,23 @@
   get('scoreTitle').textContent='דיוק על כלל הקריאות'
   get('gain').textContent='2,383 מתוך 2,733 קריאות סווגו נכון'
   get('jump').textContent='איך המודלים עובדים יחד? ↓'
+  get('research').textContent='לחוקרים ולחוקרות ←'
+  get('k4').textContent='04   /   שיתוף פעולה מחקרי'
+  get('collab').innerHTML='האם קריאות קודמות עוזרות לזהות את ההקשר <em>במושבה חדשה?</em>'
+  get('sequence').textContent='נבדוק את אותן קריאות פעמיים. תחילה נשתמש רק בצליל של כל קריאה. אחר כך נוסיף עד 48 קריאות קודמות ואת מרווחי הזמן ביניהן, בלי זהות העטלף ובלי שעת היום. שגרת ההאכלה עשויה להסביר שיפור לכאורה.'
+  get('need').textContent='אילו נתונים נחוצים?'
+  get('samples').textContent='כדאי לבדוק אם הקלטות ממושבות מגוונות עם תיוג לפי וידאו ישפרו את האימון. נשמור מושבה נוספת בנפרד ונחשוף את התוויות שלה רק אחרי קיבוע התחזיות. צוות המחקר יוכל להריץ את הבדיקה במקום ולשתף נתונים מסכמים בלבד.'
+  get('proposal').textContent='האם עריכת המשקולות עזרה?'
+  get('hypothesis').innerHTML='אימנו רשת קשב קטנה על ציוני מודלים שנשמרו בניסויים קודמים. עריכה ישירה תיקנה שבע טעויות והוסיפה שמונה. הדיוק ירד מ־'+ltr('84.89%')+' ל־'+ltr('84.85%')+'. השארנו את '+ltr('T2')+' כמודל הייחוס.'
+  get('brief').textContent='לבדיקת קריאות, להרצת הניסוי ולתוצאות המחקר באנגלית ←'
   get('data').textContent='תוצאות ושיטות'
   get('code').textContent='קוד הניתוח'
-  get('previous').textContent='מחקרים קודמים ↓'
+  get('previous').textContent='השוואה למאמר המקורי'
   get('film-title').textContent=document.title
-  get('audio').textContent='קריינות ממוחשבת באנגלית · כתוביות בעברית ובאנגלית'
+  get('audio').textContent='קריינות ממוחשבת ותרשימים באנגלית'
+  get('cc-label').textContent='כתוביות'
+  get('off').textContent='ללא'
+  get('download').innerHTML=ltr('MP4')+' עם כתוביות בעברית'
   get('close').textContent='סגירה'
   get('film-error').textContent='הנגן אינו זמין. אפשר להוריד את הסרט ולצפות בו במכשיר.'
  }
@@ -136,43 +148,44 @@
  put('errors','<h3>Where did all 31 methods fail?</h3><p>All 31 missed the same 197 calls. Of those, 183 came from colony 2. Choosing the best existing answer for each call, even with the labels in hand, could reach only 92.79%. A model that makes a new decision can go further.</p><p>The gain over H2 was not statistically significant (two-sided colony sign-flip test, p = 1.00). We used both colonies during development. Testing on independent colonies is still ahead.</p><p>Earlier studies used different training data. Unlike v43, this test uses labels from one summer colony to classify the other. The original group 16 sleep test used a different split. Group 16 now contributes training calls.</p>',
  '<h3>איפה טעו כל 31 השיטות?</h3><p>כל השיטות החמיצו את אותן 197 קריאות, מהן 183 במושבה 2. אפילו אם היינו יודעים מהי התשובה הנכונה לכל קריאה, בחירה מתוך התשובות הקיימות הייתה מגיעה לכל היותר ל־92.79%. מודל שמסיק תשובה חדשה יכול לעבור את הגבול הזה.</p><p>השיפור לעומת H2 אינו מובהק סטטיסטית במבחן דו־צדדי של החלפת סימנים ברמת המושבה ('+ltr('p = 1.00')+'). שתי המושבות שימשו אותנו גם בפיתוח. עדיין נדרשת בדיקה במושבות עצמאיות.</p><p>מאז גרסה 43 השתנה האימון. כעת נעזרים בתוויות של מושבת קיץ אחת כדי לסווג את הקריאות של השנייה. גם מבחן השינה המקורי בקבוצה 16 השתמש בחלוקה אחרת. היום קריאות מקבוצה 16 משמשות לאימון.</p>')
  const film=get('film'),dialog=get('cinema')
- const track=film.querySelector('track[srclang="'+tr('en','he')+'"]')
- track.default=true
+ const tracks=[...film.querySelectorAll('track')].map(t=>t.track).filter(Boolean)
  const cc=get('cc'),strip=get('subtitles'),line=get('caption')
- cc.textContent=tr('Captions','כתוביות')
- // Render the active track below the plots. Native full-screen mode can use the same VTT.
- let choice=track.track, captions=true
+ // Hebrew subtitles are the default in both page languages. Keep the plots
+ // unobstructed in the dialog and hand the same track to the fullscreen player.
+ let choice=film.querySelector('track[default]').track
  function caption(){
-  if(!choice)return
+  strip.hidden=choice?.mode!=='hidden'||film.ended
+  if(strip.hidden){line.textContent='';return}
   const cues=choice.activeCues
   line.textContent=cues?.length?cues[0].text.replace(/\n/g,' '):''
   line.lang=choice.language
   line.dir=choice.language==='he'?'rtl':'ltr'
-  strip.hidden=!captions||choice.mode!=='hidden'||film.ended
-  cc.setAttribute('aria-pressed',String(captions))
  }
  const native=()=>document.fullscreenElement===film||film.webkitDisplayingFullscreen
  function setMode(){
-  if(!choice)return
-  choice.mode=captions?(native()?'showing':'hidden'):'disabled'
+  for(const t of tracks){
+   const mode=t===choice?(native()?'showing':'hidden'):'disabled'
+   if(t.mode!==mode)t.mode=mode
+  }
   caption()
  }
- for(const t of film.querySelectorAll('track')){
-  if(t.track)t.track.oncuechange=caption
- }
+ for(const t of tracks)t.oncuechange=caption
  film.textTracks?.addEventListener?.('change',()=>{
-  const selected=Array.from(film.textTracks).find(x=>x.mode==='showing')
+  const selected=tracks.find(x=>x.mode==='showing')
   if(selected){
-   if(choice!==selected&&choice)choice.mode='disabled'
    choice=selected
-   captions=true
+   cc.value=choice.language
    setMode()
   }else if(choice?.mode==='disabled'&&film.readyState>0){
-   captions=false
+   choice=null
+   cc.value=''
    caption()
   }
  })
- cc.onclick=()=>{captions=!captions;setMode()}
+ cc.onchange=()=>{
+  choice=tracks.find(t=>t.language===cc.value)
+  setMode()
+ }
  film.addEventListener('ended',caption)
  film.addEventListener('playing',setMode)
  film.addEventListener('loadedmetadata',setMode)
@@ -181,12 +194,12 @@
  film.addEventListener('webkitendfullscreen',setMode)
  let previous=''
  function watch(play){
-  stop()
+  if(document.getElementById('lab')) stop()
   if(!dialog.open){
    previous=location.hash==='#v46-cinema'?'':location.hash
    dialog.showModal()
   }
-  if(!film.getAttribute('src'))film.src='batchat-v46.mp4?v=4600000001'
+  if(!film.getAttribute('src'))film.src='batchat-v46.mp4?v=4600000002'
   setMode()
   if(play)film.play().catch(()=>{})
  }
