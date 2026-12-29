@@ -16,7 +16,7 @@ const core=read('dist/lab.js').split('// Interface')[0]
 const more=read('dist/research.js').split('// Strict, digest-checked')[1].split('async function readRecordings')[1].split('function ears()')[0]
 const {readRecordings,pairAudio,analyze}=vm.runInNewContext(core+'\nasync function readRecordings'+more+';({readRecordings,pairAudio,analyze})',{Blob,Response,DecompressionStream,crypto,calls})
 const load=async()=>{if(process.env.LOCAL_INPUTS)return new Uint8Array(fs.readFileSync('raw/resp.rds')).buffer
- const url=read('dist/index.html').match(/id="rdsLink" href="([^"]+)/)[1]
+ const url=read('tools/archive/lab.html').match(/id="rdsLink" href="([^"]+)/)[1]
  const r=await fetch(url);assert.equal(r.status,200);return r.arrayBuffer()}
 const buf=await load(),rec=await readRecordings(buf)
 assert.equal(rec.length,19)

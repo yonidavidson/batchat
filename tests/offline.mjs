@@ -2,10 +2,50 @@
 import {JSDOM, VirtualConsole} from 'jsdom'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// The standalone research page embeds only the current film and no lab data.
+function checkStudy(){
+ let page=fs.readFileSync('release/BatChat.html','utf8')
+ assert.doesNotMatch(page,/window\.BAT_PACK|<script src=|<link rel="stylesheet"/)
+ for(const [uri,path] of [
+  ['video/mp4','batchat-v46.mp4'],['image/jpeg','assets/batchat-v46-poster.jpg'],
+  ['image/png','assets/egypt.png'],['text/vtt','batchat-v46.en.vtt'],['text/vtt','batchat-v46.he.vtt']
+ ]){
+  const encoded='data:'+uri+';base64,'+fs.readFileSync('dist/'+path).toString('base64')
+  assert.ok(page.includes(encoded),path)
+  page=page.replaceAll(encoded,encoded.slice(0,48))
+ }
+ for(const file of ['batchat-v46-en-he.mp4','research/index.html','research/review.html']){
+  assert.ok(fs.readFileSync('release/'+file).equals(fs.readFileSync('dist/'+file)),file)
+ }
+ for(const lang of ['en','he']){
+  const errors=[]
+  const virtualConsole=new VirtualConsole()
+  virtualConsole.on('jsdomError',err=>errors.push(err.message))
+  const site=new JSDOM(page,{runScripts:'dangerously',url:'file:///BatChat.html?lang='+lang,virtualConsole})
+  const d=site.window.document
+  assert.deepEqual(errors,[])
+  assert.equal(d.documentElement.lang,lang)
+  assert.equal(d.querySelectorAll('video').length,1)
+  assert.equal(d.querySelector('#v46-film').lang,'en')
+  assert.equal(d.querySelector('#v46-film track[default]').srclang,'he')
+  assert.equal(d.querySelector('#v46-cc').value,'he')
+  assert.equal(d.querySelector('#v46-acc').textContent,'95.05%')
+  d.querySelector('#v46-reset').click()
+  assert.equal(d.querySelector('#v46-acc').textContent,'87.19%')
+  assert.equal(d.querySelector('#v46-research').getAttribute('href'),'research/index.html')
+  assert.equal(d.querySelector('#review-link').getAttribute('href'),'research/review.html')
+  assert.equal(d.querySelector('#classify,#lab,#v43'),null)
+  assert.deepEqual(errors,[])
+  site.window.close()
+ }
+ console.log('Standalone research page and film verified in English and Hebrew')
+}
+checkStudy()
+
 // Verify all video bytes before parsing the UI. Parsing the large base64
 // attributes twice otherwise exhausts the default Node heap on some hosts.
 function fixture(){
- let page=fs.readFileSync('release/BatChat.html','utf8')
+ let page=fs.readFileSync('tests/.legacy-bundle.html','utf8')
  const clips={'film':'batchat','v34-film':'context-v34','v35-film':'context-v35','v36-film':'sequence-v36','v37-film':'transfer-v37','v38-film':'context-v38','v39-film':'transfer-v39','v40-film':'update-v40','v41-film':'transfer-v41','v42-film':'circuit-v42','v43-film':'routing-v43','v46-film':'batchat-v46'}
  for (const [id,stem] of Object.entries(clips)){
   const start='<video id="'+id+'" src="data:video/mp4;base64,'
@@ -168,7 +208,11 @@ const num46=x=>x.toLocaleString('en-US')
 assert.equal(d.querySelector('h1').id,'v46-title')
 assert.equal(d.querySelectorAll('h1').length,1)
 assert.equal(v46('score').textContent,pct46(models46.T2['0'].all.accuracy))
-assert.equal(v46('film').querySelector('track[default]').srclang,'en')
+assert.equal(v46('film').lang,'en')
+assert.equal(v46('film').querySelector('track[default]').srclang,'he')
+assert.equal(v46('cc').value,'he')
+assert.deepEqual([...v46('cc').options].map(o=>o.value),['he','en',''])
+assert.match(v46('download').href,/batchat-v46-en-he\.mp4/)
 assert.equal(v46('acc').textContent,'95.05%')
 assert.equal(v46('cov').textContent,'73.95%')
 for(const row of v46('table').tBodies[0].rows){
@@ -705,6 +749,9 @@ assert.equal(heb('language').textContent,'English')
 assert.match(heb('watch').textContent,/צפו בסרט/)
 assert.equal(heb('v37-film').querySelector('track[default]').srclang,'he')
 assert.equal(heb('v46-film').querySelector('track[default]').srclang,'he')
+assert.equal(heb('v46-cc').value,'he')
+assert.match(heb('v46-cc-label').textContent,/כתוביות/)
+assert.match(heb('v46-download').textContent,/כתוביות בעברית/)
 assert.match(heb('v46-watch').textContent,/צפו בסרט/)
 for(const id of ['title','intro','method','errors','detail','warning','scoring'])assert.match(heb('v46-'+id).textContent,/[א-ת]/)
 heb('v46-groups-g2').click()
